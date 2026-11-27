@@ -1,0 +1,1391 @@
+fileFormatVersion: 2
+guid: f63c67c08d521294880ce092601783f4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1681673865111416899
+    second: VX-0180_topdown_sheet_0
+  - first:
+      213: -5080133609491265594
+    second: VX-0180_topdown_sheet_1
+  - first:
+      213: 8981628005995412626
+    second: VX-0180_topdown_sheet_2
+  - first:
+      213: -5910095327936405738
+    second: VX-0180_topdown_sheet_3
+  - first:
+      213: 2818348514245753413
+    second: VX-0180_topdown_sheet_4
+  - first:
+      213: -3179519053945502195
+    second: VX-0180_topdown_sheet_5
+  - first:
+      213: 7925848003967960870
+    second: VX-0180_topdown_sheet_6
+  - first:
+      213: -6423505263444835033
+    second: VX-0180_topdown_sheet_7
+  - first:
+      213: -7120645287729510533
+    second: VX-0180_topdown_sheet_8
+  - first:
+      213: 281334096184026905
+    second: VX-0180_topdown_sheet_9
+  - first:
+      213: 6703413978836789116
+    second: VX-0180_topdown_sheet_10
+  - first:
+      213: 8750091323290427789
+    second: VX-0180_topdown_sheet_11
+  - first:
+      213: -7278999746865437653
+    second: VX-0180_topdown_sheet_12
+  - first:
+      213: 2127652950790014704
+    second: VX-0180_topdown_sheet_13
+  - first:
+      213: 2780677455231936258
+    second: VX-0180_topdown_sheet_14
+  - first:
+      213: 4887765693691427104
+    second: VX-0180_topdown_sheet_15
+  - first:
+      213: 2448252032563464051
+    second: VX-0180_topdown_sheet_16
+  - first:
+      213: -1966259947281063199
+    second: VX-0180_topdown_sheet_17
+  - first:
+      213: -8397128969026001162
+    second: VX-0180_topdown_sheet_18
+  - first:
+      213: 3554053455550552172
+    second: VX-0180_topdown_sheet_19
+  - first:
+      213: -474080716648111147
+    second: VX-0180_topdown_sheet_20
+  - first:
+      213: 2810037771247941579
+    second: VX-0180_topdown_sheet_21
+  - first:
+      213: 8995878305041998135
+    second: VX-0180_topdown_sheet_22
+  - first:
+      213: 7880683217463058277
+    second: VX-0180_topdown_sheet_23
+  - first:
+      213: -2304135011474869520
+    second: VX-0180_topdown_sheet_24
+  - first:
+      213: -8555358555150628650
+    second: VX-0180_topdown_sheet_25
+  - first:
+      213: -8401672890109032616
+    second: VX-0180_topdown_sheet_26
+  - first:
+      213: -7273022252351930508
+    second: VX-0180_topdown_sheet_27
+  - first:
+      213: -4931570469037175702
+    second: VX-0180_topdown_sheet_28
+  - first:
+      213: 6494248976081262510
+    second: VX-0180_topdown_sheet_29
+  - first:
+      213: -4834033067677407490
+    second: VX-0180_topdown_sheet_30
+  - first:
+      213: -7473640394816339173
+    second: VX-0180_topdown_sheet_31
+  - first:
+      213: 3532131229051818368
+    second: VX-0180_topdown_sheet_32
+  - first:
+      213: -3779883979111165639
+    second: VX-0180_topdown_sheet_33
+  - first:
+      213: 3280689813715676622
+    second: VX-0180_topdown_sheet_34
+  - first:
+      213: -6571861538472304478
+    second: VX-0180_topdown_sheet_35
+  - first:
+      213: 6828418791087683269
+    second: VX-0180_topdown_sheet_36
+  - first:
+      213: 1154583587810086118
+    second: VX-0180_topdown_sheet_37
+  - first:
+      213: 3839173703989687802
+    second: VX-0180_topdown_sheet_38
+  - first:
+      213: 9007479853095236535
+    second: VX-0180_topdown_sheet_39
+  - first:
+      213: 2430066464920410865
+    second: VX-0180_topdown_sheet_40
+  - first:
+      213: -1866222043385475312
+    second: VX-0180_topdown_sheet_41
+  - first:
+      213: 9022571491150150326
+    second: VX-0180_topdown_sheet_42
+  - first:
+      213: -5908559970902026658
+    second: VX-0180_topdown_sheet_43
+  - first:
+      213: 7037969332142242521
+    second: VX-0180_topdown_sheet_44
+  - first:
+      213: -7747339710553836111
+    second: VX-0180_topdown_sheet_45
+  - first:
+      213: 8177987048753209808
+    second: VX-0180_topdown_sheet_46
+  - first:
+      213: 5276839468578564652
+    second: VX-0180_topdown_sheet_47
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_0
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 614
+        width: 29
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 340360e6871865710800000000000000
+      internalID: 1681673865111416899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_1
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 611
+        width: 29
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c700cad56dbf79b0800000000000000
+      internalID: -5080133609491265594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_2
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 611
+        width: 29
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29c7e02b51725ac70800000000000000
+      internalID: 8981628005995412626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_3
+      rect:
+        serializedVersion: 2
+        x: 181
+        y: 619
+        width: 29
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61f97adbc9f1bfda0800000000000000
+      internalID: -5910095327936405738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_4
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 611
+        width: 29
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54a3edc9a09cc1720800000000000000
+      internalID: 2818348514245753413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_5
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 611
+        width: 29
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d060ef8244410e3d0800000000000000
+      internalID: -3179519053945502195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_6
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 528
+        width: 26
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 627cf3444c44efd60800000000000000
+      internalID: 7925848003967960870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_7
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 528
+        width: 37
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 725c48ffeff1bd6a0800000000000000
+      internalID: -6423505263444835033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_8
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 528
+        width: 37
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b77c25d66d26e2d90800000000000000
+      internalID: -7120645287729510533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_9
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 531
+        width: 27
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9172142bedf77e300800000000000000
+      internalID: 281334096184026905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_10
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 528
+        width: 33
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7764fe5f7f470d50800000000000000
+      internalID: 6703413978836789116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_11
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 528
+        width: 33
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8124f4d2b19e6970800000000000000
+      internalID: 8750091323290427789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_12
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 447
+        width: 21
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b246de7cb4ccbfa90800000000000000
+      internalID: -7278999746865437653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_13
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 447
+        width: 40
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f686210611f68d10800000000000000
+      internalID: 2127652950790014704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_14
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 446
+        width: 40
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2076902b963f69620800000000000000
+      internalID: 2780677455231936258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_15
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 445
+        width: 21
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02971dd7005d4d340800000000000000
+      internalID: 4887765693691427104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_16
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 446
+        width: 40
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 377c2919040f9f120800000000000000
+      internalID: 2448252032563464051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_17
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 447
+        width: 40
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e2eb32eef076b4e0800000000000000
+      internalID: -1966259947281063199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_18
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 368
+        width: 27
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f6201c41b7677b80800000000000000
+      internalID: -8397128969026001162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_19
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 356
+        width: 33
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6817d2a9c8825130800000000000000
+      internalID: 3554053455550552172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_20
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 356
+        width: 33
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d3a359991abb69f0800000000000000
+      internalID: -474080716648111147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_21
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 363
+        width: 26
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc7f9a8f6724ff620800000000000000
+      internalID: 2810037771247941579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_22
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 362
+        width: 37
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 731ebaef7a7c7dc70800000000000000
+      internalID: 8995878305041998135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_23
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 362
+        width: 37
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56f9444f1afcd5d60800000000000000
+      internalID: 7880683217463058277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_24
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 287
+        width: 29
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f2ff763a611600e0800000000000000
+      internalID: -2304135011474869520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_25
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 270
+        width: 29
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d8c52ae8b2454980800000000000000
+      internalID: -8555358555150628650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_26
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 270
+        width: 29
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 857850a3503476b80800000000000000
+      internalID: -8401672890109032616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_27
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 282
+        width: 29
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47f3d0dabc8011b90800000000000000
+      internalID: -7273022252351930508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_28
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 270
+        width: 29
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6c8b3879ca8f8bb0800000000000000
+      internalID: -4931570469037175702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_29
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 270
+        width: 29
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea794462905302a50800000000000000
+      internalID: 6494248976081262510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_30
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 199
+        width: 26
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef6a89869801aecb0800000000000000
+      internalID: -4834033067677407490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_31
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 194
+        width: 37
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1346ff68ab484890800000000000000
+      internalID: -7473640394816339173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_32
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 194
+        width: 37
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08192b783a6a40130800000000000000
+      internalID: 3532131229051818368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_33
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 196
+        width: 26
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93193e43c872b8bc0800000000000000
+      internalID: -3779883979111165639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_34
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 188
+        width: 34
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecde3c4f00a578d20800000000000000
+      internalID: 3280689813715676622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_35
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 188
+        width: 34
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a06e4effbe0cc4a0800000000000000
+      internalID: -6571861538472304478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_36
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 109
+        width: 22
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c6326446ba63ce50800000000000000
+      internalID: 6828418791087683269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_37
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 110
+        width: 40
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ec8ae6e7a7e50010800000000000000
+      internalID: 1154583587810086118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_38
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 111
+        width: 40
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af57359942c774530800000000000000
+      internalID: 3839173703989687802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_39
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 111
+        width: 21
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b3ba35e33ff00d70800000000000000
+      internalID: 9007479853095236535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_40
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 111
+        width: 40
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fa9b26239459b120800000000000000
+      internalID: 2430066464920410865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_41
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 110
+        width: 40
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01f410070f8d916e0800000000000000
+      internalID: -1866222043385475312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_42
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 24
+        width: 27
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ba3292b7fc963d70800000000000000
+      internalID: 9022571491150150326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_43
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 24
+        width: 34
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e56da48e204900ea0800000000000000
+      internalID: -5908559970902026658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_44
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 24
+        width: 34
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9da7e6e91d3eba160800000000000000
+      internalID: 7037969332142242521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_45
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 28
+        width: 27
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b53926949beb7490800000000000000
+      internalID: -7747339710553836111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_46
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 23
+        width: 37
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d12eaa54eb0e7170800000000000000
+      internalID: 8177987048753209808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0180_topdown_sheet_47
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 23
+        width: 37
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2ae26de9891b3940800000000000000
+      internalID: 5276839468578564652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      VX-0180_topdown_sheet_0: 1681673865111416899
+      VX-0180_topdown_sheet_1: -5080133609491265594
+      VX-0180_topdown_sheet_10: 6703413978836789116
+      VX-0180_topdown_sheet_11: 8750091323290427789
+      VX-0180_topdown_sheet_12: -7278999746865437653
+      VX-0180_topdown_sheet_13: 2127652950790014704
+      VX-0180_topdown_sheet_14: 2780677455231936258
+      VX-0180_topdown_sheet_15: 4887765693691427104
+      VX-0180_topdown_sheet_16: 2448252032563464051
+      VX-0180_topdown_sheet_17: -1966259947281063199
+      VX-0180_topdown_sheet_18: -8397128969026001162
+      VX-0180_topdown_sheet_19: 3554053455550552172
+      VX-0180_topdown_sheet_2: 8981628005995412626
+      VX-0180_topdown_sheet_20: -474080716648111147
+      VX-0180_topdown_sheet_21: 2810037771247941579
+      VX-0180_topdown_sheet_22: 8995878305041998135
+      VX-0180_topdown_sheet_23: 7880683217463058277
+      VX-0180_topdown_sheet_24: -2304135011474869520
+      VX-0180_topdown_sheet_25: -8555358555150628650
+      VX-0180_topdown_sheet_26: -8401672890109032616
+      VX-0180_topdown_sheet_27: -7273022252351930508
+      VX-0180_topdown_sheet_28: -4931570469037175702
+      VX-0180_topdown_sheet_29: 6494248976081262510
+      VX-0180_topdown_sheet_3: -5910095327936405738
+      VX-0180_topdown_sheet_30: -4834033067677407490
+      VX-0180_topdown_sheet_31: -7473640394816339173
+      VX-0180_topdown_sheet_32: 3532131229051818368
+      VX-0180_topdown_sheet_33: -3779883979111165639
+      VX-0180_topdown_sheet_34: 3280689813715676622
+      VX-0180_topdown_sheet_35: -6571861538472304478
+      VX-0180_topdown_sheet_36: 6828418791087683269
+      VX-0180_topdown_sheet_37: 1154583587810086118
+      VX-0180_topdown_sheet_38: 3839173703989687802
+      VX-0180_topdown_sheet_39: 9007479853095236535
+      VX-0180_topdown_sheet_4: 2818348514245753413
+      VX-0180_topdown_sheet_40: 2430066464920410865
+      VX-0180_topdown_sheet_41: -1866222043385475312
+      VX-0180_topdown_sheet_42: 9022571491150150326
+      VX-0180_topdown_sheet_43: -5908559970902026658
+      VX-0180_topdown_sheet_44: 7037969332142242521
+      VX-0180_topdown_sheet_45: -7747339710553836111
+      VX-0180_topdown_sheet_46: 8177987048753209808
+      VX-0180_topdown_sheet_47: 5276839468578564652
+      VX-0180_topdown_sheet_5: -3179519053945502195
+      VX-0180_topdown_sheet_6: 7925848003967960870
+      VX-0180_topdown_sheet_7: -6423505263444835033
+      VX-0180_topdown_sheet_8: -7120645287729510533
+      VX-0180_topdown_sheet_9: 281334096184026905
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

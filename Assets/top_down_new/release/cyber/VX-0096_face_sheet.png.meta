@@ -1,0 +1,1495 @@
+fileFormatVersion: 2
+guid: 4470cd57faf49ee4ba951280a7fbbc89
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7219498316115084594
+    second: VX-0096_face_sheet_0
+  - first:
+      213: 626474627313465351
+    second: VX-0096_face_sheet_1
+  - first:
+      213: 3228011110090804112
+    second: VX-0096_face_sheet_2
+  - first:
+      213: -8234251703918233709
+    second: VX-0096_face_sheet_3
+  - first:
+      213: -4746802732933576089
+    second: VX-0096_face_sheet_4
+  - first:
+      213: 7701352379223810697
+    second: VX-0096_face_sheet_5
+  - first:
+      213: -6979090720975148087
+    second: VX-0096_face_sheet_6
+  - first:
+      213: -3982272270504696627
+    second: VX-0096_face_sheet_7
+  - first:
+      213: -6143855028049133042
+    second: VX-0096_face_sheet_8
+  - first:
+      213: 5640581836894352224
+    second: VX-0096_face_sheet_9
+  - first:
+      213: -8374132961084292625
+    second: VX-0096_face_sheet_10
+  - first:
+      213: 5867337787547910424
+    second: VX-0096_face_sheet_11
+  - first:
+      213: 2211403237725503724
+    second: VX-0096_face_sheet_12
+  - first:
+      213: -1943827870848596254
+    second: VX-0096_face_sheet_13
+  - first:
+      213: -2187335883533759342
+    second: VX-0096_face_sheet_14
+  - first:
+      213: 2472330429103340250
+    second: VX-0096_face_sheet_15
+  - first:
+      213: 855361274667128614
+    second: VX-0096_face_sheet_16
+  - first:
+      213: -8354647939159244778
+    second: VX-0096_face_sheet_17
+  - first:
+      213: 5675118853327524780
+    second: VX-0096_face_sheet_18
+  - first:
+      213: -4029942495759373909
+    second: VX-0096_face_sheet_19
+  - first:
+      213: -1235017666962424233
+    second: VX-0096_face_sheet_20
+  - first:
+      213: -8694605801447771958
+    second: VX-0096_face_sheet_21
+  - first:
+      213: -844135517113089436
+    second: VX-0096_face_sheet_22
+  - first:
+      213: -1488903457739541587
+    second: VX-0096_face_sheet_23
+  - first:
+      213: 8878884775019946655
+    second: VX-0096_face_sheet_24
+  - first:
+      213: 3506513880603396378
+    second: VX-0096_face_sheet_25
+  - first:
+      213: 2903587615724650356
+    second: VX-0096_face_sheet_26
+  - first:
+      213: -1216307793168438256
+    second: VX-0096_face_sheet_27
+  - first:
+      213: -6802043917287510443
+    second: VX-0096_face_sheet_28
+  - first:
+      213: -8196973739185124560
+    second: VX-0096_face_sheet_29
+  - first:
+      213: -5538239825491082005
+    second: VX-0096_face_sheet_30
+  - first:
+      213: 548113038812983803
+    second: VX-0096_face_sheet_31
+  - first:
+      213: -6408310861752907229
+    second: VX-0096_face_sheet_32
+  - first:
+      213: 8310229479785588095
+    second: VX-0096_face_sheet_33
+  - first:
+      213: 6082539187279931828
+    second: VX-0096_face_sheet_34
+  - first:
+      213: 6209278330364357235
+    second: VX-0096_face_sheet_35
+  - first:
+      213: 6185247863467897862
+    second: VX-0096_face_sheet_36
+  - first:
+      213: -8919484407447538214
+    second: VX-0096_face_sheet_37
+  - first:
+      213: 6891020535967485433
+    second: VX-0096_face_sheet_38
+  - first:
+      213: -9057586389068674742
+    second: VX-0096_face_sheet_39
+  - first:
+      213: -7181251170295235538
+    second: VX-0096_face_sheet_40
+  - first:
+      213: -1304223032408835241
+    second: VX-0096_face_sheet_41
+  - first:
+      213: 2555307733994940641
+    second: VX-0096_face_sheet_42
+  - first:
+      213: -3448681810921004054
+    second: VX-0096_face_sheet_43
+  - first:
+      213: 2130296124833723607
+    second: VX-0096_face_sheet_44
+  - first:
+      213: -257778897072668363
+    second: VX-0096_face_sheet_45
+  - first:
+      213: 7238805388632332003
+    second: VX-0096_face_sheet_46
+  - first:
+      213: 2720824485027714115
+    second: VX-0096_face_sheet_47
+  - first:
+      213: 448809104752124188
+    second: VX-0096_face_sheet_48
+  - first:
+      213: -4598048936433663659
+    second: VX-0096_face_sheet_49
+  - first:
+      213: -5909447668855373601
+    second: VX-0096_face_sheet_50
+  - first:
+      213: -6432987321511621571
+    second: VX-0096_face_sheet_51
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_0
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 592
+        width: 25
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecafd6338803fcb90800000000000000
+      internalID: -7219498316115084594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_1
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 593
+        width: 26
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70870d5ba5fa1b800800000000000000
+      internalID: 626474627313465351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_2
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 593
+        width: 25
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09b0afb70033ccc20800000000000000
+      internalID: 3228011110090804112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_3
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 592
+        width: 26
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3977cc4c3bf0abd80800000000000000
+      internalID: -8234251703918233709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_4
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 593
+        width: 25
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76a04a46018ff1eb0800000000000000
+      internalID: -4746802732933576089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_5
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 593
+        width: 26
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 982aeb57f23b0ea60800000000000000
+      internalID: 7701352379223810697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_6
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 508
+        width: 26
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cb2d0157f9452f90800000000000000
+      internalID: -6979090720975148087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_7
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 509
+        width: 37
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc4edad08702cb8c0800000000000000
+      internalID: -3982272270504696627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_8
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 509
+        width: 37
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0242ad4764acbaa0800000000000000
+      internalID: -6143855028049133042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_9
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 508
+        width: 24
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 063bb9aab4f574e40800000000000000
+      internalID: 5640581836894352224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_10
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 509
+        width: 36
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe14ea0a07a19cb80800000000000000
+      internalID: -8374132961084292625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_11
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 509
+        width: 36
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 811050c91a8fc6150800000000000000
+      internalID: 5867337787547910424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_12
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 424
+        width: 17
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce007c7378b70be10800000000000000
+      internalID: 2211403237725503724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_13
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 430
+        width: 39
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e6c09da9d22605e0800000000000000
+      internalID: -1943827870848596254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_14
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 425
+        width: 14
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29c41895a9505a1e0800000000000000
+      internalID: -2187335883533759342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_15
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 430
+        width: 39
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adaf7122d6b7f4220800000000000000
+      internalID: 2472330429103340250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_16
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 425
+        width: 14
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 627d8232c8adedb00800000000000000
+      internalID: 855361274667128614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_17
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 424
+        width: 19
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 610c6f2d6f35e0c80800000000000000
+      internalID: -8354647939159244778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_18
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 425
+        width: 39
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca395be678212ce40800000000000000
+      internalID: 5675118853327524780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_19
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 425
+        width: 39
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba9e203d6a4c218c0800000000000000
+      internalID: -4029942495759373909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_20
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 340
+        width: 24
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75e7f5da9f55cdee0800000000000000
+      internalID: -1235017666962424233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_21
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 341
+        width: 36
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac0b7aee61e865780800000000000000
+      internalID: -8694605801447771958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_22
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 341
+        width: 36
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4620f2838370944f0800000000000000
+      internalID: -844135517113089436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_23
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 340
+        width: 23
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da37598913a565be0800000000000000
+      internalID: -1488903457739541587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_24
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 341
+        width: 37
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9220b819a2283b70800000000000000
+      internalID: 8878884775019946655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_25
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 341
+        width: 37
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a19875dcbc3a9a030800000000000000
+      internalID: 3506513880603396378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_26
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 256
+        width: 26
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47fbd797d8d9b4820800000000000000
+      internalID: 2903587615724650356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_27
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 257
+        width: 25
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01ce7a2a18ece1fe0800000000000000
+      internalID: -1216307793168438256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_28
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 257
+        width: 26
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55ea87398194a91a0800000000000000
+      internalID: -6802043917287510443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_29
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 256
+        width: 25
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03b4aaa40df7e3e80800000000000000
+      internalID: -8196973739185124560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_30
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 257
+        width: 26
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be4cea8b8383423b0800000000000000
+      internalID: -5538239825491082005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_31
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 257
+        width: 25
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf1353f97e94b9700800000000000000
+      internalID: 548113038812983803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_32
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 172
+        width: 26
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32ac0f2593b1117a0800000000000000
+      internalID: -6408310861752907229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_33
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 173
+        width: 37
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f756990beadd35370800000000000000
+      internalID: 8310229479785588095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_34
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 173
+        width: 37
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b9a6360a25896450800000000000000
+      internalID: 6082539187279931828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_35
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 172
+        width: 23
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37ae5e84eb9cb2650800000000000000
+      internalID: 6209278330364357235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_36
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 173
+        width: 36
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6047fb5392a66d550800000000000000
+      internalID: 6185247863467897862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_37
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 173
+        width: 36
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad5347a5030a73480800000000000000
+      internalID: -8919484407447538214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_38
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 88
+        width: 17
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fd8342daa2d1af50800000000000000
+      internalID: 6891020535967485433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_39
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 94
+        width: 40
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4906251b2dfc4280800000000000000
+      internalID: -9057586389068674742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_40
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 89
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2cb1b7cb12175c90800000000000000
+      internalID: -7181251170295235538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_41
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 94
+        width: 40
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75b7365ef0876ede0800000000000000
+      internalID: -1304223032408835241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_42
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 89
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e8a39078d6467320800000000000000
+      internalID: 2555307733994940641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_43
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 88
+        width: 20
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae3e3b43a22d320d0800000000000000
+      internalID: -3448681810921004054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_44
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 89
+        width: 40
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d4fa1be905509d10800000000000000
+      internalID: 2130296124833723607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_45
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 89
+        width: 40
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5314469757f2c6cf0800000000000000
+      internalID: -257778897072668363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_46
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 4
+        width: 25
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e61d9be527657460800000000000000
+      internalID: 7238805388632332003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_47
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 5
+        width: 36
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 344134e147f42c520800000000000000
+      internalID: 2720824485027714115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_48
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 5
+        width: 36
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1126bcb08d7a3600800000000000000
+      internalID: 448809104752124188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_49
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 4
+        width: 23
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55142049ad27030c0800000000000000
+      internalID: -4598048936433663659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_50
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 5
+        width: 37
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd08d1f97ac6dfda0800000000000000
+      internalID: -5909447668855373601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0096_face_sheet_51
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 5
+        width: 37
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3c45b05d1079b6a0800000000000000
+      internalID: -6432987321511621571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      VX-0096_face_sheet_0: -7219498316115084594
+      VX-0096_face_sheet_1: 626474627313465351
+      VX-0096_face_sheet_10: -8374132961084292625
+      VX-0096_face_sheet_11: 5867337787547910424
+      VX-0096_face_sheet_12: 2211403237725503724
+      VX-0096_face_sheet_13: -1943827870848596254
+      VX-0096_face_sheet_14: -2187335883533759342
+      VX-0096_face_sheet_15: 2472330429103340250
+      VX-0096_face_sheet_16: 855361274667128614
+      VX-0096_face_sheet_17: -8354647939159244778
+      VX-0096_face_sheet_18: 5675118853327524780
+      VX-0096_face_sheet_19: -4029942495759373909
+      VX-0096_face_sheet_2: 3228011110090804112
+      VX-0096_face_sheet_20: -1235017666962424233
+      VX-0096_face_sheet_21: -8694605801447771958
+      VX-0096_face_sheet_22: -844135517113089436
+      VX-0096_face_sheet_23: -1488903457739541587
+      VX-0096_face_sheet_24: 8878884775019946655
+      VX-0096_face_sheet_25: 3506513880603396378
+      VX-0096_face_sheet_26: 2903587615724650356
+      VX-0096_face_sheet_27: -1216307793168438256
+      VX-0096_face_sheet_28: -6802043917287510443
+      VX-0096_face_sheet_29: -8196973739185124560
+      VX-0096_face_sheet_3: -8234251703918233709
+      VX-0096_face_sheet_30: -5538239825491082005
+      VX-0096_face_sheet_31: 548113038812983803
+      VX-0096_face_sheet_32: -6408310861752907229
+      VX-0096_face_sheet_33: 8310229479785588095
+      VX-0096_face_sheet_34: 6082539187279931828
+      VX-0096_face_sheet_35: 6209278330364357235
+      VX-0096_face_sheet_36: 6185247863467897862
+      VX-0096_face_sheet_37: -8919484407447538214
+      VX-0096_face_sheet_38: 6891020535967485433
+      VX-0096_face_sheet_39: -9057586389068674742
+      VX-0096_face_sheet_4: -4746802732933576089
+      VX-0096_face_sheet_40: -7181251170295235538
+      VX-0096_face_sheet_41: -1304223032408835241
+      VX-0096_face_sheet_42: 2555307733994940641
+      VX-0096_face_sheet_43: -3448681810921004054
+      VX-0096_face_sheet_44: 2130296124833723607
+      VX-0096_face_sheet_45: -257778897072668363
+      VX-0096_face_sheet_46: 7238805388632332003
+      VX-0096_face_sheet_47: 2720824485027714115
+      VX-0096_face_sheet_48: 448809104752124188
+      VX-0096_face_sheet_49: -4598048936433663659
+      VX-0096_face_sheet_5: 7701352379223810697
+      VX-0096_face_sheet_50: -5909447668855373601
+      VX-0096_face_sheet_51: -6432987321511621571
+      VX-0096_face_sheet_6: -6979090720975148087
+      VX-0096_face_sheet_7: -3982272270504696627
+      VX-0096_face_sheet_8: -6143855028049133042
+      VX-0096_face_sheet_9: 5640581836894352224
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

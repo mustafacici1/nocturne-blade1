@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e92eca7f9dd8734a974ccd8bacc2e36, type: 3}
+  m_Name: KaraKilicAssets
+  m_EditorClassIdentifier: 
+  heroFireSwordSheet: {fileID: 2800000, guid: 5ee05487fdb5f214bbb910466524cedc, type: 3}
+  heroNoEffectSheet: {fileID: 2800000, guid: c4be0f4d57176224aa8a8016a1e1c0e8, type: 3}
+  heroPortrait: {fileID: 2800000, guid: 3ce48d33afa65ad40984095e425c23f9, type: 3}
+  fireBallSheet: {fileID: 2800000, guid: 3f2fc2ac70697e647bb15cd0a6c86890, type: 3}
+  fireBreathSheet: {fileID: 2800000, guid: eaf658e1b133cbe49badf16bba18084b, type: 3}
+  npc1Idle: {fileID: 2800000, guid: 949d82a0f03c14149a65e5f762cd6437, type: 3}
+  npc1Run: {fileID: 2800000, guid: 48040994ed878ed43a6eac7a6ef38cbe, type: 3}
+  npc1Attack1: {fileID: 2800000, guid: 10bbbffe69715b248ba6bf5c0b0f1436, type: 3}
+  npc1Attack2: {fileID: 2800000, guid: 11dd416a0188fc34aac9c5d14c7a069c, type: 3}
+  npc1Hit: {fileID: 2800000, guid: 556fbce34b5fae04f865c74607e7cbc1, type: 3}
+  npc1Death: {fileID: 2800000, guid: 6631fde6ffcfe3942ac6bb62335a6eaa, type: 3}
+  npc2Idle: {fileID: 2800000, guid: e56265435d2cbd44883037059d9b7a84, type: 3}
+  npc2Run: {fileID: 2800000, guid: 75fd622a756411b4389569e615f280ad, type: 3}
+  npc2Attack1: {fileID: 2800000, guid: 0b2e92bdeb1dd5f4f97e2d8f62cafef3, type: 3}
+  npc2Attack2: {fileID: 2800000, guid: 7e3678c9e91988044a4883668fb22dc3, type: 3}
+  npc2Hit: {fileID: 2800000, guid: 19803bc1650957a44819854001a82cda, type: 3}
+  npc2Death: {fileID: 2800000, guid: 014e203b0fd1550489cadf350203828e, type: 3}
+  npc3Idle: {fileID: 2800000, guid: 185d794f3e264d640b843d807afecd58, type: 3}
+  npc3Run: {fileID: 2800000, guid: 701a39357d9aa794b8873bdda2769e33, type: 3}
+  npc3Attack1: {fileID: 2800000, guid: 87737f3eea73a92439b777a3000e06ce, type: 3}
+  npc3Attack2: {fileID: 2800000, guid: 1e2cdc9cdb0d6414d85c577bd496a17f, type: 3}
+  npc3Attack3: {fileID: 2800000, guid: d1f1f85f5b75cc74887f76d189825499, type: 3}
+  npc3Hit: {fileID: 2800000, guid: e3336ea1947b030488f2567bb070d933, type: 3}
+  npc3Death: {fileID: 2800000, guid: 576c5e1b68a762644a92f9f6a9704b11, type: 3}
+  pixelFont: {fileID: 12800000, guid: ff45e244b5d2b164bb9a65599f2b396f, type: 3}

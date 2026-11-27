@@ -1,0 +1,1599 @@
+fileFormatVersion: 2
+guid: 75d76a001e71c5e46a47265ff7888b76
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4518214756849025112
+    second: VX-0204_ortho_low_sheet_0
+  - first:
+      213: 5665100552786398759
+    second: VX-0204_ortho_low_sheet_1
+  - first:
+      213: -2623952373939252631
+    second: VX-0204_ortho_low_sheet_2
+  - first:
+      213: -3051839795450564806
+    second: VX-0204_ortho_low_sheet_3
+  - first:
+      213: 6255882261267040753
+    second: VX-0204_ortho_low_sheet_4
+  - first:
+      213: -7880811569748127559
+    second: VX-0204_ortho_low_sheet_5
+  - first:
+      213: -7483734715259632485
+    second: VX-0204_ortho_low_sheet_6
+  - first:
+      213: -3849057753178147834
+    second: VX-0204_ortho_low_sheet_7
+  - first:
+      213: -8102703804630321746
+    second: VX-0204_ortho_low_sheet_8
+  - first:
+      213: -4448900187962797112
+    second: VX-0204_ortho_low_sheet_9
+  - first:
+      213: -3407241143276258778
+    second: VX-0204_ortho_low_sheet_10
+  - first:
+      213: 5714552970875577994
+    second: VX-0204_ortho_low_sheet_11
+  - first:
+      213: -2688255748382020879
+    second: VX-0204_ortho_low_sheet_12
+  - first:
+      213: -8970936724638875357
+    second: VX-0204_ortho_low_sheet_13
+  - first:
+      213: -1273551150195913115
+    second: VX-0204_ortho_low_sheet_14
+  - first:
+      213: -8941647253408489303
+    second: VX-0204_ortho_low_sheet_15
+  - first:
+      213: 8896288345944802665
+    second: VX-0204_ortho_low_sheet_16
+  - first:
+      213: 4233006637809771373
+    second: VX-0204_ortho_low_sheet_17
+  - first:
+      213: -5284867796278814122
+    second: VX-0204_ortho_low_sheet_18
+  - first:
+      213: 9007770465452304376
+    second: VX-0204_ortho_low_sheet_19
+  - first:
+      213: 2158502678836223860
+    second: VX-0204_ortho_low_sheet_20
+  - first:
+      213: -4989066964010422520
+    second: VX-0204_ortho_low_sheet_21
+  - first:
+      213: -141627141884068050
+    second: VX-0204_ortho_low_sheet_22
+  - first:
+      213: -5980718098610262114
+    second: VX-0204_ortho_low_sheet_23
+  - first:
+      213: 1489554326682251563
+    second: VX-0204_ortho_low_sheet_24
+  - first:
+      213: -4474944035677815231
+    second: VX-0204_ortho_low_sheet_25
+  - first:
+      213: -2997021554223560245
+    second: VX-0204_ortho_low_sheet_26
+  - first:
+      213: 1249190293420940155
+    second: VX-0204_ortho_low_sheet_27
+  - first:
+      213: -5638264074732107467
+    second: VX-0204_ortho_low_sheet_28
+  - first:
+      213: 7444646521808203778
+    second: VX-0204_ortho_low_sheet_29
+  - first:
+      213: 6450320195150168873
+    second: VX-0204_ortho_low_sheet_30
+  - first:
+      213: -7242518929656895183
+    second: VX-0204_ortho_low_sheet_31
+  - first:
+      213: 7448957860480614269
+    second: VX-0204_ortho_low_sheet_32
+  - first:
+      213: -5991435863608453852
+    second: VX-0204_ortho_low_sheet_33
+  - first:
+      213: -174350253716237028
+    second: VX-0204_ortho_low_sheet_34
+  - first:
+      213: -5328066901367443976
+    second: VX-0204_ortho_low_sheet_35
+  - first:
+      213: -5467733300063518047
+    second: VX-0204_ortho_low_sheet_36
+  - first:
+      213: 8618998074428628837
+    second: VX-0204_ortho_low_sheet_37
+  - first:
+      213: -945917146913686298
+    second: VX-0204_ortho_low_sheet_38
+  - first:
+      213: 4664360088492002584
+    second: VX-0204_ortho_low_sheet_39
+  - first:
+      213: 3980876684456177268
+    second: VX-0204_ortho_low_sheet_40
+  - first:
+      213: 5252452556618707654
+    second: VX-0204_ortho_low_sheet_41
+  - first:
+      213: -6407584524317143831
+    second: VX-0204_ortho_low_sheet_42
+  - first:
+      213: 9083069914206336470
+    second: VX-0204_ortho_low_sheet_43
+  - first:
+      213: -4845952208918542970
+    second: VX-0204_ortho_low_sheet_44
+  - first:
+      213: 205978010748919552
+    second: VX-0204_ortho_low_sheet_45
+  - first:
+      213: -3157038241025393582
+    second: VX-0204_ortho_low_sheet_46
+  - first:
+      213: 1277742714889433750
+    second: VX-0204_ortho_low_sheet_47
+  - first:
+      213: -3625130561164716476
+    second: VX-0204_ortho_low_sheet_48
+  - first:
+      213: -4378082870651665009
+    second: VX-0204_ortho_low_sheet_49
+  - first:
+      213: 2784312619670043510
+    second: VX-0204_ortho_low_sheet_50
+  - first:
+      213: 9120651549790183697
+    second: VX-0204_ortho_low_sheet_51
+  - first:
+      213: -8823864320961436261
+    second: VX-0204_ortho_low_sheet_52
+  - first:
+      213: 4490802937152169388
+    second: VX-0204_ortho_low_sheet_53
+  - first:
+      213: 5440569341719442944
+    second: VX-0204_ortho_low_sheet_54
+  - first:
+      213: -2867860119475762791
+    second: VX-0204_ortho_low_sheet_55
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_0
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 592
+        width: 25
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8500ae0026ce3be30800000000000000
+      internalID: 4518214756849025112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_1
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 592
+        width: 25
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72ec3b110fa7e9e40800000000000000
+      internalID: 5665100552786398759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 592
+        width: 25
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 962decbd739d59bd0800000000000000
+      internalID: -2623952373939252631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_3
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 592
+        width: 25
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3fa4c810efa5a5d0800000000000000
+      internalID: -3051839795450564806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_4
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 592
+        width: 25
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f94d7385cb51d650800000000000000
+      internalID: 6255882261267040753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_5
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 592
+        width: 25
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b0df53b1abb1a290800000000000000
+      internalID: -7880811569748127559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_6
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 507
+        width: 24
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b94c0bf4dee642890800000000000000
+      internalID: -7483734715259632485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_7
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 516
+        width: 31
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6047adddd56659ac0800000000000000
+      internalID: -3849057753178147834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_8
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 509
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea5bdc4d1d96d8f80800000000000000
+      internalID: -8102703804630321746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_9
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 516
+        width: 31
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c31f4fa9d45242c0800000000000000
+      internalID: -4448900187962797112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_10
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 509
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62a3ce68b3c07b0d0800000000000000
+      internalID: -3407241143276258778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_11
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 507
+        width: 24
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a86213766ab2e4f40800000000000000
+      internalID: 5714552970875577994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_12
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 517
+        width: 39
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1faa94cc3a561bad0800000000000000
+      internalID: -2688255748382020879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_13
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 508
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 321c4693494d08380800000000000000
+      internalID: -8970936724638875357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_14
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 517
+        width: 39
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56e4849f9ff635ee0800000000000000
+      internalID: -1273551150195913115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_15
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 508
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a06db9a233e8e380800000000000000
+      internalID: -8941647253408489303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_16
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 423
+        width: 17
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 965cc77bd17f57b70800000000000000
+      internalID: 8896288345944802665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_17
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 426
+        width: 42
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d63a5821c19aeba30800000000000000
+      internalID: 4233006637809771373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_18
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 426
+        width: 42
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65a56ed5db068a6b0800000000000000
+      internalID: -5284867796278814122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_19
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 423
+        width: 17
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f72a8b5387020d70800000000000000
+      internalID: 9007770465452304376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_20
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 425
+        width: 42
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47f13ca00ca84fd10800000000000000
+      internalID: 2158502678836223860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_21
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 425
+        width: 42
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80fa589870643cab0800000000000000
+      internalID: -4989066964010422520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_22
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 340
+        width: 24
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2f32756dd6d80ef0800000000000000
+      internalID: -141627141884068050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_23
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 343
+        width: 39
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9fe5969398300da0800000000000000
+      internalID: -5980718098610262114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_24
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 343
+        width: 39
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b21ba83a4c5fba410800000000000000
+      internalID: 1489554326682251563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_25
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 340
+        width: 24
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14ebbabdb1ec5e1c0800000000000000
+      internalID: -4474944035677815231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_26
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 342
+        width: 37
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc9c05c76c07866d0800000000000000
+      internalID: -2997021554223560245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_27
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 342
+        width: 37
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7b983014f3065110800000000000000
+      internalID: 1249190293420940155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_28
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 257
+        width: 25
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5390fb362bcd0c1b0800000000000000
+      internalID: -5638264074732107467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_29
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 258
+        width: 25
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 200b9b27192b05760800000000000000
+      internalID: 7444646521808203778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_30
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 258
+        width: 25
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 923447fca04248950800000000000000
+      internalID: 6450320195150168873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_31
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 257
+        width: 25
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13922cee7676d7b90800000000000000
+      internalID: -7242518929656895183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_32
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 258
+        width: 25
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7ffcc435b3006760800000000000000
+      internalID: 7448957860480614269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_33
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 258
+        width: 25
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 425151773d42adca0800000000000000
+      internalID: -5991435863608453852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_34
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 172
+        width: 24
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c159eb43e55949df0800000000000000
+      internalID: -174350253716237028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_35
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 174
+        width: 37
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fd2a7ce167ee06b0800000000000000
+      internalID: -5328066901367443976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_36
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 174
+        width: 37
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a2c32b6885be14b0800000000000000
+      internalID: -5467733300063518047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_37
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 172
+        width: 24
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56f18125515dc9770800000000000000
+      internalID: 8618998074428628837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_38
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 175
+        width: 40
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ec3247dd5d6fd2f0800000000000000
+      internalID: -945917146913686298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_39
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 175
+        width: 40
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81d4313a9c22bb040800000000000000
+      internalID: 4664360088492002584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_40
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 87
+        width: 17
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47e25afb04aee3730800000000000000
+      internalID: 3980876684456177268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_41
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 89
+        width: 42
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c2b9d485c574e840800000000000000
+      internalID: 5252452556618707654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_42
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 89
+        width: 42
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ec49cfe2dfa317a0800000000000000
+      internalID: -6407584524317143831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_43
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 87
+        width: 17
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d57e4a76fb8d0e70800000000000000
+      internalID: 9083069914206336470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_44
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 90
+        width: 42
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68504e41428bfbcb0800000000000000
+      internalID: -4845952208918542970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_45
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 90
+        width: 42
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00f1b32d8e7cbd200800000000000000
+      internalID: 205978010748919552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_46
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 3
+        width: 24
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25c7b5d4272ff24d0800000000000000
+      internalID: -3157038241025393582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_47
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 13
+        width: 40
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 692f35bba347bb110800000000000000
+      internalID: 1277742714889433750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_48
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 4
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4465d5d16f2f0bdc0800000000000000
+      internalID: -3625130561164716476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_49
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 13
+        width: 40
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f85c59143dced33c0800000000000000
+      internalID: -4378082870651665009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_50
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 4
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67bf11f539dd3a620800000000000000
+      internalID: 2784312619670043510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_51
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 3
+        width: 24
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1112c51e240139e70800000000000000
+      internalID: 9120651549790183697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_52
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 5
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b95a9d2a6265b8580800000000000000
+      internalID: -8823864320961436261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_53
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 12
+        width: 31
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca56c316a79825e30800000000000000
+      internalID: 4490802937152169388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_54
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 5
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 006711dadf8c08b40800000000000000
+      internalID: 5440569341719442944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: VX-0204_ortho_low_sheet_55
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 12
+        width: 31
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99943297a605338d0800000000000000
+      internalID: -2867860119475762791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      VX-0204_ortho_low_sheet_0: 4518214756849025112
+      VX-0204_ortho_low_sheet_1: 5665100552786398759
+      VX-0204_ortho_low_sheet_10: -3407241143276258778
+      VX-0204_ortho_low_sheet_11: 5714552970875577994
+      VX-0204_ortho_low_sheet_12: -2688255748382020879
+      VX-0204_ortho_low_sheet_13: -8970936724638875357
+      VX-0204_ortho_low_sheet_14: -1273551150195913115
+      VX-0204_ortho_low_sheet_15: -8941647253408489303
+      VX-0204_ortho_low_sheet_16: 8896288345944802665
+      VX-0204_ortho_low_sheet_17: 4233006637809771373
+      VX-0204_ortho_low_sheet_18: -5284867796278814122
+      VX-0204_ortho_low_sheet_19: 9007770465452304376
+      VX-0204_ortho_low_sheet_2: -2623952373939252631
+      VX-0204_ortho_low_sheet_20: 2158502678836223860
+      VX-0204_ortho_low_sheet_21: -4989066964010422520
+      VX-0204_ortho_low_sheet_22: -141627141884068050
+      VX-0204_ortho_low_sheet_23: -5980718098610262114
+      VX-0204_ortho_low_sheet_24: 1489554326682251563
+      VX-0204_ortho_low_sheet_25: -4474944035677815231
+      VX-0204_ortho_low_sheet_26: -2997021554223560245
+      VX-0204_ortho_low_sheet_27: 1249190293420940155
+      VX-0204_ortho_low_sheet_28: -5638264074732107467
+      VX-0204_ortho_low_sheet_29: 7444646521808203778
+      VX-0204_ortho_low_sheet_3: -3051839795450564806
+      VX-0204_ortho_low_sheet_30: 6450320195150168873
+      VX-0204_ortho_low_sheet_31: -7242518929656895183
+      VX-0204_ortho_low_sheet_32: 7448957860480614269
+      VX-0204_ortho_low_sheet_33: -5991435863608453852
+      VX-0204_ortho_low_sheet_34: -174350253716237028
+      VX-0204_ortho_low_sheet_35: -5328066901367443976
+      VX-0204_ortho_low_sheet_36: -5467733300063518047
+      VX-0204_ortho_low_sheet_37: 8618998074428628837
+      VX-0204_ortho_low_sheet_38: -945917146913686298
+      VX-0204_ortho_low_sheet_39: 4664360088492002584
+      VX-0204_ortho_low_sheet_4: 6255882261267040753
+      VX-0204_ortho_low_sheet_40: 3980876684456177268
+      VX-0204_ortho_low_sheet_41: 5252452556618707654
+      VX-0204_ortho_low_sheet_42: -6407584524317143831
+      VX-0204_ortho_low_sheet_43: 9083069914206336470
+      VX-0204_ortho_low_sheet_44: -4845952208918542970
+      VX-0204_ortho_low_sheet_45: 205978010748919552
+      VX-0204_ortho_low_sheet_46: -3157038241025393582
+      VX-0204_ortho_low_sheet_47: 1277742714889433750
+      VX-0204_ortho_low_sheet_48: -3625130561164716476
+      VX-0204_ortho_low_sheet_49: -4378082870651665009
+      VX-0204_ortho_low_sheet_5: -7880811569748127559
+      VX-0204_ortho_low_sheet_50: 2784312619670043510
+      VX-0204_ortho_low_sheet_51: 9120651549790183697
+      VX-0204_ortho_low_sheet_52: -8823864320961436261
+      VX-0204_ortho_low_sheet_53: 4490802937152169388
+      VX-0204_ortho_low_sheet_54: 5440569341719442944
+      VX-0204_ortho_low_sheet_55: -2867860119475762791
+      VX-0204_ortho_low_sheet_6: -7483734715259632485
+      VX-0204_ortho_low_sheet_7: -3849057753178147834
+      VX-0204_ortho_low_sheet_8: -8102703804630321746
+      VX-0204_ortho_low_sheet_9: -4448900187962797112
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
