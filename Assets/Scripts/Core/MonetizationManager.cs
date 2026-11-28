@@ -7,7 +7,7 @@ using GoogleMobileAds.Api;
 using GoogleMobileAds.Common;
 #endif
 
-namespace AkaneGame
+namespace NocturneBlade
 {
     // Production-Ready App Store & Google Play Monetization Manager:
     // - Real Unity In-App Purchasing v5 (com.unity.purchasing 5.5.1) for all 4 Gold Packs + Apple/Google Restore Purchases!
@@ -54,7 +54,7 @@ namespace AkaneGame
         private InterstitialAd _interstitialAd;
 #endif
 
-        public bool IsAdFree => AkaneSave.Data.AdFreeUnlocked;
+        public bool IsAdFree => NocturneSave.Data.AdFreeUnlocked;
         public bool IsIapReady => _iapReady;
         public bool CanWatchShopGoldAd => (Time.realtimeSinceStartup - _lastShopAdTime) >= 45f;
 
@@ -110,10 +110,10 @@ namespace AkaneGame
 
                 await _storeController.Connect();
 
-                var definitions = new List<ProductDefinition>(AkaneConfig.GoldPacks.Length);
-                for (int i = 0; i < AkaneConfig.GoldPacks.Length; i++)
+                var definitions = new List<ProductDefinition>(NocturneConfig.GoldPacks.Length);
+                for (int i = 0; i < NocturneConfig.GoldPacks.Length; i++)
                 {
-                    string pid = AkaneConfig.GoldPacks[i].ProductId;
+                    string pid = NocturneConfig.GoldPacks[i].ProductId;
                     definitions.Add(new ProductDefinition(pid, pid, ProductType.Consumable));
                 }
 
@@ -160,10 +160,10 @@ namespace AkaneGame
             }
 
             // If store reports any previously confirmed purchase on this account, ensure AdFreeUnlocked stays active
-            if (orders.ConfirmedOrders != null && orders.ConfirmedOrders.Count > 0 && !AkaneSave.Data.AdFreeUnlocked)
+            if (orders.ConfirmedOrders != null && orders.ConfirmedOrders.Count > 0 && !NocturneSave.Data.AdFreeUnlocked)
             {
-                AkaneSave.Data.AdFreeUnlocked = true;
-                AkaneSave.Save();
+                NocturneSave.Data.AdFreeUnlocked = true;
+                NocturneSave.Save();
             }
         }
 
@@ -234,11 +234,11 @@ namespace AkaneGame
         {
             if (!string.IsNullOrEmpty(productId))
             {
-                for (int i = 0; i < AkaneConfig.GoldPacks.Length; i++)
+                for (int i = 0; i < NocturneConfig.GoldPacks.Length; i++)
                 {
-                    if (string.Equals(AkaneConfig.GoldPacks[i].ProductId, productId, StringComparison.OrdinalIgnoreCase))
+                    if (string.Equals(NocturneConfig.GoldPacks[i].ProductId, productId, StringComparison.OrdinalIgnoreCase))
                     {
-                        pack = AkaneConfig.GoldPacks[i];
+                        pack = NocturneConfig.GoldPacks[i];
                         return true;
                     }
                 }
@@ -249,13 +249,13 @@ namespace AkaneGame
 
         private void GrantPack(IapPackDef pack)
         {
-            AkaneSave.AddGold(pack.GoldAmount);
+            NocturneSave.AddGold(pack.GoldAmount);
             if (pack.RemovesAds)
             {
-                AkaneSave.Data.AdFreeUnlocked = true;
-                AkaneSave.Save();
+                NocturneSave.Data.AdFreeUnlocked = true;
+                NocturneSave.Save();
             }
-            AkaneAudio.Instance?.PlayUpgradeBuy();
+            NocturneAudio.Instance?.PlayUpgradeBuy();
 
             var cb = _pendingPurchaseCallback;
             _pendingPurchaseCallback = null;
@@ -361,7 +361,7 @@ namespace AkaneGame
         public bool ShouldShowSoftInterstitial()
         {
             if (IsAdFree) return false;
-            var d = AkaneSave.Data;
+            var d = NocturneSave.Data;
             if (d.TotalRuns <= OnboardingProtectedRuns) return false;
             if (d.RunsSinceInterstitial < RunsPerInterstitial) return false;
             if ((Time.realtimeSinceStartup - _lastInterstitialTime) < InterstitialCooldownSec) return false;
@@ -376,8 +376,8 @@ namespace AkaneGame
                 return;
             }
 
-            AkaneSave.Data.RunsSinceInterstitial = 0;
-            AkaneSave.Save();
+            NocturneSave.Data.RunsSinceInterstitial = 0;
+            NocturneSave.Save();
             _lastInterstitialTime = Time.realtimeSinceStartup;
 
 #if GOOGLE_MOBILE_ADS
@@ -404,8 +404,8 @@ namespace AkaneGame
             }
             LoadInterstitialAd();
 #endif
-            if (Application.isEditor && AkaneMenus.Instance != null)
-                AkaneMenus.Instance.ShowAdPreviewOverlay(Loc.Get("pack_noads"), 3.0f, true, onFinished, onFinished);
+            if (Application.isEditor && NocturneMenus.Instance != null)
+                NocturneMenus.Instance.ShowAdPreviewOverlay(Loc.Get("pack_noads"), 3.0f, true, onFinished, onFinished);
             else
                 onFinished?.Invoke();
         }
@@ -438,8 +438,8 @@ namespace AkaneGame
             }
             LoadRewardedAd();
 #endif
-            if (Application.isEditor && AkaneMenus.Instance != null)
-                AkaneMenus.Instance.ShowAdPreviewOverlay(title, 4.5f, false, onRewarded, onCancelled);
+            if (Application.isEditor && NocturneMenus.Instance != null)
+                NocturneMenus.Instance.ShowAdPreviewOverlay(title, 4.5f, false, onRewarded, onCancelled);
             else
                 onCancelled?.Invoke();
         }
@@ -450,8 +450,8 @@ namespace AkaneGame
             ShowRewardedAd(Loc.Format("shop_ad_t", RewardedShopGold), () =>
             {
                 _lastShopAdTime = Time.realtimeSinceStartup;
-                AkaneSave.AddGold(RewardedShopGold);
-                AkaneAudio.Instance?.PlayGoldPickup();
+                NocturneSave.AddGold(RewardedShopGold);
+                NocturneAudio.Instance?.PlayGoldPickup();
                 onRewarded?.Invoke();
             });
         }

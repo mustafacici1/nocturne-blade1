@@ -3,12 +3,12 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
-namespace AkaneGame
+namespace NocturneBlade
 {
     // Moody dim-amber 2.5D camera (ZERO harsh white bloom!) + cinematic live loading-screen framing!
-    public class AkaneCamera : MonoBehaviour
+    public class NocturneCamera : MonoBehaviour
     {
-        public static AkaneCamera Instance { get; private set; }
+        public static NocturneCamera Instance { get; private set; }
 
         private Camera _cam;
         private Vector3 _smoothPos = new Vector3(0, 0, -10);
@@ -32,14 +32,14 @@ namespace AkaneGame
             Instance = this;
             _cam = cam;
             _cam.orthographic = true;
-            _cam.orthographicSize = AkaneConfig.CameraOrtho;
+            _cam.orthographicSize = NocturneConfig.CameraOrtho;
             _cam.backgroundColor = new Color(0.02f, 0.016f, 0.022f, 1f);
             _cam.transform.position = _smoothPos;
 
             var camData = cam.GetComponent<UniversalAdditionalCameraData>() ?? cam.gameObject.AddComponent<UniversalAdditionalCameraData>();
             camData.renderPostProcessing = true;
 
-            var volGo = new GameObject("AkanePostVolume");
+            var volGo = new GameObject("NocturnePostVolume");
             volGo.transform.SetParent(transform, false);
             var vol = volGo.AddComponent<Volume>();
             vol.isGlobal = true;
@@ -78,37 +78,37 @@ namespace AkaneGame
             _flashSr.sortingOrder = 500;
 
             ApplyQuality();
-            AkaneEvents.OnSettingsChanged += ApplyQuality;
+            NocturneEvents.OnSettingsChanged += ApplyQuality;
         }
 
-        private void OnDestroy() => AkaneEvents.OnSettingsChanged -= ApplyQuality;
+        private void OnDestroy() => NocturneEvents.OnSettingsChanged -= ApplyQuality;
 
         public void ApplyQuality()
         {
-            if (_bloom != null) _bloom.active = !AkaneSave.Data.Settings.LowQuality;
+            if (_bloom != null) _bloom.active = !NocturneSave.Data.Settings.LowQuality;
         }
 
         public void AddShake(float amt)
         {
-            if (!AkaneSave.Data.Settings.ScreenShake) return;
+            if (!NocturneSave.Data.Settings.ScreenShake) return;
             _trauma = Mathf.Clamp01(_trauma + amt);
         }
 
         public void Punch(Vector2 dir, float strength)
         {
-            if (!AkaneSave.Data.Settings.ScreenShake || dir.sqrMagnitude < 0.001f) return;
+            if (!NocturneSave.Data.Settings.ScreenShake || dir.sqrMagnitude < 0.001f) return;
             _punch = Vector2.ClampMagnitude(_punch + dir.normalized * strength, 0.48f);
         }
 
         public void ZoomPunch(float amount)
         {
-            if (!AkaneSave.Data.Settings.ScreenShake) return;
+            if (!NocturneSave.Data.Settings.ScreenShake) return;
             _zoomPunch = Mathf.Clamp(_zoomPunch + amount, 0f, 0.55f);
         }
 
         public void HitStop(float sec)
         {
-            if (AkaneGameManager.Instance != null && AkaneGameManager.Instance.State == GameState.Playing)
+            if (NocturneBladeManager.Instance != null && NocturneBladeManager.Instance.State == GameState.Playing)
                 _hitstop = Mathf.Max(_hitstop, Mathf.Min(sec, 0.090f));
         }
 
@@ -122,7 +122,7 @@ namespace AkaneGame
         public void Flash(Color col, float dur = 0.24f, float alpha = 0.24f)
         {
             if (_flashSr == null) return;
-            if (col.r > 0.88f && col.g > 0.88f && col.b > 0.88f) col = AkaneConfig.NeonGold;
+            if (col.r > 0.88f && col.g > 0.88f && col.b > 0.88f) col = NocturneConfig.NeonGold;
             _aberration = Mathf.Max(_aberration, 0.36f);
             _flashSr.DOKill(false);
             _flashSr.color = new Color(col.r, col.g, col.b, Mathf.Min(alpha, 0.28f));
@@ -135,15 +135,15 @@ namespace AkaneGame
             float udt = Time.unscaledDeltaTime;
 
             float aspect = Mathf.Max(0.55f, _cam.aspect);
-            float baseOrtho = aspect < 1.35f ? AkaneConfig.CameraOrtho * (1.35f / aspect) : AkaneConfig.CameraOrtho;
+            float baseOrtho = aspect < 1.35f ? NocturneConfig.CameraOrtho * (1.35f / aspect) : NocturneConfig.CameraOrtho;
             if (_cinematicLoadingView) baseOrtho = 5.6f; // Clean close-up of our hero during mini opening scene!
 
             _zoomPunch = Mathf.Lerp(_zoomPunch, 0f, 1f - Mathf.Exp(-14f * udt));
             float targetOrtho = Mathf.Clamp(baseOrtho - _zoomPunch, 5.2f, 9.4f);
             _cam.orthographicSize = Mathf.Lerp(_cam.orthographicSize, targetOrtho, 1f - Mathf.Exp(-8f * udt));
 
-            if (AkaneGameManager.Instance != null && AkaneGameManager.Instance.State == GameState.Playing
-                && (AkanePlayer.Instance == null || !AkanePlayer.Instance.IsDragonSlayerActive))
+            if (NocturneBladeManager.Instance != null && NocturneBladeManager.Instance.State == GameState.Playing
+                && (NocturnePlayer.Instance == null || !NocturnePlayer.Instance.IsDragonSlayerActive))
             {
                 if (_hitstop > 0f) { _hitstop -= udt; Time.timeScale = 0.04f; }
                 else if (_slowMoTimer > 0f) { _slowMoTimer -= udt; Time.timeScale = _slowMoScale; }
@@ -158,22 +158,22 @@ namespace AkaneGame
             }
 
             Vector3 goal = new Vector3(0f, 0.6f, -10f);
-            if (_cinematicLoadingView && AkanePlayer.Instance != null)
+            if (_cinematicLoadingView && NocturnePlayer.Instance != null)
             {
                 // Slow cinematic tracking pan across our Fire Warrior standing under warm amber streetlamps!
-                Vector2 p = AkanePlayer.Instance.Position;
+                Vector2 p = NocturnePlayer.Instance.Position;
                 float panX = Mathf.Sin(Time.unscaledTime * 0.45f) * 1.4f;
                 goal = new Vector3(p.x + panX, p.y + 0.55f, -10f);
             }
-            else if (AkanePlayer.Instance != null && AkaneGameManager.Instance != null && AkaneGameManager.Instance.State == GameState.Playing)
+            else if (NocturnePlayer.Instance != null && NocturneBladeManager.Instance != null && NocturneBladeManager.Instance.State == GameState.Playing)
             {
-                Vector2 p = AkanePlayer.Instance.Position;
-                Vector2 look = (AkanePlayer.Instance.AimWorldPos - p) * 0.14f;
+                Vector2 p = NocturnePlayer.Instance.Position;
+                Vector2 look = (NocturnePlayer.Instance.AimWorldPos - p) * 0.14f;
                 look = Vector2.ClampMagnitude(look, 2.2f);
                 // 2.5D Beat-'em-Up Camera: tracks hero smoothly across the boulevard X while keeping Paris skyline & crowd framed on top!
                 float halfViewH = _cam.orthographicSize;
                 float halfViewW = halfViewH * aspect;
-                float maxX = Mathf.Max(1f, AkaneConfig.ArenaHalfW + 1.6f - halfViewW);
+                float maxX = Mathf.Max(1f, NocturneConfig.ArenaHalfW + 1.6f - halfViewW);
                 float camX = Mathf.Clamp(p.x + look.x, -maxX, maxX);
                 float camY = Mathf.Clamp(1.05f + p.y * 0.38f, -1.1f, 3.0f);
                 goal = new Vector3(camX, camY, -10f);

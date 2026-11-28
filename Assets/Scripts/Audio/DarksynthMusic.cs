@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace AkaneGame
+namespace NocturneBlade
 {
     // Driving 138 BPM Neo-Istanbul Anatolian-Cyberpunk Darksynth soundtrack (Turkish Hicaz Makam!)
     public class DarksynthMusic : MonoBehaviour
@@ -61,7 +61,7 @@ namespace AkaneGame
             if (_layers == null) return;
             float dt = Time.unscaledDeltaTime;
             _duck = Mathf.MoveTowards(_duck, 1f, dt * 2.8f);
-            float gain = AkaneSave.Data.Settings.MasterVolume * AkaneSave.Data.Settings.MusicVolume * _duck * 0.42f;
+            float gain = NocturneSave.Data.Settings.MasterVolume * NocturneSave.Data.Settings.MusicVolume * _duck * 0.42f;
             for (int i = 0; i < _layers.Length; i++)
             {
                 _cur[i] = Mathf.MoveTowards(_cur[i], _targets[i], dt * 1.4f);

@@ -2,7 +2,7 @@ using System.Collections;
 using DG.Tweening;
 using UnityEngine;
 
-namespace AkaneGame
+namespace NocturneBlade
 {
     // Distinct non-clumping AI per archetype + multi-direction fireball casters with ground telegraph traces
     // + Sekiro-style 1v1 Boss Duels: Boss leaps acrobatically around the neon Paris arena, then collapses EXHAUSTED!
@@ -67,7 +67,7 @@ namespace AkaneGame
             _flankSign = Random.value < 0.5f ? -1f : 1f;
             _orbitDist = Random.Range(3.2f, 5.4f);
             _flankPhaseTimer = Random.Range(0.8f, 2.4f);
-            _enteredPlaza = Mathf.Abs(spawnPos.x) < AkaneConfig.ArenaHalfW - 0.8f && Mathf.Abs(spawnPos.y) < AkaneConfig.ArenaHalfH - 0.8f;
+            _enteredPlaza = Mathf.Abs(spawnPos.x) < NocturneConfig.ArenaHalfW - 0.8f && Mathf.Abs(spawnPos.y) < NocturneConfig.ArenaHalfH - 0.8f;
             transform.position = new Vector3(spawnPos.x, spawnPos.y, 0f);
 
             _rig = gameObject.AddComponent<ArticulatedCharacter>();
@@ -121,9 +121,9 @@ namespace AkaneGame
                     _moveSpeed = 5.8f + Mathf.Min(2.6f, _bossTier * 0.34f);
                     Radius = 0.72f;
                     targetScale = 1.50f;
-                    _rig.BuildSpriteRig(KaraKilicAssetBank.Npc1, new Color(0.95f, 0.80f, 0.66f, 1f), targetScale, AkaneConfig.CyberPurple, 50);
-                    AkaneEvents.RaiseBossHp(1f, $"{_bossTitle} — {Loc.Get("boss_guard")}");
-                    AkaneAudio.Instance?.PlayBossIntro();
+                    _rig.BuildSpriteRig(KaraKilicAssetBank.Npc1, new Color(0.95f, 0.80f, 0.66f, 1f), targetScale, NocturneConfig.CyberPurple, 50);
+                    NocturneEvents.RaiseBossHp(1f, $"{_bossTitle} — {Loc.Get("boss_guard")}");
+                    NocturneAudio.Instance?.PlayBossIntro();
                     break;
                 }
 
@@ -136,9 +136,9 @@ namespace AkaneGame
                     _moveSpeed = 6.7f + Mathf.Min(2.8f, _bossTier * 0.34f);
                     Radius = 0.66f;
                     targetScale = 1.44f;
-                    _rig.BuildSpriteRig(KaraKilicAssetBank.Npc3, new Color(0.76f, 0.80f, 0.88f, 1f), targetScale, AkaneConfig.AcidGreen, 50);
-                    AkaneEvents.RaiseBossHp(1f, $"{_bossTitle} — {Loc.Get("boss_guard")}");
-                    AkaneAudio.Instance?.PlayBossIntro();
+                    _rig.BuildSpriteRig(KaraKilicAssetBank.Npc3, new Color(0.76f, 0.80f, 0.88f, 1f), targetScale, NocturneConfig.AcidGreen, 50);
+                    NocturneEvents.RaiseBossHp(1f, $"{_bossTitle} — {Loc.Get("boss_guard")}");
+                    NocturneAudio.Instance?.PlayBossIntro();
                     break;
                 }
             }
@@ -236,8 +236,8 @@ namespace AkaneGame
                     _bossLeapsDone = 0;
                     _attackCd = 0.50f;
                     _rig?.SetExhausted(false);
-                    AkaneEvents.RaiseBossHp(Mathf.Clamp01((float)Hp / MaxHp), $"{_bossTitle} — {Loc.Get("boss_guard")}");
-                    AkaneEvents.RaiseCallout(ChestCenter + Vector2.up * 0.95f, Loc.Get("boss_guard"), AkaneConfig.NeonPink);
+                    NocturneEvents.RaiseBossHp(Mathf.Clamp01((float)Hp / MaxHp), $"{_bossTitle} — {Loc.Get("boss_guard")}");
+                    NocturneEvents.RaiseCallout(ChestCenter + Vector2.up * 0.95f, Loc.Get("boss_guard"), NocturneConfig.NeonPink);
                 }
                 return;
             }
@@ -316,13 +316,13 @@ namespace AkaneGame
                     _vel = _lockedDir * 15.8f;
                     _rig.SetTelegraph(false);
                     _rig.TriggerLungeAnim();
-                    CombatVfx.Instance?.SpawnKatanaSlash(ChestCenter + _lockedDir * 0.45f, Mathf.Atan2(_lockedDir.y, _lockedDir.x) * Mathf.Rad2Deg, false, 0.90f, AkaneConfig.NeonPink);
+                    CombatVfx.Instance?.SpawnKatanaSlash(ChestCenter + _lockedDir * 0.45f, Mathf.Atan2(_lockedDir.y, _lockedDir.x) * Mathf.Rad2Deg, false, 0.90f, NocturneConfig.NeonPink);
                 }
             }
             else
             {
                 _stateTimer -= dt;
-                var player = AkanePlayer.Instance;
+                var player = NocturnePlayer.Instance;
                 if (player != null && Vector2.Distance(ChestCenter, player.ChestCenter) < Radius + 0.66f)
                 {
                     player.TakeDamage(_lockedDir, this);
@@ -359,13 +359,13 @@ namespace AkaneGame
                     _vel = _lockedDir * 12.6f;
                     _rig.SetTelegraph(false);
                     _rig.TriggerLungeAnim();
-                    CombatVfx.Instance?.SpawnKatanaSlash(ChestCenter + _lockedDir * 0.5f, Mathf.Atan2(_lockedDir.y, _lockedDir.x) * Mathf.Rad2Deg, false, 1.12f, AkaneConfig.NeonGold);
+                    CombatVfx.Instance?.SpawnKatanaSlash(ChestCenter + _lockedDir * 0.5f, Mathf.Atan2(_lockedDir.y, _lockedDir.x) * Mathf.Rad2Deg, false, 1.12f, NocturneConfig.NeonGold);
                 }
             }
             else
             {
                 _stateTimer -= dt;
-                var player = AkanePlayer.Instance;
+                var player = NocturnePlayer.Instance;
                 if (player != null && Vector2.Distance(ChestCenter, player.ChestCenter) < Radius + 0.68f)
                 {
                     player.TakeDamage(_lockedDir, this);
@@ -379,7 +379,7 @@ namespace AkaneGame
         // AI 3: MULTI-DIRECTION FIREBALL CASTER — Tighter fan volleys & faster fireballs!
         private void TickMultiFireCaster(float dt, Vector2 playerPos, Vector2 dir, float dist)
         {
-            Vector2 playerChest = AkanePlayer.Instance != null ? AkanePlayer.Instance.ChestCenter : (playerPos + Vector2.up * 0.58f);
+            Vector2 playerChest = NocturnePlayer.Instance != null ? NocturnePlayer.Instance.ChestCenter : (playerPos + Vector2.up * 0.58f);
             Vector2 aimToChest = (playerChest - ChestCenter).normalized;
 
             if (_phase == 0)
@@ -437,10 +437,10 @@ namespace AkaneGame
                             Vector2 d = _lockedVolleyDirs[i];
                             Vector2 muzzle = ChestCenter + d * 0.55f;
                             ArenaDirector.Instance?.SpawnEnemyFireball(muzzle, d * 15.6f);
-                            CombatVfx.Instance?.SpawnMuzzleFlash(muzzle, d, AkaneConfig.NeonGold);
+                            CombatVfx.Instance?.SpawnMuzzleFlash(muzzle, d, NocturneConfig.NeonGold);
                         }
                     }
-                    AkaneAudio.Instance?.PlayEnemyShot();
+                    NocturneAudio.Instance?.PlayEnemyShot();
                     _phase = 0;
                     _attackCd = 1.55f;
                 }
@@ -473,13 +473,13 @@ namespace AkaneGame
 
                 if (dist < 9.5f && _attackCd <= 0f)
                 {
-                    CombatVfx.Instance?.SpawnSmokePuff(Position, AkaneConfig.CyberPurple);
+                    CombatVfx.Instance?.SpawnSmokePuff(Position, NocturneConfig.CyberPurple);
                     Vector2 blinkPos = playerPos + Random.insideUnitCircle.normalized * 3.1f;
-                    blinkPos.x = Mathf.Clamp(blinkPos.x, -AkaneConfig.ArenaHalfW + 1.0f, AkaneConfig.ArenaHalfW - 1.0f);
-                    blinkPos.y = Mathf.Clamp(blinkPos.y, -AkaneConfig.ArenaHalfH + 1.0f, AkaneConfig.ArenaHalfH - 1.0f);
-                    blinkPos = AkaneConfig.ResolveObstacles(blinkPos, Radius);
+                    blinkPos.x = Mathf.Clamp(blinkPos.x, -NocturneConfig.ArenaHalfW + 1.0f, NocturneConfig.ArenaHalfW - 1.0f);
+                    blinkPos.y = Mathf.Clamp(blinkPos.y, -NocturneConfig.ArenaHalfH + 1.0f, NocturneConfig.ArenaHalfH - 1.0f);
+                    blinkPos = NocturneConfig.ResolveObstacles(blinkPos, Radius);
                     transform.position = new Vector3(blinkPos.x, blinkPos.y, 0f);
-                    CombatVfx.Instance?.SpawnSmokePuff(blinkPos, AkaneConfig.CyberPurple);
+                    CombatVfx.Instance?.SpawnSmokePuff(blinkPos, NocturneConfig.CyberPurple);
 
                     _lockedDir = (playerPos - blinkPos).normalized;
                     _phase = 1;
@@ -504,7 +504,7 @@ namespace AkaneGame
             else
             {
                 _stateTimer -= dt;
-                var player = AkanePlayer.Instance;
+                var player = NocturnePlayer.Instance;
                 if (player != null && Vector2.Distance(ChestCenter, player.ChestCenter) < Radius + 0.62f)
                 {
                     player.TakeDamage(_lockedDir, this);
@@ -520,9 +520,9 @@ namespace AkaneGame
         // =========================================================================
         private void StartBossLeap(Vector2 targetPos, float dur = 0.72f)
         {
-            targetPos.x = Mathf.Clamp(targetPos.x, -AkaneConfig.ArenaHalfW + 1.6f, AkaneConfig.ArenaHalfW - 1.6f);
-            targetPos.y = Mathf.Clamp(targetPos.y, -AkaneConfig.ArenaHalfH + 1.4f, AkaneConfig.ArenaHalfH - 1.4f);
-            targetPos = AkaneConfig.ResolveObstacles(targetPos, Radius);
+            targetPos.x = Mathf.Clamp(targetPos.x, -NocturneConfig.ArenaHalfW + 1.6f, NocturneConfig.ArenaHalfW - 1.6f);
+            targetPos.y = Mathf.Clamp(targetPos.y, -NocturneConfig.ArenaHalfH + 1.4f, NocturneConfig.ArenaHalfH - 1.4f);
+            targetPos = NocturneConfig.ResolveObstacles(targetPos, Radius);
 
             _isLeaping = true;
             _leapStart = Position;
@@ -536,16 +536,16 @@ namespace AkaneGame
 
             // Show clear landing danger hazard so player can dodge the shockwave slam!
             ArenaDirector.Instance?.SpawnBossHazard(targetPos, 2.35f, dur + 0.05f, Archetype == EnemyArchetype.BossGolgeAga ? 2 : 0);
-            CombatVfx.Instance?.SpawnSmokePuff(Position, Archetype == EnemyArchetype.BossGolgeAga ? AkaneConfig.AcidGreen : AkaneConfig.CyberPurple);
-            AkaneAudio.Instance?.PlayDash();
+            CombatVfx.Instance?.SpawnSmokePuff(Position, Archetype == EnemyArchetype.BossGolgeAga ? NocturneConfig.AcidGreen : NocturneConfig.CyberPurple);
+            NocturneAudio.Instance?.PlayDash();
         }
 
         private void OnBossLeapLanded(Vector2 playerPos)
         {
             _bossLeapsDone++;
-            AkaneCamera.Instance?.AddShake(0.45f);
+            NocturneCamera.Instance?.AddShake(0.45f);
             CombatVfx.Instance?.SpawnFireballExplosion(Position, Archetype == EnemyArchetype.BossGolgeAga ? 2 : 0, 1.35f);
-            AkaneAudio.Instance?.PlayFireballCast();
+            NocturneAudio.Instance?.PlayFireballCast();
 
             // Spray ring of fireballs on slam!
             int fan = 5 + Mathf.Min(3, _bossTier);
@@ -578,8 +578,8 @@ namespace AkaneGame
             _vel = Vector2.zero;
             _rig?.SetTelegraph(false);
             _rig?.SetExhausted(true);
-            AkaneEvents.RaiseBossHp(Mathf.Clamp01((float)Hp / MaxHp), $"{_bossTitle} — {Loc.Get("boss_tired")}");
-            AkaneEvents.RaiseCallout(ChestCenter + Vector2.up * 1.1f, Loc.Get("boss_tired"), AkaneConfig.AcidGreen);
+            NocturneEvents.RaiseBossHp(Mathf.Clamp01((float)Hp / MaxHp), $"{_bossTitle} — {Loc.Get("boss_tired")}");
+            NocturneEvents.RaiseCallout(ChestCenter + Vector2.up * 1.1f, Loc.Get("boss_tired"), NocturneConfig.AcidGreen);
         }
 
         public void OnBossParriedByPlayer()
@@ -595,7 +595,7 @@ namespace AkaneGame
             _vel = Vector2.zero;
             _rig?.SetTelegraph(false);
 
-            var player = AkanePlayer.Instance;
+            var player = NocturnePlayer.Instance;
             if (player == null || player.IsDead)
             {
                 _executingPlayer = false;
@@ -605,13 +605,13 @@ namespace AkaneGame
             // Lock player completely — unavoidable Sekiro-style counter-parry execution!
             player.BeginBossExecutionLock();
 
-            AkaneAudio.Instance?.PlaySwordBlock();
+            NocturneAudio.Instance?.PlaySwordBlock();
             CombatVfx.Instance?.SpawnSwordClash(ChestCenter);
-            AkaneCamera.Instance?.AddShake(0.45f);
-            AkaneCamera.Instance?.ZoomPunch(0.48f);
-            AkaneCamera.Instance?.Flash(AkaneConfig.NeonPink, 0.30f, 0.22f);
-            AkaneEvents.RaiseCallout(ChestCenter + Vector2.up * 1.15f, Loc.Get("boss_parry"), AkaneConfig.NeonPink);
-            AkaneEvents.RaiseBanner(Loc.Get("boss_parry"), Loc.Get("boss_guard"), AkaneConfig.NeonPink);
+            NocturneCamera.Instance?.AddShake(0.45f);
+            NocturneCamera.Instance?.ZoomPunch(0.48f);
+            NocturneCamera.Instance?.Flash(NocturneConfig.NeonPink, 0.30f, 0.22f);
+            NocturneEvents.RaiseCallout(ChestCenter + Vector2.up * 1.15f, Loc.Get("boss_parry"), NocturneConfig.NeonPink);
+            NocturneEvents.RaiseBanner(Loc.Get("boss_parry"), Loc.Get("boss_guard"), NocturneConfig.NeonPink);
 
             Time.timeScale = 0.22f;
             yield return new WaitForSecondsRealtime(0.26f);
@@ -623,18 +623,18 @@ namespace AkaneGame
                     ? (player.Position - Position).normalized : Vector2.right;
                 Vector2 startPos = Position;
                 Vector2 endPos = player.Position + dirToPlayer * 1.85f;
-                endPos.x = Mathf.Clamp(endPos.x, -AkaneConfig.ArenaHalfW + 0.9f, AkaneConfig.ArenaHalfW - 0.9f);
-                endPos.y = Mathf.Clamp(endPos.y, -AkaneConfig.ArenaHalfH + 0.9f, AkaneConfig.ArenaHalfH - 0.9f);
-                endPos = AkaneConfig.ResolveObstacles(endPos, Radius);
+                endPos.x = Mathf.Clamp(endPos.x, -NocturneConfig.ArenaHalfW + 0.9f, NocturneConfig.ArenaHalfW - 0.9f);
+                endPos.y = Mathf.Clamp(endPos.y, -NocturneConfig.ArenaHalfH + 0.9f, NocturneConfig.ArenaHalfH - 0.9f);
+                endPos = NocturneConfig.ResolveObstacles(endPos, Radius);
 
                 transform.position = new Vector3(endPos.x, endPos.y, 0f);
                 _rig?.TriggerKatanaSwing();
                 float ang = Mathf.Atan2(dirToPlayer.y, dirToPlayer.x) * Mathf.Rad2Deg;
-                CombatVfx.Instance?.SpawnDragonBeam(startPos + Vector2.up * 0.6f, endPos + Vector2.up * 0.6f, AkaneConfig.NeonPink);
-                CombatVfx.Instance?.SpawnKatanaSlash(player.ChestCenter, ang, false, 1.95f, AkaneConfig.NeonPink);
-                CombatVfx.Instance?.SpawnCutLine(player.ChestCenter, ang + 25f, AkaneConfig.CyberPurple, 1.8f, true);
-                CombatVfx.Instance?.SpawnCutLine(player.ChestCenter, ang - 25f, AkaneConfig.NeonPink, 1.8f, true);
-                AkaneAudio.Instance?.PlayDragonSlash();
+                CombatVfx.Instance?.SpawnDragonBeam(startPos + Vector2.up * 0.6f, endPos + Vector2.up * 0.6f, NocturneConfig.NeonPink);
+                CombatVfx.Instance?.SpawnKatanaSlash(player.ChestCenter, ang, false, 1.95f, NocturneConfig.NeonPink);
+                CombatVfx.Instance?.SpawnCutLine(player.ChestCenter, ang + 25f, NocturneConfig.CyberPurple, 1.8f, true);
+                CombatVfx.Instance?.SpawnCutLine(player.ChestCenter, ang - 25f, NocturneConfig.NeonPink, 1.8f, true);
+                NocturneAudio.Instance?.PlayDragonSlash();
                 yield return new WaitForSecondsRealtime(0.18f);
             }
 
@@ -650,7 +650,7 @@ namespace AkaneGame
         {
             float cdBase = Mathf.Max(0.62f, 1.15f - _bossTier * 0.08f);
             float telegraphDur = Mathf.Max(0.28f, 0.42f - _bossTier * 0.025f);
-            Vector2 playerChest = AkanePlayer.Instance != null ? AkanePlayer.Instance.ChestCenter : (playerPos + Vector2.up * 0.58f);
+            Vector2 playerChest = NocturnePlayer.Instance != null ? NocturnePlayer.Instance.ChestCenter : (playerPos + Vector2.up * 0.58f);
 
             if (_phase == 0)
             {
@@ -689,16 +689,16 @@ namespace AkaneGame
                         _stateTimer = 0.25f;
                         _vel = _lockedDir * (20.5f + Mathf.Min(5f, _bossTier * 1.0f));
                         _rig.TriggerKatanaSwing();
-                        CombatVfx.Instance?.SpawnKatanaSlash(ChestCenter + _lockedDir * 0.8f, Mathf.Atan2(_lockedDir.y, _lockedDir.x) * Mathf.Rad2Deg, false, 1.55f, AkaneConfig.CyberPurple);
-                        AkaneAudio.Instance?.PlayDash();
+                        CombatVfx.Instance?.SpawnKatanaSlash(ChestCenter + _lockedDir * 0.8f, Mathf.Atan2(_lockedDir.y, _lockedDir.x) * Mathf.Rad2Deg, false, 1.55f, NocturneConfig.CyberPurple);
+                        NocturneAudio.Instance?.PlayDash();
                     }
                 }
             }
             else
             {
                 _stateTimer -= dt;
-                CombatVfx.Instance?.SpawnAfterimage(Position, AkaneConfig.CyberPurple);
-                var player = AkanePlayer.Instance;
+                CombatVfx.Instance?.SpawnAfterimage(Position, NocturneConfig.CyberPurple);
+                var player = NocturnePlayer.Instance;
                 if (player != null && Vector2.Distance(ChestCenter, player.ChestCenter) < Radius + 0.68f)
                 {
                     player.TakeDamage(_lockedDir, this);
@@ -714,7 +714,7 @@ namespace AkaneGame
         {
             float cdBase = Mathf.Max(0.55f, 1.05f - _bossTier * 0.08f);
             float telegraphDur = Mathf.Max(0.26f, 0.38f - _bossTier * 0.025f);
-            Vector2 playerChest = AkanePlayer.Instance != null ? AkanePlayer.Instance.ChestCenter : (playerPos + Vector2.up * 0.58f);
+            Vector2 playerChest = NocturnePlayer.Instance != null ? NocturnePlayer.Instance.ChestCenter : (playerPos + Vector2.up * 0.58f);
 
             if (_phase == 0)
             {
@@ -753,16 +753,16 @@ namespace AkaneGame
                         _stateTimer = 0.22f;
                         _vel = _lockedDir * (22.0f + Mathf.Min(5f, _bossTier * 1.0f));
                         _rig.TriggerKatanaSwing();
-                        CombatVfx.Instance?.SpawnKatanaSlash(ChestCenter + _lockedDir * 0.75f, Mathf.Atan2(_lockedDir.y, _lockedDir.x) * Mathf.Rad2Deg, true, 1.50f, AkaneConfig.AcidGreen);
-                        AkaneAudio.Instance?.PlayDash();
+                        CombatVfx.Instance?.SpawnKatanaSlash(ChestCenter + _lockedDir * 0.75f, Mathf.Atan2(_lockedDir.y, _lockedDir.x) * Mathf.Rad2Deg, true, 1.50f, NocturneConfig.AcidGreen);
+                        NocturneAudio.Instance?.PlayDash();
                     }
                 }
             }
             else
             {
                 _stateTimer -= dt;
-                CombatVfx.Instance?.SpawnAfterimage(Position, AkaneConfig.AcidGreen);
-                var player = AkanePlayer.Instance;
+                CombatVfx.Instance?.SpawnAfterimage(Position, NocturneConfig.AcidGreen);
+                var player = NocturnePlayer.Instance;
                 if (player != null && Vector2.Distance(ChestCenter, player.ChestCenter) < Radius + 0.64f)
                 {
                     player.TakeDamage(_lockedDir, this);
@@ -786,15 +786,15 @@ namespace AkaneGame
             if (!_enteredPlaza)
             {
                 // Jog cleanly in from the open side-alley onto the Neo-Istanbul plaza!
-                if (Mathf.Abs(next.x) < AkaneConfig.ArenaHalfW - 0.8f && Mathf.Abs(next.y) < AkaneConfig.ArenaHalfH - 0.8f)
+                if (Mathf.Abs(next.x) < NocturneConfig.ArenaHalfW - 0.8f && Mathf.Abs(next.y) < NocturneConfig.ArenaHalfH - 0.8f)
                     _enteredPlaza = true;
             }
             else
             {
-                next.x = Mathf.Clamp(next.x, -AkaneConfig.ArenaHalfW + 0.6f, AkaneConfig.ArenaHalfW - 0.6f);
-                next.y = Mathf.Clamp(next.y, -AkaneConfig.ArenaHalfH + 0.6f, AkaneConfig.ArenaHalfH - 0.6f);
+                next.x = Mathf.Clamp(next.x, -NocturneConfig.ArenaHalfW + 0.6f, NocturneConfig.ArenaHalfW - 0.6f);
+                next.y = Mathf.Clamp(next.y, -NocturneConfig.ArenaHalfH + 0.6f, NocturneConfig.ArenaHalfH - 0.6f);
             }
-            next = AkaneConfig.ResolveObstacles(next, Radius * 0.85f);
+            next = NocturneConfig.ResolveObstacles(next, Radius * 0.85f);
             transform.position = new Vector3(next.x, next.y, 0f);
             _rig?.UpdateAnimation(moveVel, aimDir, dt);
         }
@@ -813,7 +813,7 @@ namespace AkaneGame
                     CombatVfx.Instance?.SpawnSwordClash(ChestCenter);
                     return false;
                 }
-                if (!_executingPlayer && AkanePlayer.Instance != null && !AkanePlayer.Instance.IsDead)
+                if (!_executingPlayer && NocturnePlayer.Instance != null && !NocturnePlayer.Instance.IsDead)
                     StartCoroutine(BossCounterParryExecution());
                 return false;
             }
@@ -827,7 +827,7 @@ namespace AkaneGame
                 _staggerTimer = 0.25f;
                 CombatVfx.Instance?.SpawnSwordClash(ChestCenter - hitDir * 0.35f);
                 CombatVfx.Instance?.SpawnBloodHitSpray(Position, hitDir, 4);
-                AkaneAudio.Instance?.PlaySwordBlock();
+                NocturneAudio.Instance?.PlaySwordBlock();
                 return false;
             }
 
@@ -835,7 +835,7 @@ namespace AkaneGame
             if (IsBoss)
             {
                 string st = _bossExhaustedTimer > 0f ? Loc.Get("boss_tired") : Loc.Get("boss_guard");
-                AkaneEvents.RaiseBossHp(Mathf.Clamp01((float)Hp / MaxHp), $"{_bossTitle} — {st}");
+                NocturneEvents.RaiseBossHp(Mathf.Clamp01((float)Hp / MaxHp), $"{_bossTitle} — {st}");
             }
             else if (MaxHp > 1) _rig.SetOverheadHp((float)Hp / MaxHp);
 
@@ -858,23 +858,23 @@ namespace AkaneGame
             IsAlive = false;
             HideAimLines();
 
-            if (IsBoss) AkaneAudio.Instance?.PlayBossDeath();
-            else AkaneAudio.Instance?.PlayEnemyDeath();
+            if (IsBoss) NocturneAudio.Instance?.PlayBossDeath();
+            else NocturneAudio.Instance?.PlayEnemyDeath();
 
             if (_rig != null && _rig.AnimSet.Death != null)
                 CombatVfx.Instance?.SpawnDeathAnim(_rig.AnimSet.Death, Position, _rig.FacingLeft, _rig.BaseScale, _rig.BaseTint);
 
-            // Visceral Akane dismemberment: flying severed head + sliced torso + bouncing arterial blood spray!
+            // Visceral Nocturne dismemberment: flying severed head + sliced torso + bouncing arterial blood spray!
             CombatVfx.Instance?.SpawnDismemberment(Position, hitDir, IsBoss);
             CombatVfx.Instance?.SpawnBloodExplosion(Position, hitDir, IsBoss ? 2.1f : (isSpecial ? 1.40f : 1.12f));
             CombatVfx.Instance?.StampFloorBlood(Position, hitDir, IsBoss ? 2.0f : 1.15f);
 
             if (IsBoss)
             {
-                AkaneEvents.RaiseBossHp(-1f, "");
-                AkaneEvents.RaiseBanner($"{_bossTitle} {Loc.Get("boss_down")}", Loc.Get("duel_win"), AkaneConfig.NeonGold);
-                AkaneCamera.Instance?.Flash(AkaneConfig.NeonGold, 0.32f, 0.30f);
-                AkaneCamera.Instance?.AddShake(0.75f);
+                NocturneEvents.RaiseBossHp(-1f, "");
+                NocturneEvents.RaiseBanner($"{_bossTitle} {Loc.Get("boss_down")}", Loc.Get("duel_win"), NocturneConfig.NeonGold);
+                NocturneCamera.Instance?.Flash(NocturneConfig.NeonGold, 0.32f, 0.30f);
+                NocturneCamera.Instance?.AddShake(0.75f);
             }
 
             ArenaDirector.Instance?.TrySpawnGoldDrop(Position, Archetype, _bossTier);

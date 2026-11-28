@@ -3,7 +3,7 @@ using System.IO;
 using UnityEditor;
 using UnityEngine;
 
-namespace AkaneGame.EditorTools
+namespace NocturneBlade.EditorTools
 {
     public class PixelAssetImporter : AssetPostprocessor
     {

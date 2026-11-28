@@ -1,7 +1,7 @@
 using DG.Tweening;
 using UnityEngine;
 
-namespace AkaneGame
+namespace NocturneBlade
 {
     // Expressive, Juicy 2.5D Pixel-Art Animator:
     // - Living breathing idle rhythm + ambient Fire-Sword embers for Hero
@@ -158,7 +158,7 @@ namespace AkaneGame
                 _stamFillSr = fGo.AddComponent<SpriteRenderer>();
                 _stamFillSr.sprite = CyberArt.RectSolid;
                 _stamFillSr.material = CyberArt.DefaultMat;
-                _stamFillSr.color = AkaneConfig.HudBright;
+                _stamFillSr.color = NocturneConfig.HudBright;
                 _stamFillSr.sortingOrder = 236;
                 _stamBarFill = fGo.transform;
             }
@@ -169,7 +169,7 @@ namespace AkaneGame
             _stamBarFill.localScale = new Vector3(w, 0.66f, 1f);
             _stamBarFill.localPosition = new Vector3(-0.46f + w * 0.5f, 0f, 0f);
             if (_stamFillSr != null)
-                _stamFillSr.color = n <= 0.38f ? AkaneConfig.NeonPink : AkaneConfig.HudBright;
+                _stamFillSr.color = n <= 0.38f ? NocturneConfig.NeonPink : NocturneConfig.HudBright;
         }
 
         private static SpriteRenderer CreatePart(string n, Transform p, Sprite s, Color c, int order, Vector3 pos, Vector3 scale, bool additive = false)
@@ -204,7 +204,7 @@ namespace AkaneGame
         {
             _isExhausted = exhausted;
             if (BodySr != null)
-                BodySr.color = exhausted ? Color.Lerp(_baseTint, AkaneConfig.AcidGreen, 0.35f) : _baseTint;
+                BodySr.color = exhausted ? Color.Lerp(_baseTint, NocturneConfig.AcidGreen, 0.35f) : _baseTint;
         }
 
         public void SetJumpHeight(float h)

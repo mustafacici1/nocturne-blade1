@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace AkaneGame
+namespace NocturneBlade
 {
     // Atmospheric Dim-Amber Rainy Istanbul 2121 Crossroads:
     // Ornate Wrought-Iron Amber Streetlamps, Striped Bazaar Awnings with Fairy Lights,
@@ -96,10 +96,10 @@ namespace AkaneGame
             quad.transform.position = new Vector3(0, 0, 5f);
             quad.transform.localScale = new Vector3(96f, 54f, 1f);
 
-            var sh = Shader.Find("Akane/CyberRainArena") ?? Shader.Find("Sprites/Default");
+            var sh = Shader.Find("Nocturne/CyberRainArena") ?? Shader.Find("Sprites/Default");
             _arenaMat = new Material(sh);
-            _arenaMat.SetFloat(PropArenaHalfW, AkaneConfig.ArenaHalfW);
-            _arenaMat.SetFloat(PropArenaHalfH, AkaneConfig.ArenaHalfH);
+            _arenaMat.SetFloat(PropArenaHalfW, NocturneConfig.ArenaHalfW);
+            _arenaMat.SetFloat(PropArenaHalfH, NocturneConfig.ArenaHalfH);
             _arenaMat.SetFloat(PropLightning, 0f);
 
             var mr = quad.GetComponent<MeshRenderer>();
@@ -118,7 +118,7 @@ namespace AkaneGame
         // 100% Original Midnight Paris Haussmann Skyline, Neon Storefronts, Morris Columns & Cyber Totems!
         private void BuildProceduralParisCity()
         {
-            float hh = AkaneConfig.ArenaHalfH;
+            float hh = NocturneConfig.ArenaHalfH;
 
             Vector2[] bldSlots =
             {
@@ -235,8 +235,8 @@ namespace AkaneGame
         // Authentic Rainy Paris Street Craft: Misty Eiffel Tower Skyline, Art-Nouveau MÉTRO Arch, Bistro Awnings & Café Tables!
         private void BuildStreetDetailsAndAwnings()
         {
-            float hh = AkaneConfig.ArenaHalfH;
-            float hw = AkaneConfig.ArenaHalfW;
+            float hh = NocturneConfig.ArenaHalfH;
+            float hw = NocturneConfig.ArenaHalfW;
 
             // Iconic Misty Eiffel Tower Silhouette rising softly behind the north Haussmann rooftops!
             var eiffelGo = new GameObject("EiffelTowerSkyline");
@@ -303,9 +303,9 @@ namespace AkaneGame
 
         private void BuildScatteredStreetShops()
         {
-            for (int i = 0; i < AkaneConfig.Obstacles.Length; i++)
+            for (int i = 0; i < NocturneConfig.Obstacles.Length; i++)
             {
-                var o = AkaneConfig.Obstacles[i];
+                var o = NocturneConfig.Obstacles[i];
                 var go = new GameObject($"StreetProp_{o.Kind}_{i}");
                 go.transform.SetParent(transform, false);
                 go.transform.position = new Vector3(o.Center.x, o.Center.y, 0f);
@@ -327,7 +327,7 @@ namespace AkaneGame
 
         private void BuildPixelSpectatorCrowd()
         {
-            float hh = AkaneConfig.ArenaHalfH;
+            float hh = NocturneConfig.ArenaHalfH;
             Vector2[] spots =
             {
                 new Vector2(-18.2f, hh + 0.45f), new Vector2(-14.2f, hh + 0.50f),
@@ -369,7 +369,7 @@ namespace AkaneGame
         // 12 Ornate Wrought-Iron Istanbul Streetlamps casting DIM WARM YELLOW/AMBER LIGHT ("Los Sari Isik")!
         private void BuildDimAmberStreetLamps()
         {
-            float hh = AkaneConfig.ArenaHalfH;
+            float hh = NocturneConfig.ArenaHalfH;
 
             (Vector2 pos, bool north, Color col)[] lamps =
             {
@@ -425,7 +425,7 @@ namespace AkaneGame
         // Living Midnight Paris 2121 Traffic: Passing Cyber-Cars (with headlight beams + Doppler SFX!) & Patrol Hover-Drones!
         private void BuildLivingMidnightTraffic()
         {
-            float hh = AkaneConfig.ArenaHalfH;
+            float hh = NocturneConfig.ArenaHalfH;
 
             // 2 Passing Cyber-Cars: Car 0 glides along the upper background boulevard lane; Car 1 cruises along the lower foreground expressway!
             _cars = new CyberCarItem[2];
@@ -587,7 +587,7 @@ namespace AkaneGame
             // Animate Passing Midnight Paris Cyber-Cars + Doppler Car Pass-By Audio!
             if (_cars != null)
             {
-                float bound = AkaneConfig.ArenaHalfW + 14f;
+                float bound = NocturneConfig.ArenaHalfW + 14f;
                 for (int i = 0; i < _cars.Length; i++)
                 {
                     var car = _cars[i];
@@ -618,7 +618,7 @@ namespace AkaneGame
                         if (!car.SoundPlayed && Mathf.Abs(cp.x - _lastPlayerPos.x) < 16f)
                         {
                             car.SoundPlayed = true;
-                            AkaneAudio.Instance?.PlayCarPassBy();
+                            NocturneAudio.Instance?.PlayCarPassBy();
                         }
 
                         if (Mathf.Abs(cp.x) > bound + 2f)
@@ -635,7 +635,7 @@ namespace AkaneGame
             // Animate Cruising Hover Patrol Drones above the boulevard!
             if (_drones != null)
             {
-                float dBound = AkaneConfig.ArenaHalfW + 10f;
+                float dBound = NocturneConfig.ArenaHalfW + 10f;
                 for (int i = 0; i < _drones.Length; i++)
                 {
                     var d = _drones[i];
@@ -662,8 +662,8 @@ namespace AkaneGame
                 {
                     _stormEmberTimer = Mathf.Lerp(0.32f, 0.09f, _atmosphere);
                     Vector2 ep = new Vector2(
-                        Random.Range(-AkaneConfig.ArenaHalfW, AkaneConfig.ArenaHalfW),
-                        Random.Range(-AkaneConfig.ArenaHalfH, AkaneConfig.ArenaHalfH));
+                        Random.Range(-NocturneConfig.ArenaHalfW, NocturneConfig.ArenaHalfW),
+                        Random.Range(-NocturneConfig.ArenaHalfH, NocturneConfig.ArenaHalfH));
                     CombatVfx.Instance?.SpawnHeroEmber(ep);
                 }
             }
@@ -682,7 +682,7 @@ namespace AkaneGame
 
             // Spectator proximity crowd cheer! Running near the side crowd triggers live cheers & jumping fans!
             if (_crowdCheerCd > 0f) _crowdCheerCd -= dt;
-            bool playing = AkaneGameManager.Instance != null && AkaneGameManager.Instance.State == GameState.Playing;
+            bool playing = NocturneBladeManager.Instance != null && NocturneBladeManager.Instance.State == GameState.Playing;
             if (_spectators != null)
             {
                 int closestIdx = -1;
@@ -715,9 +715,9 @@ namespace AkaneGame
                 if (closestIdx >= 0 && _crowdCheerCd <= 0f)
                 {
                     _crowdCheerCd = 5.4f;
-                    AkaneAudio.Instance?.PlayCrowdCheer();
+                    NocturneAudio.Instance?.PlayCrowdCheer();
                     Vector2 spPos = _spectators[closestIdx].BasePos;
-                    AkaneEvents.RaiseCallout(spPos + Vector2.up * 1.1f, Loc.RandomCrowdShout(), AkaneConfig.NeonGold);
+                    NocturneEvents.RaiseCallout(spPos + Vector2.up * 1.1f, Loc.RandomCrowdShout(), NocturneConfig.NeonGold);
                     CheerSpectators(1.1f);
                 }
             }
@@ -727,8 +727,8 @@ namespace AkaneGame
             {
                 _rippleTimer = Mathf.Lerp(0.075f, 0.045f, _atmosphere);
                 Vector2 rp = new Vector2(
-                    Random.Range(-AkaneConfig.ArenaHalfW + 0.5f, AkaneConfig.ArenaHalfW - 0.5f),
-                    Random.Range(-AkaneConfig.ArenaHalfH + 0.5f, AkaneConfig.ArenaHalfH - 0.5f));
+                    Random.Range(-NocturneConfig.ArenaHalfW + 0.5f, NocturneConfig.ArenaHalfW - 0.5f),
+                    Random.Range(-NocturneConfig.ArenaHalfH + 0.5f, NocturneConfig.ArenaHalfH - 0.5f));
                 CombatVfx.Instance?.SpawnRainRipple(rp);
             }
 

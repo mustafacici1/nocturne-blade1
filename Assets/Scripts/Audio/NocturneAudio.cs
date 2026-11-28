@@ -1,10 +1,10 @@
 using UnityEngine;
 
-namespace AkaneGame
+namespace NocturneBlade
 {
-    public class AkaneAudio : MonoBehaviour
+    public class NocturneAudio : MonoBehaviour
     {
-        public static AkaneAudio Instance { get; private set; }
+        public static NocturneAudio Instance { get; private set; }
 
         private const int SR = 44100;
         private AudioSource[] _voices;
@@ -57,7 +57,7 @@ namespace AkaneGame
             _carPassBy = MakeCarPassBy(1.65f, 0.58f);
         }
 
-        private float Gain => AkaneSave.Data.Settings.MasterVolume * AkaneSave.Data.Settings.SfxVolume;
+        private float Gain => NocturneSave.Data.Settings.MasterVolume * NocturneSave.Data.Settings.SfxVolume;
 
         private void Update()
         {

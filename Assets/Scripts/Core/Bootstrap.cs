@@ -1,7 +1,7 @@
 using DG.Tweening;
 using UnityEngine;
 
-namespace AkaneGame
+namespace NocturneBlade
 {
     public class Bootstrap : MonoBehaviour
     {
@@ -12,7 +12,7 @@ namespace AkaneGame
         {
             if (_initialized) return;
             if (FindFirstObjectByType<Bootstrap>() != null) return;
-            var go = new GameObject("AkaneBootstrap");
+            var go = new GameObject("NocturneBootstrap");
             go.AddComponent<Bootstrap>();
         }
 
@@ -31,7 +31,7 @@ namespace AkaneGame
 
         private void BuildAll()
         {
-            AkaneSave.Load();
+            NocturneSave.Load();
             KaraKilicAssetBank.EnsureLoaded();
             DOTween.Init(false, true, LogBehaviour.ErrorsOnly);
             DOTween.SetTweensCapacity(650, 150);
@@ -49,22 +49,22 @@ namespace AkaneGame
                 cam.gameObject.AddComponent<AudioListener>();
             }
 
-            Create<AkaneCamera>("AkaneCamera").Initialize(cam);
+            Create<NocturneCamera>("NocturneCamera").Initialize(cam);
             Create<ArenaBackdropRig>("ArenaBackdropRig").Initialize();
             Create<CombatVfx>("CombatVfx").Initialize();
-            Create<AkaneAudio>("AkaneAudio").Initialize();
+            Create<NocturneAudio>("NocturneAudio").Initialize();
             Create<DarksynthMusic>("DarksynthMusic").Initialize();
             Create<MonetizationManager>("MonetizationManager").Initialize();
 
             Create<ArenaDirector>("ArenaDirector").Initialize();
-            Create<AkanePlayer>("AkanePlayer").Initialize();
+            Create<NocturnePlayer>("NocturnePlayer").Initialize();
 
-            var rootCanvas = AkaneUiKit.CreateRootCanvas();
-            Create<AkaneHud>("AkaneHud").Initialize(rootCanvas);
+            var rootCanvas = NocturneUiKit.CreateRootCanvas();
+            Create<NocturneHud>("NocturneHud").Initialize(rootCanvas);
             Create<MobileControls>("MobileControls").Initialize(rootCanvas);
-            Create<AkaneMenus>("AkaneMenus").Initialize(rootCanvas);
+            Create<NocturneMenus>("NocturneMenus").Initialize(rootCanvas);
 
-            Create<AkaneGameManager>("AkaneGameManager").Initialize();
+            Create<NocturneBladeManager>("NocturneBladeManager").Initialize();
         }
 
         private T Create<T>(string name) where T : Component

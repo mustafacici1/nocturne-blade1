@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace AkaneGame
+namespace NocturneBlade
 {
     public enum GameLanguage
     {
@@ -19,11 +19,11 @@ namespace AkaneGame
         {
             get
             {
-                int saved = AkaneSave.Data.Settings.Language;
+                int saved = NocturneSave.Data.Settings.Language;
                 if (saved < 0 || saved > 3)
                 {
                     saved = DetectSystemLanguage();
-                    AkaneSave.Data.Settings.Language = saved;
+                    NocturneSave.Data.Settings.Language = saved;
                 }
                 return (GameLanguage)saved;
             }
@@ -44,9 +44,9 @@ namespace AkaneGame
 
         public static void SetLanguage(GameLanguage lang)
         {
-            AkaneSave.Data.Settings.Language = (int)lang;
-            AkaneSave.Save();
-            AkaneEvents.RaiseLanguageChanged();
+            NocturneSave.Data.Settings.Language = (int)lang;
+            NocturneSave.Save();
+            NocturneEvents.RaiseLanguageChanged();
         }
 
         public static void CycleLanguage()

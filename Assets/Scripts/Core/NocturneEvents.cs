@@ -1,9 +1,9 @@
 using System;
 using UnityEngine;
 
-namespace AkaneGame
+namespace NocturneBlade
 {
-    public static class AkaneEvents
+    public static class NocturneEvents
     {
         public static event Action<GameState> OnStateChanged;
         public static event Action<int, int, int> OnKillComboChanged;     // kills, combo, killsToBoss

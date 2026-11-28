@@ -1,4 +1,4 @@
-Shader "Akane/CyberRainArena"
+Shader "Nocturne/CyberRainArena"
 {
     Properties
     {

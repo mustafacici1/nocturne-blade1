@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace AkaneGame
+namespace NocturneBlade
 {
-    // Crisp Pixel-Art sprite kit (FilterMode.Point) including fine-scaled NPC weapons, Akane cut lines,
+    // Crisp Pixel-Art sprite kit (FilterMode.Point) including fine-scaled NPC weapons, Nocturne cut lines,
     // off-screen arrows, and 64x64 hand-crafted upgrade showcase illustrations!
     public static class CyberArt
     {
@@ -135,10 +135,10 @@ namespace AkaneGame
             int style = index % 3;
             int tier = index / 3;
             Color accent = category == 0
-                ? AkaneConfig.Katanas[Mathf.Clamp(index, 0, AkaneConfig.Katanas.Length - 1)].Accent
+                ? NocturneConfig.Katanas[Mathf.Clamp(index, 0, NocturneConfig.Katanas.Length - 1)].Accent
                 : (category == 1
-                    ? AkaneConfig.Guns[Mathf.Clamp(index, 0, AkaneConfig.Guns.Length - 1)].Accent
-                    : AkaneConfig.Chips[Mathf.Clamp(index, 0, AkaneConfig.Chips.Length - 1)].Accent);
+                    ? NocturneConfig.Guns[Mathf.Clamp(index, 0, NocturneConfig.Guns.Length - 1)].Accent
+                    : NocturneConfig.Chips[Mathf.Clamp(index, 0, NocturneConfig.Chips.Length - 1)].Accent);
             return Get($"art_v2_{category}_{index}", () => MakeTieredItemArt(category, style, tier, accent));
         }
 
@@ -220,7 +220,7 @@ namespace AkaneGame
             return Build(t, 26f, new Vector2(0.5f, 0.5f));
         }
 
-        // Signature Akane white-hot diagonal razor cut line flashed across enemies on hit/kill!
+        // Signature Nocturne white-hot diagonal razor cut line flashed across enemies on hit/kill!
         private static Sprite MakeCutLine(int w, int h)
         {
             var t = new Texture2D(w, h, TextureFormat.RGBA32, false);
@@ -535,7 +535,7 @@ namespace AkaneGame
         {
             var t = new Texture2D(s, s, TextureFormat.RGBA32, false);
             var px = new Color[s * s];
-            Color accent = variant == 0 ? AkaneConfig.NeonCyan : (variant == 1 ? AkaneConfig.NeonGold : AkaneConfig.NeonPink);
+            Color accent = variant == 0 ? NocturneConfig.NeonCyan : (variant == 1 ? NocturneConfig.NeonGold : NocturneConfig.NeonPink);
             Color bladeHi = variant == 2 ? new Color(1f, 0.45f, 0.55f, 1f) : (variant == 1 ? new Color(0.45f, 1f, 1f, 1f) : new Color(0.92f, 0.96f, 1f, 1f));
             Color bladeLo = variant == 2 ? new Color(0.55f, 0.08f, 0.18f, 1f) : (variant == 1 ? new Color(0.08f, 0.55f, 0.68f, 1f) : new Color(0.45f, 0.52f, 0.65f, 1f));
 
@@ -581,7 +581,7 @@ namespace AkaneGame
             var px = new Color[s * s];
             float h = s * 0.5f;
             Color core = variant == 0 ? new Color(1f, 0.92f, 0.35f, 1f) : (variant == 1 ? new Color(0.55f, 1f, 1f, 1f) : new Color(1f, 0.45f, 0.95f, 1f));
-            Color mid = variant == 0 ? new Color(1f, 0.42f, 0.06f, 1f) : (variant == 1 ? AkaneConfig.NeonCyan : AkaneConfig.CyberPurple);
+            Color mid = variant == 0 ? new Color(1f, 0.42f, 0.06f, 1f) : (variant == 1 ? NocturneConfig.NeonCyan : NocturneConfig.CyberPurple);
             Color outer = variant == 0 ? new Color(0.75f, 0.08f, 0.14f, 1f) : (variant == 1 ? new Color(0.06f, 0.25f, 0.72f, 1f) : new Color(0.45f, 0.04f, 0.35f, 1f));
 
             for (int y = 0; y < s; y++)
@@ -654,7 +654,7 @@ namespace AkaneGame
                 bool neonTrim = (y == 46 || y == 28) && x >= 8 && x <= 56;
 
                 if (awning) px[y * w + x] = ((x / 6) % 2 == 0) ? new Color(0.84f, 0.10f, 0.22f, 1f) : new Color(0.95f, 0.72f, 0.16f, 1f);
-                else if (neonTrim) px[y * w + x] = AkaneConfig.NeonGold;
+                else if (neonTrim) px[y * w + x] = NocturneConfig.NeonGold;
                 else if (simits) px[y * w + x] = new Color(0.88f, 0.56f, 0.14f, 1f);
                 else if (glassCase) px[y * w + x] = (x <= 13 || x >= 51) ? new Color(0.20f, 0.22f, 0.30f, 1f) : new Color(0.32f, 0.24f, 0.12f, 0.82f);
                 else if (baseCart) px[y * w + x] = (y <= 15 || x <= 10 || x >= 54) ? new Color(0.08f, 0.08f, 0.14f, 1f) : new Color(0.58f, 0.08f, 0.16f, 1f);
@@ -681,9 +681,9 @@ namespace AkaneGame
                 bool slot = x >= 9 && x <= w - 10 && y >= 10 && y <= 18;
 
                 if (edge) px[y * w + x] = new Color(0.06f, 0.07f, 0.12f, 1f);
-                else if (drinks) px[y * w + x] = (y > 40) ? AkaneConfig.NeonPink : AkaneConfig.NeonCyan;
+                else if (drinks) px[y * w + x] = (y > 40) ? NocturneConfig.NeonPink : NocturneConfig.NeonCyan;
                 else if (screen) px[y * w + x] = new Color(0.06f, 0.22f, 0.30f, 1f);
-                else if (keypad) px[y * w + x] = (y % 3 == 0) ? AkaneConfig.NeonGold : new Color(0.16f, 0.18f, 0.26f, 1f);
+                else if (keypad) px[y * w + x] = (y % 3 == 0) ? NocturneConfig.NeonGold : new Color(0.16f, 0.18f, 0.26f, 1f);
                 else if (slot) px[y * w + x] = new Color(0.04f, 0.04f, 0.07f, 1f);
                 else if (body) px[y * w + x] = new Color(0.14f, 0.16f, 0.24f, 1f);
                 else px[y * w + x] = Color.clear;
@@ -706,8 +706,8 @@ namespace AkaneGame
                 bool roof = x >= 2 && x <= w - 3 && y >= 46 && y <= 60;
                 bool neonSign = x >= 16 && x <= w - 17 && y >= 51 && y <= 56;
 
-                if (neonSign) px[y * w + x] = ((x / 3) % 2 == 0) ? AkaneConfig.NeonCyan : AkaneConfig.NeonGold;
-                else if (roof) px[y * w + x] = (y == 46 || y == 60) ? AkaneConfig.NeonPink : new Color(0.10f, 0.10f, 0.18f, 1f);
+                if (neonSign) px[y * w + x] = ((x / 3) % 2 == 0) ? NocturneConfig.NeonCyan : NocturneConfig.NeonGold;
+                else if (roof) px[y * w + x] = (y == 46 || y == 60) ? NocturneConfig.NeonPink : new Color(0.10f, 0.10f, 0.18f, 1f);
                 else if (counter) px[y * w + x] = new Color(0.82f, 0.56f, 0.18f, 1f);
                 else if (window) px[y * w + x] = new Color(0.45f, 0.28f, 0.10f, 0.92f);
                 else if (body) px[y * w + x] = (x <= 9 || x >= w - 10) ? new Color(0.07f, 0.08f, 0.14f, 1f) : new Color(0.16f, 0.18f, 0.26f, 1f);
@@ -726,10 +726,10 @@ namespace AkaneGame
                 : (variant == 1 ? new Color(0.46f, 0.12f, 0.24f, 1f)
                 : (variant == 2 ? new Color(0.16f, 0.34f, 0.38f, 1f)
                 : new Color(0.28f, 0.16f, 0.38f, 1f)));
-            Color accent = variant == 0 ? AkaneConfig.NeonPink
-                : (variant == 1 ? AkaneConfig.NeonCyan
-                : (variant == 2 ? AkaneConfig.NeonGold
-                : AkaneConfig.NeonCyan));
+            Color accent = variant == 0 ? NocturneConfig.NeonPink
+                : (variant == 1 ? NocturneConfig.NeonCyan
+                : (variant == 2 ? NocturneConfig.NeonGold
+                : NocturneConfig.NeonCyan));
 
             for (int y = 0; y < h; y++)
             for (int x = 0; x < w; x++)
@@ -752,9 +752,9 @@ namespace AkaneGame
                 // Variant 2: White-amber Cayci apron!
                 bool apron = (variant == 2 && x >= 11 && x <= 20 && y >= 16 && y <= 27);
 
-                if (umbrellaCanopy) px[y * w + x] = (y == 41 || x == 4 || x == 28) ? AkaneConfig.NeonPink : new Color(0.45f, 0.08f, 0.18f, 0.92f);
+                if (umbrellaCanopy) px[y * w + x] = (y == 41 || x == 4 || x == 28) ? NocturneConfig.NeonPink : new Color(0.45f, 0.08f, 0.18f, 0.92f);
                 else if (umbrellaShaft) px[y * w + x] = new Color(0.55f, 0.58f, 0.68f, 1f);
-                else if (phoneGlow) px[y * w + x] = AkaneConfig.NeonCyan;
+                else if (phoneGlow) px[y * w + x] = NocturneConfig.NeonCyan;
                 else if (phoneArm) px[y * w + x] = coat;
                 else if (eyes) px[y * w + x] = accent;
                 else if (hair) px[y * w + x] = new Color(0.08f, 0.08f, 0.12f, 1f);
@@ -782,7 +782,7 @@ namespace AkaneGame
                 bool bar = x >= 4 && x <= w - 5 && y >= 14 && y <= 26;
                 bool edge = bar && (x <= 5 || x >= w - 6 || y == 14 || y == 26);
                 bool lamp = (y >= 26 && y <= 30) && ((x >= 8 && x <= 13) || (x >= w - 14 && x <= w - 9));
-                if (lamp) px[y * w + x] = AkaneConfig.NeonGold;
+                if (lamp) px[y * w + x] = NocturneConfig.NeonGold;
                 else if (edge) px[y * w + x] = new Color(0.06f, 0.06f, 0.10f, 1f);
                 else if (bar) px[y * w + x] = (((x + y) / 6) % 2 == 0) ? new Color(0.88f, 0.56f, 0.08f, 1f) : new Color(0.14f, 0.15f, 0.22f, 1f);
                 else if (legs) px[y * w + x] = new Color(0.18f, 0.20f, 0.26f, 1f);
@@ -823,7 +823,7 @@ namespace AkaneGame
             return Build(t, 28f, new Vector2(0.5f, 0.5f));
         }
 
-        // Severed pixel head/helmet gib for brutal Akane dismemberment kills!
+        // Severed pixel head/helmet gib for brutal Nocturne dismemberment kills!
         private static Sprite MakeGoreHead(int s)
         {
             var t = new Texture2D(s, s, TextureFormat.RGBA32, false);
@@ -848,7 +848,7 @@ namespace AkaneGame
             return Build(t, 36f, new Vector2(0.5f, 0.5f));
         }
 
-        // Sliced pixel upper-torso/armor gib for brutal Akane dismemberment kills!
+        // Sliced pixel upper-torso/armor gib for brutal Nocturne dismemberment kills!
         private static Sprite MakeGoreTorso(int w, int h)
         {
             var t = new Texture2D(w, h, TextureFormat.RGBA32, false);
@@ -885,10 +885,10 @@ namespace AkaneGame
                 {
                     bool ring = r > 0.72f && r < 0.86f;
                     if (r < 0.22f) px[y * s + x] = new Color(0.05f, 0.06f, 0.14f, 1f);
-                    else if (r < 0.42f) px[y * s + x] = AkaneConfig.NeonCyan;
+                    else if (r < 0.42f) px[y * s + x] = NocturneConfig.NeonCyan;
                     else if (r < 0.56f) px[y * s + x] = Color.white;
                     else if (r < 0.72f) px[y * s + x] = new Color(0.06f, 0.28f, 0.86f, 1f);
-                    else if (ring) px[y * s + x] = AkaneConfig.NeonGold;
+                    else if (ring) px[y * s + x] = NocturneConfig.NeonGold;
                     else px[y * s + x] = Color.clear;
                 }
                 else if (variant == 1) // Refleks Tılsımı (Golden Cyber-Hourglass & Guard Crest)
@@ -897,8 +897,8 @@ namespace AkaneGame
                     bool glass = Mathf.Abs(p.x) < Mathf.Abs(p.y) * 0.78f + 0.08f && Mathf.Abs(p.y) < 0.62f;
                     bool glow = r < 0.24f;
                     if (glow) px[y * s + x] = Color.white;
-                    else if (frame) px[y * s + x] = AkaneConfig.NeonGold;
-                    else if (glass) px[y * s + x] = AkaneConfig.NeonCyan;
+                    else if (frame) px[y * s + x] = NocturneConfig.NeonGold;
+                    else if (glass) px[y * s + x] = NocturneConfig.NeonCyan;
                     else px[y * s + x] = Color.clear;
                 }
                 else // Bozkurt Öfkesi (Crimson-Cyan Seljuk Star & Fang Crest)
@@ -910,7 +910,7 @@ namespace AkaneGame
                     bool fangs = inner && Mathf.Abs(p.x) < 0.24f && p.y < 0.15f && Mathf.Abs(Mathf.Abs(p.x) - 0.14f) < 0.07f;
                     if (fangs) px[y * s + x] = Color.white;
                     else if (inner) px[y * s + x] = new Color(0.10f, 0.05f, 0.14f, 1f);
-                    else if (star) px[y * s + x] = (Mathf.Sin(ang * 8f) > 0f) ? AkaneConfig.NeonPink : AkaneConfig.NeonGold;
+                    else if (star) px[y * s + x] = (Mathf.Sin(ang * 8f) > 0f) ? NocturneConfig.NeonPink : NocturneConfig.NeonGold;
                     else px[y * s + x] = Color.clear;
                 }
             }
@@ -1063,9 +1063,9 @@ namespace AkaneGame
             {
                 Vector2 p = (new Vector2(x + 0.5f, y + 0.5f) - new Vector2(h, h)) / h;
                 float hex = Mathf.Max(Mathf.Abs(p.x) * 0.866f + Mathf.Abs(p.y) * 0.5f, Mathf.Abs(p.y));
-                if (hex < 0.28f) px[y * s + x] = AkaneConfig.AcidGreen;
+                if (hex < 0.28f) px[y * s + x] = NocturneConfig.AcidGreen;
                 else if (hex < 0.52f) px[y * s + x] = new Color(0.08f, 0.06f, 0.16f, 1f);
-                else if (hex < 0.72f) px[y * s + x] = AkaneConfig.CyberPurple;
+                else if (hex < 0.72f) px[y * s + x] = NocturneConfig.CyberPurple;
                 else if (hex < 0.88f) px[y * s + x] = new Color(0.18f, 0.12f, 0.30f, 1f);
                 else px[y * s + x] = Color.clear;
             }

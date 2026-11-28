@@ -3,9 +3,9 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
-namespace AkaneGame.EditorTools
+namespace NocturneBlade.EditorTools
 {
-    public static class AkaneSetup
+    public static class NocturneSetup
     {
         [MenuItem("KaraKilic/1. Sahneyi ve Shader Ayarlarını Hazırla")]
         public static void PrepareScene()
@@ -21,14 +21,14 @@ namespace AkaneGame.EditorTools
 
             if (Object.FindFirstObjectByType<Bootstrap>() == null)
             {
-                var go = new GameObject("AkaneBootstrap");
+                var go = new GameObject("NocturneBootstrap");
                 go.AddComponent<Bootstrap>();
-                Undo.RegisterCreatedObjectUndo(go, "Create AkaneBootstrap");
+                Undo.RegisterCreatedObjectUndo(go, "Create NocturneBootstrap");
             }
 
             KaraKilicAssetBinder.BindAllAssets(true);
 
-            string[] shaders = { "Akane/CyberRainArena", "Sarkac/NeonAdditive", "KaraKilic/VoxelPropUnlit" };
+            string[] shaders = { "Nocturne/CyberRainArena", "Sarkac/NeonAdditive", "KaraKilic/VoxelPropUnlit" };
             var gs = AssetDatabase.LoadAssetAtPath<Object>("ProjectSettings/GraphicsSettings.asset");
             if (gs != null)
             {
@@ -58,7 +58,7 @@ namespace AkaneGame.EditorTools
             EditorUtility.DisplayDialog(
                 "KARA KILIÇ Kurulumu Tamamlandı!",
                 "• Neo-İstanbul Pixel-Art Shader'ı ve NeonAdditive build listesine eklendi.\n" +
-                "• Sahneye AkaneBootstrap yerleştirildi.\n\n" +
+                "• Sahneye NocturneBootstrap yerleştirildi.\n\n" +
                 "Kontroller:\n" +
                 "• WASD + Fare: Hareket & Nişan\n" +
                 "• Sol Tık: Yatağan Kesiği • Sağ Tık: Siber Piştov\n" +
@@ -72,7 +72,7 @@ namespace AkaneGame.EditorTools
         [MenuItem("KaraKilic/2. Kayıt Verisini Sıfırla")]
         public static void ResetSave()
         {
-            string path = System.IO.Path.Combine(Application.persistentDataPath, "akane_cyber_save_v1.json");
+            string path = System.IO.Path.Combine(Application.persistentDataPath, "nocturne_cyber_save_v1.json");
             if (System.IO.File.Exists(path)) System.IO.File.Delete(path);
             Debug.Log("[KARA KILIÇ] Kayıt verisi sıfırlandı.");
         }

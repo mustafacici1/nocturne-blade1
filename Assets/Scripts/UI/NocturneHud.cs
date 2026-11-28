@@ -4,16 +4,16 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-namespace AkaneGame
+namespace NocturneBlade
 {
     // Streamlined, High-Impact HUD:
     // - Top-Left: Clean HP Heart + Stamina Bar + Fireball Orbs + [E] Block Badge
     // - Top-Right: Crisp Kills + HUGE Animated COMBO Counter + Boss Progress
     // - Bottom-Center: Wide Dedicated [Q] & [R] Special Power Bar (always super visible!)
     // - Dual Illustrated Portrait Dialogue for Opening & 1v1 Boss Duels!
-    public class AkaneHud : MonoBehaviour
+    public class NocturneHud : MonoBehaviour
     {
-        public static AkaneHud Instance { get; private set; }
+        public static NocturneHud Instance { get; private set; }
         public bool IsDialogueOpen => _dialogueRoot != null && _dialogueRoot.activeSelf;
 
         private struct DialogueLine
@@ -108,19 +108,19 @@ namespace AkaneGame
         public void Initialize(RectTransform rootCanvas)
         {
             Instance = this;
-            var rootRt = AkaneUiKit.Rect("AkaneHud", rootCanvas);
-            AkaneUiKit.Stretch(rootRt);
+            var rootRt = NocturneUiKit.Rect("NocturneHud", rootCanvas);
+            NocturneUiKit.Stretch(rootRt);
             _root = rootRt.gameObject;
 
-            _arrowLayer = AkaneUiKit.Rect("OffscreenArrows", rootRt);
-            AkaneUiKit.Stretch(_arrowLayer);
+            _arrowLayer = NocturneUiKit.Rect("OffscreenArrows", rootRt);
+            NocturneUiKit.Stretch(_arrowLayer);
             BuildOffscreenArrowPool();
 
-            _calloutLayer = AkaneUiKit.Rect("Callouts", rootRt);
-            AkaneUiKit.Stretch(_calloutLayer);
+            _calloutLayer = NocturneUiKit.Rect("Callouts", rootRt);
+            NocturneUiKit.Stretch(_calloutLayer);
 
-            _soulLayer = AkaneUiKit.Rect("SoulOrbs", rootRt);
-            AkaneUiKit.Stretch(_soulLayer);
+            _soulLayer = NocturneUiKit.Rect("SoulOrbs", rootRt);
+            NocturneUiKit.Stretch(_soulLayer);
 
             BuildCleanTopLeft(rootRt);
             BuildBoldTopRight(rootRt);
@@ -129,20 +129,20 @@ namespace AkaneGame
             BuildDualDialogue(rootRt);
             BuildCrosshair(rootRt);
 
-            AkaneEvents.OnStateChanged += OnState;
-            AkaneEvents.OnVitalityChanged += OnVitality;
-            AkaneEvents.OnStaminaChanged += OnStamina;
-            AkaneEvents.OnAmmoChanged += OnAmmo;
-            AkaneEvents.OnSpecialChanged += OnSpecial;
-            AkaneEvents.OnSoulOrbSpawned += OnSoulOrbSpawned;
-            AkaneEvents.OnWaveChanged += OnWaveChanged;
-            AkaneEvents.OnBlockChanged += OnBlock;
-            AkaneEvents.OnKillComboChanged += OnKillCombo;
-            AkaneEvents.OnBossHpChanged += OnBoss;
-            AkaneEvents.OnGoldChanged += OnGold;
-            AkaneEvents.OnBanner += ShowBanner;
-            AkaneEvents.OnCallout += SpawnCallout;
-            AkaneEvents.OnLanguageChanged += RefreshLocalizedHud;
+            NocturneEvents.OnStateChanged += OnState;
+            NocturneEvents.OnVitalityChanged += OnVitality;
+            NocturneEvents.OnStaminaChanged += OnStamina;
+            NocturneEvents.OnAmmoChanged += OnAmmo;
+            NocturneEvents.OnSpecialChanged += OnSpecial;
+            NocturneEvents.OnSoulOrbSpawned += OnSoulOrbSpawned;
+            NocturneEvents.OnWaveChanged += OnWaveChanged;
+            NocturneEvents.OnBlockChanged += OnBlock;
+            NocturneEvents.OnKillComboChanged += OnKillCombo;
+            NocturneEvents.OnBossHpChanged += OnBoss;
+            NocturneEvents.OnGoldChanged += OnGold;
+            NocturneEvents.OnBanner += ShowBanner;
+            NocturneEvents.OnCallout += SpawnCallout;
+            NocturneEvents.OnLanguageChanged += RefreshLocalizedHud;
 
             RefreshLocalizedHud();
             _root.SetActive(false);
@@ -150,31 +150,31 @@ namespace AkaneGame
 
         private void OnDestroy()
         {
-            AkaneEvents.OnStateChanged -= OnState;
-            AkaneEvents.OnVitalityChanged -= OnVitality;
-            AkaneEvents.OnStaminaChanged -= OnStamina;
-            AkaneEvents.OnAmmoChanged -= OnAmmo;
-            AkaneEvents.OnSpecialChanged -= OnSpecial;
-            AkaneEvents.OnSoulOrbSpawned -= OnSoulOrbSpawned;
-            AkaneEvents.OnWaveChanged -= OnWaveChanged;
-            AkaneEvents.OnBlockChanged -= OnBlock;
-            AkaneEvents.OnKillComboChanged -= OnKillCombo;
-            AkaneEvents.OnBossHpChanged -= OnBoss;
-            AkaneEvents.OnGoldChanged -= OnGold;
-            AkaneEvents.OnBanner -= ShowBanner;
-            AkaneEvents.OnCallout -= SpawnCallout;
-            AkaneEvents.OnLanguageChanged -= RefreshLocalizedHud;
+            NocturneEvents.OnStateChanged -= OnState;
+            NocturneEvents.OnVitalityChanged -= OnVitality;
+            NocturneEvents.OnStaminaChanged -= OnStamina;
+            NocturneEvents.OnAmmoChanged -= OnAmmo;
+            NocturneEvents.OnSpecialChanged -= OnSpecial;
+            NocturneEvents.OnSoulOrbSpawned -= OnSoulOrbSpawned;
+            NocturneEvents.OnWaveChanged -= OnWaveChanged;
+            NocturneEvents.OnBlockChanged -= OnBlock;
+            NocturneEvents.OnKillComboChanged -= OnKillCombo;
+            NocturneEvents.OnBossHpChanged -= OnBoss;
+            NocturneEvents.OnGoldChanged -= OnGold;
+            NocturneEvents.OnBanner -= ShowBanner;
+            NocturneEvents.OnCallout -= SpawnCallout;
+            NocturneEvents.OnLanguageChanged -= RefreshLocalizedHud;
         }
 
         public void RefreshLocalizedHud()
         {
-            if (_blockKeyTxt != null) AkaneUiKit.SetSmartText(_blockKeyTxt, Loc.Get("hud_block"), true);
-            if (_totalKillsText != null) AkaneUiKit.SetSmartText(_totalKillsText, $"{Loc.Get("hud_total")}: {AkaneSave.Data.TotalKills}", true);
+            if (_blockKeyTxt != null) NocturneUiKit.SetSmartText(_blockKeyTxt, Loc.Get("hud_block"), true);
+            if (_totalKillsText != null) NocturneUiKit.SetSmartText(_totalKillsText, $"{Loc.Get("hud_total")}: {NocturneSave.Data.TotalKills}", true);
         }
 
         private static Image MakeIcon(string name, Transform parent, Sprite sprite, Color col)
         {
-            var rt = AkaneUiKit.Rect(name, parent);
+            var rt = NocturneUiKit.Rect(name, parent);
             var img = rt.gameObject.AddComponent<Image>();
             img.sprite = sprite;
             img.color = col;
@@ -187,7 +187,7 @@ namespace AkaneGame
         {
             for (int i = 0; i < 20; i++)
             {
-                var img = MakeIcon($"Arrow_{i}", _arrowLayer, CyberArt.OffscreenArrow, AkaneConfig.NeonPink);
+                var img = MakeIcon($"Arrow_{i}", _arrowLayer, CyberArt.OffscreenArrow, NocturneConfig.NeonPink);
                 img.rectTransform.sizeDelta = new Vector2(30f, 30f);
                 img.gameObject.SetActive(false);
                 _offscreenArrows.Add(img);
@@ -197,14 +197,14 @@ namespace AkaneGame
         // Ultra-Clean Top-Left: Hearts + Block Badge + Fireball Orbs + Gold (Stamina moved under hero's feet!)
         private void BuildCleanTopLeft(RectTransform rootRt)
         {
-            var box = AkaneUiKit.Rect("LeftMeters", rootRt);
+            var box = NocturneUiKit.Rect("LeftMeters", rootRt);
             box.anchorMin = new Vector2(0, 1); box.anchorMax = new Vector2(0, 1);
             box.pivot = new Vector2(0, 1);
             box.anchoredPosition = new Vector2(18f, -14f);
             box.sizeDelta = new Vector2(360f, 108f);
 
             // Row 1: HP Hearts + Block Badge
-            var hpRt = AkaneUiKit.Rect("HpRow", box);
+            var hpRt = NocturneUiKit.Rect("HpRow", box);
             hpRt.anchorMin = new Vector2(0f, 0.54f); hpRt.anchorMax = new Vector2(0.45f, 1f);
             hpRt.offsetMin = Vector2.zero; hpRt.offsetMax = Vector2.zero;
             var hpHlg = hpRt.gameObject.AddComponent<HorizontalLayoutGroup>();
@@ -212,27 +212,27 @@ namespace AkaneGame
             hpHlg.childAlignment = TextAnchor.MiddleLeft;
             _hpRow = hpRt;
 
-            var blkPanel = AkaneUiKit.SharpPanel("BlockBadge", box, AkaneConfig.HudPanel, AkaneConfig.HudBorder, false, true);
+            var blkPanel = NocturneUiKit.SharpPanel("BlockBadge", box, NocturneConfig.HudPanel, NocturneConfig.HudBorder, false, true);
             blkPanel.rectTransform.anchorMin = new Vector2(0.48f, 0.54f); blkPanel.rectTransform.anchorMax = new Vector2(0.92f, 0.96f);
             blkPanel.rectTransform.offsetMin = Vector2.zero; blkPanel.rectTransform.offsetMax = Vector2.zero;
 
-            _blockRing = AkaneUiKit.Rect("BlockFill", blkPanel.transform).gameObject.AddComponent<Image>();
-            AkaneUiKit.Stretch(_blockRing.rectTransform, 3f);
+            _blockRing = NocturneUiKit.Rect("BlockFill", blkPanel.transform).gameObject.AddComponent<Image>();
+            NocturneUiKit.Stretch(_blockRing.rectTransform, 3f);
             _blockRing.sprite = CyberArt.RectSolid;
             _blockRing.type = Image.Type.Filled; _blockRing.fillMethod = Image.FillMethod.Horizontal;
             _blockRing.color = new Color(0.66f, 0.34f, 0.98f, 0.28f);
             _blockRing.raycastTarget = false;
 
-            _blockIcon = MakeIcon("ShieldIco", blkPanel.transform, CyberArt.IconShield, AkaneConfig.HudBright);
+            _blockIcon = MakeIcon("ShieldIco", blkPanel.transform, CyberArt.IconShield, NocturneConfig.HudBright);
             _blockIcon.rectTransform.anchorMin = new Vector2(0.08f, 0.14f); _blockIcon.rectTransform.anchorMax = new Vector2(0.36f, 0.86f);
             _blockIcon.rectTransform.offsetMin = Vector2.zero; _blockIcon.rectTransform.offsetMax = Vector2.zero;
 
-            _blockKeyTxt = AkaneUiKit.Text("BlkKey", blkPanel.transform, Loc.Get("hud_block"), 20, Color.white, TextAnchor.MiddleCenter, true);
+            _blockKeyTxt = NocturneUiKit.Text("BlkKey", blkPanel.transform, Loc.Get("hud_block"), 20, Color.white, TextAnchor.MiddleCenter, true);
             _blockKeyTxt.rectTransform.anchorMin = new Vector2(0.36f, 0f); _blockKeyTxt.rectTransform.anchorMax = new Vector2(0.95f, 1f);
             _blockKeyTxt.rectTransform.offsetMin = Vector2.zero; _blockKeyTxt.rectTransform.offsetMax = Vector2.zero;
 
             // Row 2: Fireball Charges + Gold Counter
-            var ammoRt = AkaneUiKit.Rect("AmmoRow", box);
+            var ammoRt = NocturneUiKit.Rect("AmmoRow", box);
             ammoRt.anchorMin = new Vector2(0f, 0.04f); ammoRt.anchorMax = new Vector2(0.56f, 0.44f);
             ammoRt.offsetMin = Vector2.zero; ammoRt.offsetMax = Vector2.zero;
             var aHlg = ammoRt.gameObject.AddComponent<HorizontalLayoutGroup>();
@@ -240,13 +240,13 @@ namespace AkaneGame
             aHlg.childAlignment = TextAnchor.MiddleLeft;
             _ammoRow = ammoRt;
 
-            var goldBox = AkaneUiKit.SharpPanel("GoldHud", box, AkaneConfig.HudPanel, AkaneConfig.HudBorder, false, false);
+            var goldBox = NocturneUiKit.SharpPanel("GoldHud", box, NocturneConfig.HudPanel, NocturneConfig.HudBorder, false, false);
             goldBox.rectTransform.anchorMin = new Vector2(0.58f, 0.04f); goldBox.rectTransform.anchorMax = new Vector2(0.96f, 0.44f);
             goldBox.rectTransform.offsetMin = Vector2.zero; goldBox.rectTransform.offsetMax = Vector2.zero;
             var coinIco = MakeIcon("CoinIco", goldBox.transform, CyberArt.GoldCoin, Color.white);
             coinIco.rectTransform.anchorMin = new Vector2(0.06f, 0.14f); coinIco.rectTransform.anchorMax = new Vector2(0.28f, 0.86f);
             coinIco.rectTransform.offsetMin = Vector2.zero; coinIco.rectTransform.offsetMax = Vector2.zero;
-            _goldTxt = AkaneUiKit.Text("GoldVal", goldBox.transform, $"{AkaneSave.Data.Gold} G", 20, AkaneConfig.NeonGold, TextAnchor.MiddleRight, true);
+            _goldTxt = NocturneUiKit.Text("GoldVal", goldBox.transform, $"{NocturneSave.Data.Gold} G", 20, NocturneConfig.NeonGold, TextAnchor.MiddleRight, true);
             _goldTxt.rectTransform.anchorMin = new Vector2(0.28f, 0f); _goldTxt.rectTransform.anchorMax = new Vector2(0.92f, 1f);
             _goldTxt.rectTransform.offsetMin = Vector2.zero; _goldTxt.rectTransform.offsetMax = Vector2.zero;
         }
@@ -254,61 +254,61 @@ namespace AkaneGame
         // Top-Right: Unified Violet Theme — Run Kills + Total Kills + Wave/Level Bar + Combo!
         private void BuildBoldTopRight(RectTransform rootRt)
         {
-            var box = AkaneUiKit.Rect("KillBox", rootRt);
+            var box = NocturneUiKit.Rect("KillBox", rootRt);
             box.anchorMin = new Vector2(1, 1); box.anchorMax = new Vector2(1, 1);
             box.pivot = new Vector2(1, 1);
             box.anchoredPosition = new Vector2(-18f, -12f);
             box.sizeDelta = new Vector2(330f, 232f);
 
-            var skull = MakeIcon("SkullIco", box, CyberArt.IconSkull, AkaneConfig.HudBright);
+            var skull = MakeIcon("SkullIco", box, CyberArt.IconSkull, NocturneConfig.HudBright);
             skull.rectTransform.anchorMin = new Vector2(0.24f, 0.72f); skull.rectTransform.anchorMax = new Vector2(0.42f, 0.98f);
             skull.rectTransform.offsetMin = Vector2.zero; skull.rectTransform.offsetMax = Vector2.zero;
 
-            _killText = AkaneUiKit.Text("Kills", box, "000", 60, Color.white, TextAnchor.MiddleRight, true);
-            AkaneUiKit.AddShadow(_killText, AkaneConfig.HudPrimary, 3f, -3f);
+            _killText = NocturneUiKit.Text("Kills", box, "000", 60, Color.white, TextAnchor.MiddleRight, true);
+            NocturneUiKit.AddShadow(_killText, NocturneConfig.HudPrimary, 3f, -3f);
             _killText.rectTransform.anchorMin = new Vector2(0.42f, 0.70f); _killText.rectTransform.anchorMax = new Vector2(1f, 1f);
             _killText.rectTransform.offsetMin = Vector2.zero; _killText.rectTransform.offsetMax = Vector2.zero;
 
             // Lifetime Total Kills readout right underneath Run Kills!
-            _totalKillsText = AkaneUiKit.Text("TotalKills", box, $"{Loc.Get("hud_total")}: {AkaneSave.Data.TotalKills}", 17, AkaneConfig.HudBright, TextAnchor.MiddleRight, true);
+            _totalKillsText = NocturneUiKit.Text("TotalKills", box, $"{Loc.Get("hud_total")}: {NocturneSave.Data.TotalKills}", 17, NocturneConfig.HudBright, TextAnchor.MiddleRight, true);
             _totalKillsText.resizeTextForBestFit = true; _totalKillsText.resizeTextMinSize = 12; _totalKillsText.resizeTextMaxSize = 17;
             _totalKillsText.rectTransform.anchorMin = new Vector2(0.18f, 0.58f); _totalKillsText.rectTransform.anchorMax = new Vector2(1f, 0.70f);
             _totalKillsText.rectTransform.offsetMin = Vector2.zero; _totalKillsText.rectTransform.offsetMax = Vector2.zero;
 
             // Level / Wave Progress Bar
-            var crown = MakeIcon("CrownIco", box, CyberArt.IconCrown, AkaneConfig.HudBright);
+            var crown = MakeIcon("CrownIco", box, CyberArt.IconCrown, NocturneConfig.HudBright);
             crown.rectTransform.anchorMin = new Vector2(0.14f, 0.44f); crown.rectTransform.anchorMax = new Vector2(0.26f, 0.56f);
             crown.rectTransform.offsetMin = Vector2.zero; crown.rectTransform.offsetMax = Vector2.zero;
 
-            var pBg = AkaneUiKit.SlantedBar("BossProgBg", box, AkaneConfig.HudPanel, AkaneConfig.HudBorder);
+            var pBg = NocturneUiKit.SlantedBar("BossProgBg", box, NocturneConfig.HudPanel, NocturneConfig.HudBorder);
             pBg.rectTransform.anchorMin = new Vector2(0.28f, 0.45f); pBg.rectTransform.anchorMax = new Vector2(0.68f, 0.56f);
             pBg.rectTransform.offsetMin = Vector2.zero; pBg.rectTransform.offsetMax = Vector2.zero;
 
-            var pfRt = AkaneUiKit.Rect("PF", pBg.transform);
-            AkaneUiKit.Stretch(pfRt, 2f);
+            var pfRt = NocturneUiKit.Rect("PF", pBg.transform);
+            NocturneUiKit.Stretch(pfRt, 2f);
             _bossProgFill = pfRt.gameObject.AddComponent<Image>();
             _bossProgFill.sprite = CyberArt.SlantFill;
             _bossProgFill.type = Image.Type.Filled; _bossProgFill.fillMethod = Image.FillMethod.Horizontal;
-            _bossProgFill.color = AkaneConfig.HudPrimary;
+            _bossProgFill.color = NocturneConfig.HudPrimary;
             _bossProgFill.fillAmount = 0f;
             _bossProgFill.raycastTarget = false;
 
-            _bossProgNum = AkaneUiKit.Text("BossNum", box, "LVL 1", 17, AkaneConfig.HudBright, TextAnchor.MiddleRight, true);
+            _bossProgNum = NocturneUiKit.Text("BossNum", box, "LVL 1", 17, NocturneConfig.HudBright, TextAnchor.MiddleRight, true);
             _bossProgNum.resizeTextForBestFit = true; _bossProgNum.resizeTextMinSize = 12; _bossProgNum.resizeTextMaxSize = 18;
             _bossProgNum.rectTransform.anchorMin = new Vector2(0.69f, 0.43f); _bossProgNum.rectTransform.anchorMax = new Vector2(1f, 0.58f);
             _bossProgNum.rectTransform.offsetMin = Vector2.zero; _bossProgNum.rectTransform.offsetMax = Vector2.zero;
 
             // Clean Combo Number
-            _comboBoxRt = AkaneUiKit.Rect("ComboBigBox", box);
+            _comboBoxRt = NocturneUiKit.Rect("ComboBigBox", box);
             _comboBoxRt.anchorMin = new Vector2(0f, 0.02f); _comboBoxRt.anchorMax = new Vector2(1f, 0.42f);
             _comboBoxRt.offsetMin = Vector2.zero; _comboBoxRt.offsetMax = Vector2.zero;
 
-            _comboNumText = AkaneUiKit.Text("ComboNum", _comboBoxRt, "", 68, AkaneConfig.HudBright, TextAnchor.MiddleRight, true);
-            AkaneUiKit.AddShadow(_comboNumText, AkaneConfig.HudPrimary, 3f, -3f);
+            _comboNumText = NocturneUiKit.Text("ComboNum", _comboBoxRt, "", 68, NocturneConfig.HudBright, TextAnchor.MiddleRight, true);
+            NocturneUiKit.AddShadow(_comboNumText, NocturneConfig.HudPrimary, 3f, -3f);
             _comboNumText.rectTransform.anchorMin = new Vector2(0f, 0.24f); _comboNumText.rectTransform.anchorMax = new Vector2(1f, 1f);
             _comboNumText.rectTransform.offsetMin = Vector2.zero; _comboNumText.rectTransform.offsetMax = Vector2.zero;
 
-            _comboLblText = AkaneUiKit.Text("ComboLbl", _comboBoxRt, "", 18, AkaneConfig.HudBright, TextAnchor.MiddleRight, true);
+            _comboLblText = NocturneUiKit.Text("ComboLbl", _comboBoxRt, "", 18, NocturneConfig.HudBright, TextAnchor.MiddleRight, true);
             _comboLblText.rectTransform.anchorMin = new Vector2(0f, 0f); _comboLblText.rectTransform.anchorMax = new Vector2(1f, 0.24f);
             _comboLblText.rectTransform.offsetMin = Vector2.zero; _comboLblText.rectTransform.offsetMax = Vector2.zero;
         }
@@ -316,7 +316,7 @@ namespace AkaneGame
         // Dedicated Bottom-Center Special Power Bar (Unified Violet theme + receives flying Soul Orbs!)
         private void BuildBottomSpecialBar(RectTransform rootRt)
         {
-            var barBox = AkaneUiKit.SharpPanel("BottomSpecialBar", rootRt, AkaneConfig.HudPanel, AkaneConfig.HudBorder, false, false);
+            var barBox = NocturneUiKit.SharpPanel("BottomSpecialBar", rootRt, NocturneConfig.HudPanel, NocturneConfig.HudBorder, false, false);
             barBox.rectTransform.anchorMin = new Vector2(0.32f, 0.02f);
             barBox.rectTransform.anchorMax = new Vector2(0.68f, 0.095f);
             barBox.rectTransform.offsetMin = Vector2.zero;
@@ -324,29 +324,29 @@ namespace AkaneGame
             _specialBarRt = barBox.rectTransform;
 
             // Left Icon Badge: 1-Bar Phantom Dash
-            _qBadgeBg = AkaneUiKit.SharpPanel("Spec1Badge", barBox.transform, AkaneConfig.HudPanel, AkaneConfig.HudBorder, false, false);
+            _qBadgeBg = NocturneUiKit.SharpPanel("Spec1Badge", barBox.transform, NocturneConfig.HudPanel, NocturneConfig.HudBorder, false, false);
             _qBadgeBg.rectTransform.anchorMin = new Vector2(0.015f, 0.10f); _qBadgeBg.rectTransform.anchorMax = new Vector2(0.14f, 0.90f);
             _qBadgeBg.rectTransform.offsetMin = Vector2.zero; _qBadgeBg.rectTransform.offsetMax = Vector2.zero;
             _qBadgeIcon = MakeIcon("Spec1Ico", _qBadgeBg.transform, CyberArt.IconCrescent, Color.white);
-            AkaneUiKit.Stretch(_qBadgeIcon.rectTransform, 6f);
+            NocturneUiKit.Stretch(_qBadgeIcon.rectTransform, 6f);
 
             // Center Meter Fill (0..3 bars!)
-            var fillBg = AkaneUiKit.SlantedBar("SpecBg", barBox.transform, new Color(0.06f, 0.04f, 0.11f, 0.95f), AkaneConfig.HudBorder);
+            var fillBg = NocturneUiKit.SlantedBar("SpecBg", barBox.transform, new Color(0.06f, 0.04f, 0.11f, 0.95f), NocturneConfig.HudBorder);
             fillBg.rectTransform.anchorMin = new Vector2(0.16f, 0.18f); fillBg.rectTransform.anchorMax = new Vector2(0.84f, 0.82f);
             fillBg.rectTransform.offsetMin = Vector2.zero; fillBg.rectTransform.offsetMax = Vector2.zero;
 
-            var sfRt = AkaneUiKit.Rect("SpecFill", fillBg.transform);
-            AkaneUiKit.Stretch(sfRt, 4f);
+            var sfRt = NocturneUiKit.Rect("SpecFill", fillBg.transform);
+            NocturneUiKit.Stretch(sfRt, 4f);
             _specialFill = sfRt.gameObject.AddComponent<Image>();
             _specialFill.sprite = CyberArt.SlantFill;
             _specialFill.type = Image.Type.Filled; _specialFill.fillMethod = Image.FillMethod.Horizontal;
-            _specialFill.color = AkaneConfig.HudPrimary;
+            _specialFill.color = NocturneConfig.HudPrimary;
             _specialFill.raycastTarget = false;
 
             // Segment dividers at 1/3 and 2/3
             for (int d = 1; d <= 2; d++)
             {
-                var div = AkaneUiKit.Rect($"Div_{d}", fillBg.transform);
+                var div = NocturneUiKit.Rect($"Div_{d}", fillBg.transform);
                 div.anchorMin = new Vector2(d / 3f - 0.006f, 0.06f); div.anchorMax = new Vector2(d / 3f + 0.006f, 0.94f);
                 div.offsetMin = Vector2.zero; div.offsetMax = Vector2.zero;
                 var di = div.gameObject.AddComponent<Image>();
@@ -355,61 +355,61 @@ namespace AkaneGame
             }
 
             // Right Icon Badge: 3-Bar Ultimate
-            _rBadgeBg = AkaneUiKit.SharpPanel("Spec3Badge", barBox.transform, AkaneConfig.HudPanel, AkaneConfig.HudBorder, false, false);
+            _rBadgeBg = NocturneUiKit.SharpPanel("Spec3Badge", barBox.transform, NocturneConfig.HudPanel, NocturneConfig.HudBorder, false, false);
             _rBadgeBg.rectTransform.anchorMin = new Vector2(0.86f, 0.10f); _rBadgeBg.rectTransform.anchorMax = new Vector2(0.985f, 0.90f);
             _rBadgeBg.rectTransform.offsetMin = Vector2.zero; _rBadgeBg.rectTransform.offsetMax = Vector2.zero;
             _rBadgeIcon = MakeIcon("Spec3Ico", _rBadgeBg.transform, CyberArt.IconCrown, Color.white);
-            AkaneUiKit.Stretch(_rBadgeIcon.rectTransform, 6f);
+            NocturneUiKit.Stretch(_rBadgeIcon.rectTransform, 6f);
         }
 
         private void BuildBossAndBanner(RectTransform rootRt)
         {
-            var bRt = AkaneUiKit.Rect("BossBar", rootRt);
+            var bRt = NocturneUiKit.Rect("BossBar", rootRt);
             bRt.anchorMin = new Vector2(0.29f, 1f); bRt.anchorMax = new Vector2(0.71f, 1f);
             bRt.pivot = new Vector2(0.5f, 1f);
             bRt.anchoredPosition = new Vector2(0, -28f);
             bRt.sizeDelta = new Vector2(0, 68f);
             _bossRoot = bRt.gameObject;
 
-            var cL = MakeIcon("BCL", bRt, CyberArt.IconCrown, AkaneConfig.NeonGold);
+            var cL = MakeIcon("BCL", bRt, CyberArt.IconCrown, NocturneConfig.NeonGold);
             cL.rectTransform.anchorMin = new Vector2(0.06f, 0.52f); cL.rectTransform.anchorMax = new Vector2(0.14f, 0.96f);
             cL.rectTransform.offsetMin = Vector2.zero; cL.rectTransform.offsetMax = Vector2.zero;
 
-            var cR = MakeIcon("BCR", bRt, CyberArt.IconCrown, AkaneConfig.NeonGold);
+            var cR = MakeIcon("BCR", bRt, CyberArt.IconCrown, NocturneConfig.NeonGold);
             cR.rectTransform.anchorMin = new Vector2(0.86f, 0.52f); cR.rectTransform.anchorMax = new Vector2(0.94f, 0.96f);
             cR.rectTransform.offsetMin = Vector2.zero; cR.rectTransform.offsetMax = Vector2.zero;
 
-            _bossName = AkaneUiKit.Text("BN", bRt, "IRON VANGUARD", 24, AkaneConfig.NeonGold, TextAnchor.MiddleCenter, true);
+            _bossName = NocturneUiKit.Text("BN", bRt, "IRON VANGUARD", 24, NocturneConfig.NeonGold, TextAnchor.MiddleCenter, true);
             _bossName.resizeTextForBestFit = true; _bossName.resizeTextMinSize = 14; _bossName.resizeTextMaxSize = 24;
             _bossName.rectTransform.anchorMin = new Vector2(0.14f, 0.50f); _bossName.rectTransform.anchorMax = new Vector2(0.86f, 1f);
             _bossName.rectTransform.offsetMin = Vector2.zero; _bossName.rectTransform.offsetMax = Vector2.zero;
 
-            var bg = AkaneUiKit.SlantedBar("BBg", bRt, new Color(0.12f, 0.02f, 0.05f, 0.94f), AkaneConfig.NeonGold);
+            var bg = NocturneUiKit.SlantedBar("BBg", bRt, new Color(0.12f, 0.02f, 0.05f, 0.94f), NocturneConfig.NeonGold);
             bg.rectTransform.anchorMin = new Vector2(0, 0); bg.rectTransform.anchorMax = new Vector2(1, 0.48f);
             bg.rectTransform.offsetMin = Vector2.zero; bg.rectTransform.offsetMax = Vector2.zero;
 
-            var bf = AkaneUiKit.Rect("BFill", bg.transform);
-            AkaneUiKit.Stretch(bf, 4f);
+            var bf = NocturneUiKit.Rect("BFill", bg.transform);
+            NocturneUiKit.Stretch(bf, 4f);
             _bossFill = bf.gameObject.AddComponent<Image>();
             _bossFill.sprite = CyberArt.SlantFill;
             _bossFill.type = Image.Type.Filled; _bossFill.fillMethod = Image.FillMethod.Horizontal;
-            _bossFill.color = AkaneConfig.NeonPink;
+            _bossFill.color = NocturneConfig.NeonPink;
             _bossFill.raycastTarget = false;
             _bossRoot.SetActive(false);
 
-            var banRt = AkaneUiKit.Rect("Banner", rootRt);
+            var banRt = NocturneUiKit.Rect("Banner", rootRt);
             banRt.anchorMin = new Vector2(0.5f, 0.80f); banRt.anchorMax = new Vector2(0.5f, 0.80f);
             banRt.sizeDelta = new Vector2(720f, 88f);
             _bannerRoot = banRt.gameObject;
             _bannerCg = _bannerRoot.AddComponent<CanvasGroup>();
-            var bPanel = AkaneUiKit.SharpPanel("BPanel", banRt, new Color(0.05f, 0.04f, 0.09f, 0.92f), AkaneConfig.NeonPink, false, true);
-            AkaneUiKit.Stretch(bPanel.rectTransform);
+            var bPanel = NocturneUiKit.SharpPanel("BPanel", banRt, new Color(0.05f, 0.04f, 0.09f, 0.92f), NocturneConfig.NeonPink, false, true);
+            NocturneUiKit.Stretch(bPanel.rectTransform);
 
-            _bannerTitle = AkaneUiKit.Text("BT", banRt, "", 32, AkaneConfig.NeonPink, TextAnchor.MiddleCenter, true);
+            _bannerTitle = NocturneUiKit.Text("BT", banRt, "", 32, NocturneConfig.NeonPink, TextAnchor.MiddleCenter, true);
             _bannerTitle.rectTransform.anchorMin = new Vector2(0.04f, 0.46f); _bannerTitle.rectTransform.anchorMax = new Vector2(0.96f, 0.94f);
             _bannerTitle.rectTransform.offsetMin = Vector2.zero; _bannerTitle.rectTransform.offsetMax = Vector2.zero;
 
-            _bannerSub = AkaneUiKit.Text("BS", banRt, "", 20, new Color(0.9f, 0.94f, 1f), TextAnchor.MiddleCenter, true);
+            _bannerSub = NocturneUiKit.Text("BS", banRt, "", 20, new Color(0.9f, 0.94f, 1f), TextAnchor.MiddleCenter, true);
             _bannerSub.rectTransform.anchorMin = new Vector2(0.04f, 0.08f); _bannerSub.rectTransform.anchorMax = new Vector2(0.96f, 0.48f);
             _bannerSub.rectTransform.offsetMin = Vector2.zero; _bannerSub.rectTransform.offsetMax = Vector2.zero;
             _bannerRoot.SetActive(false);
@@ -418,14 +418,14 @@ namespace AkaneGame
         // High-Detail Illustrated Portrait Dialogue Box (sits cleanly above bottom special bar!)
         private void BuildDualDialogue(RectTransform rootRt)
         {
-            var box = AkaneUiKit.SharpPanel("DualDialogue", rootRt, new Color(0.04f, 0.04f, 0.09f, 0.96f), AkaneConfig.NeonGold, true, false);
+            var box = NocturneUiKit.SharpPanel("DualDialogue", rootRt, new Color(0.04f, 0.04f, 0.09f, 0.96f), NocturneConfig.NeonGold, true, false);
             box.rectTransform.anchorMin = new Vector2(0.10f, 0.13f);
             box.rectTransform.anchorMax = new Vector2(0.90f, 0.37f);
             box.rectTransform.offsetMin = Vector2.zero;
             box.rectTransform.offsetMax = Vector2.zero;
             _dialogueRoot = box.gameObject;
 
-            var leftFrame = AkaneUiKit.SharpPanel("LeftPort", box.transform, new Color(0.09f, 0.04f, 0.07f, 1f), AkaneConfig.NeonCyan, false, false);
+            var leftFrame = NocturneUiKit.SharpPanel("LeftPort", box.transform, new Color(0.09f, 0.04f, 0.07f, 1f), NocturneConfig.NeonCyan, false, false);
             leftFrame.rectTransform.anchorMin = new Vector2(0.015f, 0.08f);
             leftFrame.rectTransform.anchorMax = new Vector2(0.175f, 0.92f);
             leftFrame.rectTransform.offsetMin = Vector2.zero;
@@ -433,9 +433,9 @@ namespace AkaneGame
             _leftPortRt = leftFrame.rectTransform;
             _leftPortBorder = leftFrame.transform.Find("Border")?.GetComponent<Image>();
             _leftPortImg = MakeIcon("HeroHead", leftFrame.transform, KaraKilicAssetBank.HeroPortrait ?? CyberArt.IconCrescent, Color.white);
-            AkaneUiKit.Stretch(_leftPortImg.rectTransform, 4f);
+            NocturneUiKit.Stretch(_leftPortImg.rectTransform, 4f);
 
-            var rightFrame = AkaneUiKit.SharpPanel("RightPort", box.transform, new Color(0.10f, 0.03f, 0.06f, 1f), AkaneConfig.NeonPink, false, false);
+            var rightFrame = NocturneUiKit.SharpPanel("RightPort", box.transform, new Color(0.10f, 0.03f, 0.06f, 1f), NocturneConfig.NeonPink, false, false);
             rightFrame.rectTransform.anchorMin = new Vector2(0.825f, 0.08f);
             rightFrame.rectTransform.anchorMax = new Vector2(0.985f, 0.92f);
             rightFrame.rectTransform.offsetMin = Vector2.zero;
@@ -443,22 +443,22 @@ namespace AkaneGame
             _rightPortRt = rightFrame.rectTransform;
             _rightPortBorder = rightFrame.transform.Find("Border")?.GetComponent<Image>();
             _rightPortImg = MakeIcon("BossHead", rightFrame.transform, KaraKilicAssetBank.Boss1Portrait ?? CyberArt.IconSkull, Color.white);
-            AkaneUiKit.Stretch(_rightPortImg.rectTransform, 4f);
+            NocturneUiKit.Stretch(_rightPortImg.rectTransform, 4f);
 
-            _dialogueSpeaker = AkaneUiKit.Text("Speaker", box.transform, "ALPEREN", 28, AkaneConfig.NeonGold, TextAnchor.MiddleLeft, true);
+            _dialogueSpeaker = NocturneUiKit.Text("Speaker", box.transform, "ALPEREN", 28, NocturneConfig.NeonGold, TextAnchor.MiddleLeft, true);
             _dialogueSpeaker.rectTransform.anchorMin = new Vector2(0.20f, 0.68f);
             _dialogueSpeaker.rectTransform.anchorMax = new Vector2(0.64f, 0.92f);
             _dialogueSpeaker.rectTransform.offsetMin = Vector2.zero;
             _dialogueSpeaker.rectTransform.offsetMax = Vector2.zero;
 
-            var skipHint = AkaneUiKit.Text("SkipHint", box.transform, Loc.Get("tap_skip"), 17, AkaneConfig.AcidGreen, TextAnchor.MiddleRight, true);
+            var skipHint = NocturneUiKit.Text("SkipHint", box.transform, Loc.Get("tap_skip"), 17, NocturneConfig.AcidGreen, TextAnchor.MiddleRight, true);
             skipHint.resizeTextForBestFit = true; skipHint.resizeTextMinSize = 11; skipHint.resizeTextMaxSize = 17;
             skipHint.rectTransform.anchorMin = new Vector2(0.62f, 0.68f);
             skipHint.rectTransform.anchorMax = new Vector2(0.80f, 0.92f);
             skipHint.rectTransform.offsetMin = Vector2.zero;
             skipHint.rectTransform.offsetMax = Vector2.zero;
 
-            _dialogueBody = AkaneUiKit.Text("Body", box.transform, "", 23, Color.white, TextAnchor.UpperLeft, false);
+            _dialogueBody = NocturneUiKit.Text("Body", box.transform, "", 23, Color.white, TextAnchor.UpperLeft, false);
             _dialogueBody.resizeTextForBestFit = true; _dialogueBody.resizeTextMinSize = 15; _dialogueBody.resizeTextMaxSize = 23;
             _dialogueBody.rectTransform.anchorMin = new Vector2(0.20f, 0.08f);
             _dialogueBody.rectTransform.anchorMax = new Vector2(0.80f, 0.66f);
@@ -478,8 +478,8 @@ namespace AkaneGame
             Sprite enemyFace = KaraKilicAssetBank.Boss2Portrait ?? KaraKilicAssetBank.ScoutPortrait ?? CyberArt.IconSkull;
             StartDialogue(enemyFace, new[]
             {
-                new DialogueLine { Speaker = Loc.Get("thug_name"), Text = Loc.Get("dlg_intro_1"), IsEnemySide = true, Accent = AkaneConfig.NeonPink },
-                new DialogueLine { Speaker = Loc.Get("hero_name"), Text = Loc.Get("dlg_intro_2"), IsEnemySide = false, Accent = AkaneConfig.NeonGold }
+                new DialogueLine { Speaker = Loc.Get("thug_name"), Text = Loc.Get("dlg_intro_1"), IsEnemySide = true, Accent = NocturneConfig.NeonPink },
+                new DialogueLine { Speaker = Loc.Get("hero_name"), Text = Loc.Get("dlg_intro_2"), IsEnemySide = false, Accent = NocturneConfig.NeonGold }
             });
         }
 
@@ -494,16 +494,16 @@ namespace AkaneGame
             {
                 StartDialogue(bossFace, new[]
                 {
-                    new DialogueLine { Speaker = Loc.Get("boss1_name"), Text = Loc.Get("dlg_b1_1"), IsEnemySide = true, Accent = AkaneConfig.NeonGold },
-                    new DialogueLine { Speaker = Loc.Get("hero_name"),  Text = Loc.Get("dlg_b1_2"), IsEnemySide = false, Accent = AkaneConfig.NeonCyan }
+                    new DialogueLine { Speaker = Loc.Get("boss1_name"), Text = Loc.Get("dlg_b1_1"), IsEnemySide = true, Accent = NocturneConfig.NeonGold },
+                    new DialogueLine { Speaker = Loc.Get("hero_name"),  Text = Loc.Get("dlg_b1_2"), IsEnemySide = false, Accent = NocturneConfig.NeonCyan }
                 });
             }
             else
             {
                 StartDialogue(bossFace, new[]
                 {
-                    new DialogueLine { Speaker = Loc.Get("boss2_name"), Text = Loc.Get("dlg_b2_1"), IsEnemySide = true, Accent = AkaneConfig.NeonCyan },
-                    new DialogueLine { Speaker = Loc.Get("hero_name"),  Text = Loc.Get("dlg_b2_2"), IsEnemySide = false, Accent = AkaneConfig.NeonPink }
+                    new DialogueLine { Speaker = Loc.Get("boss2_name"), Text = Loc.Get("dlg_b2_1"), IsEnemySide = true, Accent = NocturneConfig.NeonCyan },
+                    new DialogueLine { Speaker = Loc.Get("hero_name"),  Text = Loc.Get("dlg_b2_2"), IsEnemySide = false, Accent = NocturneConfig.NeonPink }
                 });
             }
         }
@@ -531,10 +531,10 @@ namespace AkaneGame
         {
             if (_dialogueLines == null || _dialogueIdx >= _dialogueLines.Length) return;
             var cur = _dialogueLines[_dialogueIdx];
-            AkaneUiKit.SetSmartText(_dialogueSpeaker, cur.Speaker, true);
+            NocturneUiKit.SetSmartText(_dialogueSpeaker, cur.Speaker, true);
             _dialogueSpeaker.color = cur.Accent;
             _dialogueSpeaker.alignment = cur.IsEnemySide ? TextAnchor.MiddleRight : TextAnchor.MiddleLeft;
-            AkaneUiKit.SetSmartText(_dialogueBody, "", false);
+            NocturneUiKit.SetSmartText(_dialogueBody, "", false);
 
             _leftPortImg.color = cur.IsEnemySide ? new Color(0.42f, 0.44f, 0.50f, 0.85f) : Color.white;
             _rightPortImg.color = cur.IsEnemySide ? Color.white : new Color(0.42f, 0.44f, 0.50f, 0.85f);
@@ -554,7 +554,7 @@ namespace AkaneGame
             if (_dialogueVisibleChars < full.Length)
             {
                 _dialogueVisibleChars = full.Length;
-                AkaneUiKit.SetSmartText(_dialogueBody, full, false);
+                NocturneUiKit.SetSmartText(_dialogueBody, full, false);
                 _dialogueAutoTimer = 0f;
                 return;
             }
@@ -563,7 +563,7 @@ namespace AkaneGame
             if (_dialogueIdx >= _dialogueLines.Length)
             {
                 _dialogueRoot.SetActive(false);
-                AkaneAudio.Instance?.PlayKatanaSwing();
+                NocturneAudio.Instance?.PlayKatanaSwing();
                 return;
             }
 
@@ -571,7 +571,7 @@ namespace AkaneGame
             _dialogueCharTimer = 0f;
             _dialogueAutoTimer = 0f;
             ApplyDialogueSpeakerVisuals();
-            AkaneAudio.Instance?.PlayUiClick();
+            NocturneAudio.Instance?.PlayUiClick();
         }
 
         public void HideDialogue()
@@ -581,11 +581,11 @@ namespace AkaneGame
 
         private void BuildCrosshair(RectTransform rootRt)
         {
-            _crosshair = AkaneUiKit.Rect("Crosshair", rootRt);
+            _crosshair = NocturneUiKit.Rect("Crosshair", rootRt);
             _crosshair.sizeDelta = new Vector2(44f, 44f);
             _crosshairImg = _crosshair.gameObject.AddComponent<Image>();
             _crosshairImg.sprite = CyberArt.Crosshair;
-            _crosshairImg.color = AkaneConfig.NeonCyan;
+            _crosshairImg.color = NocturneConfig.NeonCyan;
             _crosshairImg.raycastTarget = false;
         }
 
@@ -604,7 +604,7 @@ namespace AkaneGame
         {
             while (_hpHearts.Count < max)
             {
-                var h = MakeIcon($"Heart_{_hpHearts.Count}", _hpRow, CyberArt.IconHeart, AkaneConfig.NeonPink);
+                var h = MakeIcon($"Heart_{_hpHearts.Count}", _hpRow, CyberArt.IconHeart, NocturneConfig.NeonPink);
                 h.rectTransform.sizeDelta = new Vector2(40f, 40f);
                 _hpHearts.Add(h);
             }
@@ -614,7 +614,7 @@ namespace AkaneGame
                 if (i < max)
                 {
                     bool alive = i < hp;
-                    _hpHearts[i].color = alive ? (i == 1 ? AkaneConfig.NeonCyan : AkaneConfig.NeonPink) : new Color(1, 1, 1, 0.14f);
+                    _hpHearts[i].color = alive ? (i == 1 ? NocturneConfig.NeonCyan : NocturneConfig.NeonPink) : new Color(1, 1, 1, 0.14f);
                     if (alive)
                     {
                         _hpHearts[i].transform.DOKill(false);
@@ -636,7 +636,7 @@ namespace AkaneGame
                 ? KaraKilicAssetBank.FireBall[0] : CyberArt.ArtPistov;
             while (_ammoOrbs.Count < max)
             {
-                var sh = MakeIcon($"Orb_{_ammoOrbs.Count}", _ammoRow, orbSp, AkaneConfig.NeonGold);
+                var sh = MakeIcon($"Orb_{_ammoOrbs.Count}", _ammoRow, orbSp, NocturneConfig.NeonGold);
                 sh.rectTransform.sizeDelta = new Vector2(36f, 36f);
                 _ammoOrbs.Add(sh);
             }
@@ -663,13 +663,13 @@ namespace AkaneGame
             bool qReady = _targetSpecial >= 1f;
             bool rReady = _targetSpecial >= 2.99f;
 
-            Color baseFill = rReady ? AkaneConfig.NeonPink : (qReady ? AkaneConfig.HudBright : AkaneConfig.HudPrimary);
+            Color baseFill = rReady ? NocturneConfig.NeonPink : (qReady ? NocturneConfig.HudBright : NocturneConfig.HudPrimary);
             _specialFill.color = Color.Lerp(baseFill, Color.white, _specialPulse * 0.65f);
 
-            _qBadgeBg.color = qReady ? new Color(0.46f, 0.16f, 0.78f, 0.95f) : AkaneConfig.HudPanel;
+            _qBadgeBg.color = qReady ? new Color(0.46f, 0.16f, 0.78f, 0.95f) : NocturneConfig.HudPanel;
             if (_qBadgeIcon != null) _qBadgeIcon.color = qReady ? Color.white : new Color(0.55f, 0.52f, 0.68f, 0.42f);
 
-            _rBadgeBg.color = rReady ? new Color(0.68f, 0.14f, 0.42f, 0.95f) : AkaneConfig.HudPanel;
+            _rBadgeBg.color = rReady ? new Color(0.68f, 0.14f, 0.42f, 0.95f) : NocturneConfig.HudPanel;
             if (_rBadgeIcon != null) _rBadgeIcon.color = rReady ? Color.white : new Color(0.55f, 0.52f, 0.68f, 0.42f);
         }
 
@@ -688,7 +688,7 @@ namespace AkaneGame
             }
             else
             {
-                orb = MakeIcon("SoulOrb", _soulLayer, CyberArt.CircleSoft, AkaneConfig.HudBright);
+                orb = MakeIcon("SoulOrb", _soulLayer, CyberArt.CircleSoft, NocturneConfig.HudBright);
                 orb.rectTransform.sizeDelta = new Vector2(36f, 36f);
             }
 
@@ -699,7 +699,7 @@ namespace AkaneGame
 
             orb.rectTransform.position = startScr;
             orb.rectTransform.localScale = Vector3.one * 0.85f;
-            orb.color = AkaneConfig.HudBright;
+            orb.color = NocturneConfig.HudBright;
             _soulOrbs.Add(new SoulOrbFx { Img = orb, StartScr = startScr, CtrlScr = mid, Age = 0f, Dur = 0.44f });
         }
 
@@ -708,9 +708,9 @@ namespace AkaneGame
             if (_bossProgFill == null || _bossProgNum == null) return;
             bool isBossWave = (wave % 5) == 0;
             _bossProgFill.fillAmount = isBossWave ? 1f : Mathf.Clamp01((float)killedInWave / Mathf.Max(1, totalInWave));
-            _bossProgFill.color = isBossWave ? AkaneConfig.NeonPink : AkaneConfig.HudPrimary;
+            _bossProgFill.color = isBossWave ? NocturneConfig.NeonPink : NocturneConfig.HudPrimary;
             string waveLbl = isBossWave ? "BOSS!" : $"{Loc.Get("wave_short")} {wave}";
-            AkaneUiKit.SetSmartText(_bossProgNum, waveLbl, true);
+            NocturneUiKit.SetSmartText(_bossProgNum, waveLbl, true);
         }
 
         private void OnBlock(bool isBlocking, float readyNorm)
@@ -728,7 +728,7 @@ namespace AkaneGame
             {
                 bool ready = readyNorm >= 0.99f;
                 _blockRing.color = ready ? new Color(0.66f, 0.34f, 0.98f, 0.28f) : new Color(0.35f, 0.30f, 0.48f, 0.16f);
-                _blockIcon.color = ready ? AkaneConfig.HudBright : new Color(0.50f, 0.46f, 0.62f, 0.55f);
+                _blockIcon.color = ready ? NocturneConfig.HudBright : new Color(0.50f, 0.46f, 0.62f, 0.55f);
                 _blockKeyTxt.color = ready ? Color.white : new Color(0.60f, 0.58f, 0.72f, 0.60f);
                 _blockIcon.transform.localScale = Vector3.one;
             }
@@ -744,14 +744,14 @@ namespace AkaneGame
                 _killText.transform.DOPunchScale(Vector3.one * 0.24f, 0.18f, 6, 0.7f).SetUpdate(true);
             }
             if (_totalKillsText != null)
-                AkaneUiKit.SetSmartText(_totalKillsText, $"{Loc.Get("hud_total")}: {AkaneSave.Data.TotalKills}", true);
+                NocturneUiKit.SetSmartText(_totalKillsText, $"{Loc.Get("hud_total")}: {NocturneSave.Data.TotalKills}", true);
 
             if (_comboNumText != null && _comboLblText != null)
             {
                 if (combo >= 2)
                 {
                     _comboNumText.text = $"x{combo}";
-                    _comboNumText.color = combo >= 10 ? AkaneConfig.NeonPink : AkaneConfig.HudBright;
+                    _comboNumText.color = combo >= 10 ? NocturneConfig.NeonPink : NocturneConfig.HudBright;
                     _comboLblText.text = "";
                     _comboBoxRt.DOKill(false);
                     _comboBoxRt.localScale = Vector3.one;
@@ -773,10 +773,10 @@ namespace AkaneGame
             if (show)
             {
                 _bossFill.fillAmount = Mathf.Clamp01(norm);
-                AkaneUiKit.SetSmartText(_bossName, name, true);
+                NocturneUiKit.SetSmartText(_bossName, name, true);
                 bool vulnerable = !string.IsNullOrEmpty(name) && name.Contains(Loc.Get("boss_tired"));
-                _bossFill.color = vulnerable ? AkaneConfig.AcidGreen : AkaneConfig.NeonPink;
-                _bossName.color = vulnerable ? AkaneConfig.AcidGreen : AkaneConfig.NeonGold;
+                _bossFill.color = vulnerable ? NocturneConfig.AcidGreen : NocturneConfig.NeonPink;
+                _bossName.color = vulnerable ? NocturneConfig.AcidGreen : NocturneConfig.NeonGold;
             }
         }
 
@@ -792,9 +792,9 @@ namespace AkaneGame
         private void ShowBanner(string title, string sub, Color col)
         {
             if (_bannerRoot == null) return;
-            AkaneUiKit.SetSmartText(_bannerTitle, title, true);
+            NocturneUiKit.SetSmartText(_bannerTitle, title, true);
             _bannerTitle.color = col;
-            AkaneUiKit.SetSmartText(_bannerSub, sub, true);
+            NocturneUiKit.SetSmartText(_bannerSub, sub, true);
             _bannerRoot.SetActive(true);
             _bannerTimer = 2.6f;
             _bannerCg.DOKill(false); _bannerCg.alpha = 0f; _bannerCg.DOFade(1f, 0.18f).SetUpdate(true);
@@ -811,13 +811,13 @@ namespace AkaneGame
             {
                 txt = _calloutPool.Pop();
                 txt.gameObject.SetActive(true);
-                AkaneUiKit.SetSmartText(txt, text, true);
+                NocturneUiKit.SetSmartText(txt, text, true);
                 txt.color = col;
             }
             else
             {
-                txt = AkaneUiKit.Text("Callout", _calloutLayer, text, 28, col, TextAnchor.MiddleCenter, true);
-                AkaneUiKit.AddShadow(txt, Color.black, 2f, -2f);
+                txt = NocturneUiKit.Text("Callout", _calloutLayer, text, 28, col, TextAnchor.MiddleCenter, true);
+                NocturneUiKit.AddShadow(txt, Color.black, 2f, -2f);
                 txt.rectTransform.sizeDelta = new Vector2(300f, 52f);
             }
             txt.transform.DOKill(false);
@@ -830,7 +830,7 @@ namespace AkaneGame
         {
             int used = 0;
             var enemies = ArenaDirector.Instance?.ActiveEnemies;
-            if (enemies != null && AkaneGameManager.Instance != null && AkaneGameManager.Instance.State == GameState.Playing)
+            if (enemies != null && NocturneBladeManager.Instance != null && NocturneBladeManager.Instance.State == GameState.Playing)
             {
                 float sw = Screen.width;
                 float sh = Screen.height;
@@ -865,12 +865,12 @@ namespace AkaneGame
                     {
                         float pulse = 1.45f + Mathf.Sin(Time.unscaledTime * 8f) * 0.22f;
                         arrow.rectTransform.localScale = Vector3.one * pulse;
-                        arrow.color = AkaneConfig.NeonGold;
+                        arrow.color = NocturneConfig.NeonGold;
                     }
                     else
                     {
                         arrow.rectTransform.localScale = Vector3.one * 0.88f;
-                        arrow.color = e.Archetype == EnemyArchetype.Shooter ? AkaneConfig.NeonGold : new Color(1f, 0.30f, 0.42f, 0.85f);
+                        arrow.color = e.Archetype == EnemyArchetype.Shooter ? NocturneConfig.NeonGold : new Color(1f, 0.30f, 0.42f, 0.85f);
                     }
                 }
             }
@@ -895,7 +895,7 @@ namespace AkaneGame
                     if (next != _dialogueVisibleChars)
                     {
                         _dialogueVisibleChars = next;
-                        AkaneUiKit.SetSmartText(_dialogueBody, full.Substring(0, _dialogueVisibleChars), false);
+                        NocturneUiKit.SetSmartText(_dialogueBody, full.Substring(0, _dialogueVisibleChars), false);
                     }
                     var activeRt = cur.IsEnemySide ? _rightPortRt : _leftPortRt;
                     activeRt.anchoredPosition = new Vector2(0f, Mathf.Sin(Time.unscaledTime * 22f) * 5f);
@@ -955,7 +955,7 @@ namespace AkaneGame
                     o.Img.rectTransform.position = pos;
                     float sc = Mathf.Lerp(1.15f, 0.55f, ep);
                     o.Img.rectTransform.localScale = Vector3.one * sc;
-                    o.Img.color = Color.Lerp(AkaneConfig.HudBright, Color.white, ep * 0.7f);
+                    o.Img.color = Color.Lerp(NocturneConfig.HudBright, Color.white, ep * 0.7f);
 
                     if (p >= 1f)
                     {

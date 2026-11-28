@@ -3,11 +3,11 @@ using DG.Tweening;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace AkaneGame
+namespace NocturneBlade
 {
-    public class AkaneGameManager : MonoBehaviour
+    public class NocturneBladeManager : MonoBehaviour
     {
-        public static AkaneGameManager Instance { get; private set; }
+        public static NocturneBladeManager Instance { get; private set; }
 
         public GameState State { get; private set; } = GameState.Menu;
         public int Kills { get; private set; }
@@ -19,7 +19,7 @@ namespace AkaneGame
         public int RevivesUsedThisRun { get; private set; }
         public bool AdReviveUsedThisRun { get; private set; }
         public int GoldReviveCost => RevivesUsedThisRun == 0 ? 50 : 120;
-        public bool CanReviveWithGold => RevivesUsedThisRun < 2 && AkaneSave.Data.Gold >= GoldReviveCost;
+        public bool CanReviveWithGold => RevivesUsedThisRun < 2 && NocturneSave.Data.Gold >= GoldReviveCost;
         public bool CanReviveWithAd => !AdReviveUsedThisRun && RevivesUsedThisRun < 2;
 
         private float _comboTimer;
@@ -41,9 +41,9 @@ namespace AkaneGame
 
         public void EnterMenu()
         {
-            if (AkaneMenus.Instance != null)
+            if (NocturneMenus.Instance != null)
             {
-                AkaneMenus.Instance.ShowTransitionLoading(Loc.Get("load_menu"), EnterMenuImmediate);
+                NocturneMenus.Instance.ShowTransitionLoading(Loc.Get("load_menu"), EnterMenuImmediate);
                 return;
             }
             EnterMenuImmediate();
@@ -62,10 +62,10 @@ namespace AkaneGame
 
         private void BeginRunWithLoading()
         {
-            if (AkaneMenus.Instance != null)
+            if (NocturneMenus.Instance != null)
             {
                 string label = State == GameState.Menu ? Loc.Get("load_enter") : Loc.Get("load_retry");
-                AkaneMenus.Instance.ShowTransitionLoading(label, StartRunImmediate);
+                NocturneMenus.Instance.ShowTransitionLoading(label, StartRunImmediate);
                 return;
             }
             StartRunImmediate();
@@ -82,11 +82,11 @@ namespace AkaneGame
             CombatVfx.Instance?.ClearFloorDecals();
             ArenaBackdropRig.Instance?.SetDragonSilhouette(0f);
             ArenaBackdropRig.Instance?.SetAtmosphereKills(0);
-            AkanePlayer.Instance?.ResetForMenu();
+            NocturnePlayer.Instance?.ResetForMenu();
             DarksynthMusic.Instance?.SetMode(0);
 
-            AkaneEvents.RaiseGold(AkaneSave.Data.Gold, 0);
-            AkaneEvents.RaiseState(State);
+            NocturneEvents.RaiseGold(NocturneSave.Data.Gold, 0);
+            NocturneEvents.RaiseState(State);
         }
 
         public void StartRunImmediate()
@@ -105,25 +105,25 @@ namespace AkaneGame
             NewBestAchieved = false;
             _comboTimer = 0f;
 
-            AkaneSave.Data.TotalRuns++;
-            AkaneSave.Data.RunsSinceInterstitial++;
-            AkaneSave.Save();
+            NocturneSave.Data.TotalRuns++;
+            NocturneSave.Data.RunsSinceInterstitial++;
+            NocturneSave.Save();
 
             ArenaDirector.Instance?.ResetArena();
             CombatVfx.Instance?.ClearFloorDecals();
             ArenaBackdropRig.Instance?.SetDragonSilhouette(0f);
             ArenaBackdropRig.Instance?.SetAtmosphereKills(0);
-            AkanePlayer.Instance?.ResetForRun();
+            NocturnePlayer.Instance?.ResetForRun();
             DarksynthMusic.Instance?.SetMode(1);
 
-            AkaneEvents.RaiseKillCombo(0, 0, AkaneConfig.KillsPerBoss);
-            AkaneEvents.RaiseGold(AkaneSave.Data.Gold, 0);
-            AkaneEvents.RaiseState(State);
+            NocturneEvents.RaiseKillCombo(0, 0, NocturneConfig.KillsPerBoss);
+            NocturneEvents.RaiseGold(NocturneSave.Data.Gold, 0);
+            NocturneEvents.RaiseState(State);
 
             if (!_introShownOnce)
             {
                 _introShownOnce = true;
-                AkaneHud.Instance?.ShowIntroStory();
+                NocturneHud.Instance?.ShowIntroStory();
             }
         }
 
@@ -131,7 +131,7 @@ namespace AkaneGame
         {
             if (amount <= 0) return;
             RunGold += amount;
-            AkaneSave.AddGold(amount, RunGold);
+            NocturneSave.AddGold(amount, RunGold);
         }
 
         // Revive using collected or purchased Gold!
@@ -139,7 +139,7 @@ namespace AkaneGame
         {
             if (State != GameState.GameOver || !CanReviveWithGold) return false;
             int cost = GoldReviveCost;
-            if (!AkaneSave.SpendGold(cost)) return false;
+            if (!NocturneSave.SpendGold(cost)) return false;
             CompleteRevive(false);
             return true;
         }
@@ -166,12 +166,12 @@ namespace AkaneGame
             Cursor.visible = MobileControls.IsActive;
 
             ArenaDirector.Instance?.ClearAllEnemyBullets();
-            AkanePlayer.Instance?.ReviveInPlace();
+            NocturnePlayer.Instance?.ReviveInPlace();
             DarksynthMusic.Instance?.SetMode(ArenaDirector.Instance != null && ArenaDirector.Instance.IsBossDuelActive ? 2 : 1);
 
-            AkaneEvents.RaiseGold(AkaneSave.Data.Gold, RunGold);
-            AkaneEvents.RaiseState(State);
-            AkaneEvents.RaiseBanner(Loc.Get("call_revive"), Loc.Get("call_revsub"), AkaneConfig.NeonGold);
+            NocturneEvents.RaiseGold(NocturneSave.Data.Gold, RunGold);
+            NocturneEvents.RaiseState(State);
+            NocturneEvents.RaiseBanner(Loc.Get("call_revive"), Loc.Get("call_revsub"), NocturneConfig.NeonGold);
         }
 
         public void RegisterKill(bool isBoss)
@@ -181,19 +181,19 @@ namespace AkaneGame
             _comboTimer = 2.6f;
             if (Combo > MaxComboRun) MaxComboRun = Combo;
 
-            AkaneSave.Data.TotalKills++;
-            if (Kills > AkaneSave.Data.BestKills)
+            NocturneSave.Data.TotalKills++;
+            if (Kills > NocturneSave.Data.BestKills)
             {
-                AkaneSave.Data.BestKills = Kills;
+                NocturneSave.Data.BestKills = Kills;
                 NewBestAchieved = true;
             }
-            if (Combo > AkaneSave.Data.BestCombo) AkaneSave.Data.BestCombo = Combo;
+            if (Combo > NocturneSave.Data.BestCombo) NocturneSave.Data.BestCombo = Combo;
 
             // Evolve the surrounding rainy street atmosphere as kill count climbs!
             ArenaBackdropRig.Instance?.SetAtmosphereKills(Kills);
 
             int toBoss = ArenaDirector.Instance != null ? ArenaDirector.Instance.KillsUntilNextBoss(Kills) : 0;
-            AkaneEvents.RaiseKillCombo(Kills, Combo, toBoss);
+            NocturneEvents.RaiseKillCombo(Kills, Combo, toBoss);
 
             if (isBoss) DarksynthMusic.Instance?.SetMode(1);
             else if (toBoss == 0) DarksynthMusic.Instance?.SetMode(2);
@@ -214,8 +214,8 @@ namespace AkaneGame
             yield return new WaitForSecondsRealtime(0.65f);
             Time.timeScale = 1f;
 
-            AkaneSave.Save();
-            AkaneEvents.RaiseState(State);
+            NocturneSave.Save();
+            NocturneEvents.RaiseState(State);
         }
 
         public void SetPaused(bool p)
@@ -225,27 +225,27 @@ namespace AkaneGame
                 State = GameState.Paused;
                 Time.timeScale = 0f;
                 Cursor.visible = true;
-                AkaneEvents.RaiseState(State);
+                NocturneEvents.RaiseState(State);
             }
             else if (!p && State == GameState.Paused)
             {
                 State = GameState.Playing;
                 Time.timeScale = 1f;
                 Cursor.visible = MobileControls.IsActive;
-                AkaneEvents.RaiseState(State);
+                NocturneEvents.RaiseState(State);
             }
         }
 
         private void Update()
         {
-            if (AkaneMenus.Instance != null && AkaneMenus.Instance.IsLoadingTransition) return;
+            if (NocturneMenus.Instance != null && NocturneMenus.Instance.IsLoadingTransition) return;
 
             var kb = Keyboard.current;
             if (kb != null && kb.escapeKey.wasPressedThisFrame)
             {
                 if (State == GameState.Playing) SetPaused(true);
                 else if (State == GameState.Paused) SetPaused(false);
-                else if (State == GameState.Menu) AkaneMenus.Instance?.CloseModal();
+                else if (State == GameState.Menu) NocturneMenus.Instance?.CloseModal();
             }
 
             if (State != GameState.Playing) return;
@@ -257,7 +257,7 @@ namespace AkaneGame
                 {
                     Combo = 0;
                     int toBoss = ArenaDirector.Instance != null ? ArenaDirector.Instance.KillsUntilNextBoss(Kills) : 0;
-                    AkaneEvents.RaiseKillCombo(Kills, Combo, toBoss);
+                    NocturneEvents.RaiseKillCombo(Kills, Combo, toBoss);
                 }
             }
         }

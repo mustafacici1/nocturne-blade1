@@ -5,7 +5,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.UI;
 using UnityEngine.UI;
 
-namespace AkaneGame
+namespace NocturneBlade
 {
     [RequireComponent(typeof(CanvasScaler))]
     public class CyberResponsiveScaler : MonoBehaviour
@@ -27,7 +27,7 @@ namespace AkaneGame
         }
     }
 
-    public static class AkaneUiKit
+    public static class NocturneUiKit
     {
         private static Font _body;
         private static Font _bold;
@@ -63,7 +63,7 @@ namespace AkaneGame
                 EventSystem.current.gameObject.AddComponent<InputSystemUIInputModule>();
             }
 
-            var go = new GameObject("AkaneCanvas");
+            var go = new GameObject("NocturneCanvas");
             var canvas = go.AddComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             canvas.sortingOrder = 100;
@@ -208,7 +208,7 @@ namespace AkaneGame
 
             btn.onClick.AddListener(() =>
             {
-                AkaneAudio.Instance?.PlayUiClick();
+                NocturneAudio.Instance?.PlayUiClick();
                 bg.transform.DOKill(false);
                 bg.transform.localScale = Vector3.one;
                 bg.transform.DOPunchScale(new Vector3(0.04f, -0.05f, 0f), 0.16f, 5, 0.7f).SetUpdate(true);
@@ -230,14 +230,14 @@ namespace AkaneGame
             lbl.rectTransform.anchorMin = new Vector2(0.03f, 0.54f); lbl.rectTransform.anchorMax = new Vector2(0.76f, 0.94f);
             lbl.rectTransform.offsetMin = Vector2.zero; lbl.rectTransform.offsetMax = Vector2.zero;
 
-            var valTxt = Text("V", row, $"{Mathf.RoundToInt(initial * 100)}%", 20, AkaneConfig.AcidGreen, TextAnchor.MiddleRight, true);
+            var valTxt = Text("V", row, $"{Mathf.RoundToInt(initial * 100)}%", 20, NocturneConfig.AcidGreen, TextAnchor.MiddleRight, true);
             valTxt.resizeTextForBestFit = true; valTxt.resizeTextMinSize = 11; valTxt.resizeTextMaxSize = 20;
             valTxt.verticalOverflow = VerticalWrapMode.Truncate;
             valTxt.rectTransform.anchorMin = new Vector2(0.78f, 0.54f); valTxt.rectTransform.anchorMax = new Vector2(0.97f, 0.94f);
             valTxt.rectTransform.offsetMin = Vector2.zero; valTxt.rectTransform.offsetMax = Vector2.zero;
 
             Slider sl = null;
-            var minusBtn = CyberButton("Minus", row, "-", AkaneConfig.CyberPurple, () =>
+            var minusBtn = CyberButton("Minus", row, "-", NocturneConfig.CyberPurple, () =>
             {
                 if (sl != null) sl.value = Mathf.Clamp(sl.value - 0.1f, min, max);
             }, 24, TextAnchor.MiddleCenter, 4f, false);
@@ -245,7 +245,7 @@ namespace AkaneGame
             mr.anchorMin = new Vector2(0.03f, 0.10f); mr.anchorMax = new Vector2(0.11f, 0.50f);
             mr.offsetMin = Vector2.zero; mr.offsetMax = Vector2.zero;
 
-            var plusBtn = CyberButton("Plus", row, "+", AkaneConfig.AcidGreen, () =>
+            var plusBtn = CyberButton("Plus", row, "+", NocturneConfig.AcidGreen, () =>
             {
                 if (sl != null) sl.value = Mathf.Clamp(sl.value + 0.1f, min, max);
             }, 24, TextAnchor.MiddleCenter, 4f, false);
@@ -257,9 +257,9 @@ namespace AkaneGame
             sRt.anchorMin = new Vector2(0.135f, 0.14f); sRt.anchorMax = new Vector2(0.865f, 0.46f);
             sRt.offsetMin = Vector2.zero; sRt.offsetMax = Vector2.zero;
 
-            var bg = SharpPanel("Bg", sRt, new Color(0.12f, 0.10f, 0.18f, 0.95f), AkaneConfig.CyberPurple, true); Stretch(bg.rectTransform);
+            var bg = SharpPanel("Bg", sRt, new Color(0.12f, 0.10f, 0.18f, 0.95f), NocturneConfig.CyberPurple, true); Stretch(bg.rectTransform);
             var fa = Rect("FA", sRt); Stretch(fa, 4f);
-            var fill = SharpPanel("Fill", fa, AkaneConfig.AcidGreen, Color.clear, false); Stretch(fill.rectTransform);
+            var fill = SharpPanel("Fill", fa, NocturneConfig.AcidGreen, Color.clear, false); Stretch(fill.rectTransform);
             var ha = Rect("HA", sRt); Stretch(ha, 12f);
             var hRt = Rect("H", ha); hRt.sizeDelta = new Vector2(32f, 32f);
             var hImg = hRt.gameObject.AddComponent<Image>(); hImg.sprite = CyberArt.CircleSharp; hImg.color = Color.white;
@@ -291,7 +291,7 @@ namespace AkaneGame
             string offTxt = Loc.Current == GameLanguage.Turkish ? "KAPALI" : (Loc.Current == GameLanguage.German ? "AUS" : (Loc.Current == GameLanguage.Chinese ? "关" : "OFF"));
 
             var box = SharpPanel("Box", row, st ? new Color(0.10f, 0.65f, 0.35f, 0.45f) : new Color(1, 1, 1, 0.06f),
-                st ? AkaneConfig.AcidGreen : new Color(1, 1, 1, 0.25f), true);
+                st ? NocturneConfig.AcidGreen : new Color(1, 1, 1, 0.25f), true);
             box.rectTransform.anchorMin = new Vector2(0.72f, 0.14f); box.rectTransform.anchorMax = new Vector2(0.97f, 0.86f);
             box.rectTransform.offsetMin = Vector2.zero; box.rectTransform.offsetMax = Vector2.zero;
 
@@ -305,7 +305,7 @@ namespace AkaneGame
             btn.onClick.AddListener(() =>
             {
                 st = !st;
-                AkaneAudio.Instance?.PlayUiClick();
+                NocturneAudio.Instance?.PlayUiClick();
                 box.color = st ? new Color(0.10f, 0.65f, 0.35f, 0.45f) : new Color(1, 1, 1, 0.06f);
                 SetSmartText(stTxt, st ? onTxt : offTxt, true);
                 stTxt.color = st ? Color.white : new Color(0.65f, 0.68f, 0.75f);

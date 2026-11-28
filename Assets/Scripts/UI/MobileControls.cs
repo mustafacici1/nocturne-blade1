@@ -5,10 +5,10 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-namespace AkaneGame
+namespace NocturneBlade
 {
     // Full Multi-Touch Mobile Control Suite + Live Drag-and-Drop & Individual/Global Resize HUD Layout Editor!
-    // Every button's normalized (x, y) position and individual + global scale persists permanently in AkaneSave!
+    // Every button's normalized (x, y) position and individual + global scale persists permanently in NocturneSave!
     public class MobileControls : MonoBehaviour
     {
         public static MobileControls Instance { get; private set; }
@@ -61,8 +61,8 @@ namespace AkaneGame
         {
             Instance = this;
 
-            _rootRt = AkaneUiKit.Rect("MobileControls", rootCanvas);
-            AkaneUiKit.Stretch(_rootRt);
+            _rootRt = NocturneUiKit.Rect("MobileControls", rootCanvas);
+            NocturneUiKit.Stretch(_rootRt);
             _root = _rootRt.gameObject;
 
             BuildEditorBackdrop(_rootRt);
@@ -73,12 +73,12 @@ namespace AkaneGame
 
             ApplySavedLayout();
 
-            AkaneEvents.OnStateChanged += OnState;
-            AkaneEvents.OnSettingsChanged += RefreshVisibility;
-            AkaneEvents.OnSpecialChanged += OnSpecial;
-            AkaneEvents.OnBlockChanged += OnBlock;
-            AkaneEvents.OnAmmoChanged += OnAmmo;
-            AkaneEvents.OnLanguageChanged += RefreshLabels;
+            NocturneEvents.OnStateChanged += OnState;
+            NocturneEvents.OnSettingsChanged += RefreshVisibility;
+            NocturneEvents.OnSpecialChanged += OnSpecial;
+            NocturneEvents.OnBlockChanged += OnBlock;
+            NocturneEvents.OnAmmoChanged += OnAmmo;
+            NocturneEvents.OnLanguageChanged += RefreshLabels;
 
             RefreshLabels();
             RefreshVisibility();
@@ -86,20 +86,20 @@ namespace AkaneGame
 
         private void OnDestroy()
         {
-            AkaneEvents.OnStateChanged -= OnState;
-            AkaneEvents.OnSettingsChanged -= RefreshVisibility;
-            AkaneEvents.OnSpecialChanged -= OnSpecial;
-            AkaneEvents.OnBlockChanged -= OnBlock;
-            AkaneEvents.OnAmmoChanged -= OnAmmo;
-            AkaneEvents.OnLanguageChanged -= RefreshLabels;
+            NocturneEvents.OnStateChanged -= OnState;
+            NocturneEvents.OnSettingsChanged -= RefreshVisibility;
+            NocturneEvents.OnSpecialChanged -= OnSpecial;
+            NocturneEvents.OnBlockChanged -= OnBlock;
+            NocturneEvents.OnAmmoChanged -= OnAmmo;
+            NocturneEvents.OnLanguageChanged -= RefreshLabels;
         }
 
         public void RefreshLabels()
         {
-            if (_pauseTxt != null) AkaneUiKit.SetSmartText(_pauseTxt, "||", true);
-            if (_edHintTxt != null) AkaneUiKit.SetSmartText(_edHintTxt, Loc.Get("hud_ed_hint"), true);
-            if (_edResetTxt != null) AkaneUiKit.SetSmartText(_edResetTxt, Loc.Get("hud_ed_reset"), true);
-            if (_edSaveTxt != null) AkaneUiKit.SetSmartText(_edSaveTxt, Loc.Get("hud_ed_save"), true);
+            if (_pauseTxt != null) NocturneUiKit.SetSmartText(_pauseTxt, "||", true);
+            if (_edHintTxt != null) NocturneUiKit.SetSmartText(_edHintTxt, Loc.Get("hud_ed_hint"), true);
+            if (_edResetTxt != null) NocturneUiKit.SetSmartText(_edResetTxt, Loc.Get("hud_ed_reset"), true);
+            if (_edSaveTxt != null) NocturneUiKit.SetSmartText(_edSaveTxt, Loc.Get("hud_ed_save"), true);
             RefreshEditorReadout();
         }
 
@@ -118,8 +118,8 @@ namespace AkaneGame
                 _root.transform.SetAsLastSibling();
                 return;
             }
-            bool playing = AkaneGameManager.Instance != null && AkaneGameManager.Instance.State == GameState.Playing;
-            bool dlgOpen = AkaneHud.Instance != null && AkaneHud.Instance.IsDialogueOpen;
+            bool playing = NocturneBladeManager.Instance != null && NocturneBladeManager.Instance.State == GameState.Playing;
+            bool dlgOpen = NocturneHud.Instance != null && NocturneHud.Instance.IsDialogueOpen;
             bool show = IsActive && playing && !dlgOpen;
             _root.SetActive(show);
             if (!show && _joystick != null) _joystick.ResetStick();
@@ -133,8 +133,8 @@ namespace AkaneGame
                 if (!_root.activeSelf) _root.SetActive(true);
                 return;
             }
-            bool playing = AkaneGameManager.Instance != null && AkaneGameManager.Instance.State == GameState.Playing;
-            bool dlgOpen = AkaneHud.Instance != null && AkaneHud.Instance.IsDialogueOpen;
+            bool playing = NocturneBladeManager.Instance != null && NocturneBladeManager.Instance.State == GameState.Playing;
+            bool dlgOpen = NocturneHud.Instance != null && NocturneHud.Instance.IsDialogueOpen;
             bool want = playing && !dlgOpen;
             if (_root.activeSelf != want)
             {
@@ -149,7 +149,7 @@ namespace AkaneGame
         private void BuildLeftJoystick(RectTransform rootRt)
         {
             // Invisible full left-side touch catcher (disabled while editing HUD layout)
-            var padRt = AkaneUiKit.Rect("JoystickZone", rootRt);
+            var padRt = NocturneUiKit.Rect("JoystickZone", rootRt);
             padRt.anchorMin = new Vector2(0f, 0f);
             padRt.anchorMax = new Vector2(0.42f, 0.58f);
             padRt.offsetMin = Vector2.zero;
@@ -158,7 +158,7 @@ namespace AkaneGame
             _joystickZoneImg.color = new Color(0f, 0f, 0f, 0.004f);
             _joystickZoneImg.raycastTarget = true;
 
-            _joyRingRt = AkaneUiKit.Rect("Joystick", rootRt);
+            _joyRingRt = NocturneUiKit.Rect("Joystick", rootRt);
             _joyRingRt.pivot = new Vector2(0.5f, 0.5f);
             _joyRingRt.sizeDelta = new Vector2(188f, 188f);
 
@@ -167,13 +167,13 @@ namespace AkaneGame
             ringBg.color = new Color(0.05f, 0.04f, 0.09f, 0.52f);
             ringBg.raycastTarget = false;
 
-            var ringRim = AkaneUiKit.Rect("JoyRim", _joyRingRt).gameObject.AddComponent<Image>();
-            AkaneUiKit.Stretch(ringRim.rectTransform);
+            var ringRim = NocturneUiKit.Rect("JoyRim", _joyRingRt).gameObject.AddComponent<Image>();
+            NocturneUiKit.Stretch(ringRim.rectTransform);
             ringRim.sprite = CyberArt.ShockRing;
-            ringRim.color = AkaneConfig.HudBorder;
+            ringRim.color = NocturneConfig.HudBorder;
             ringRim.raycastTarget = false;
 
-            _joyKnobRt = AkaneUiKit.Rect("JoyKnob", _joyRingRt);
+            _joyKnobRt = NocturneUiKit.Rect("JoyKnob", _joyRingRt);
             _joyKnobRt.anchorMin = new Vector2(0.5f, 0.5f);
             _joyKnobRt.anchorMax = new Vector2(0.5f, 0.5f);
             _joyKnobRt.sizeDelta = new Vector2(76f, 76f);
@@ -190,39 +190,39 @@ namespace AkaneGame
 
         private void BuildRightActionButtons(RectTransform rootRt)
         {
-            Color theme = AkaneConfig.HudPrimary;
-            Color bright = AkaneConfig.HudBright;
-            Color crimson = AkaneConfig.NeonPink;
+            Color theme = NocturneConfig.HudPrimary;
+            Color bright = NocturneConfig.HudBright;
+            Color crimson = NocturneConfig.NeonPink;
 
             // 1) Primary SLASH button
             CreateIconButton(rootRt, "BtnSlash", 0.915f, 0.165f, 132f, CyberArt.ArtYatagan, crimson,
-                () => AkanePlayer.Instance?.TryKatanaSlash(), out _);
+                () => NocturnePlayer.Instance?.TryKatanaSlash(), out _);
 
             // 2) BLOCK / SHIELD button
             _blockBg = CreateIconButton(rootRt, "BtnBlock", 0.822f, 0.145f, 104f, CyberArt.IconShield, theme,
-                () => AkanePlayer.Instance?.TryActivateBlock(), out _);
+                () => NocturnePlayer.Instance?.TryActivateBlock(), out _);
 
             // 3) DASH / EVADE button
             CreateIconButton(rootRt, "BtnDash", 0.838f, 0.295f, 96f, CyberArt.IconBolt, theme,
-                () => AkanePlayer.Instance?.TryMobileDash(), out _);
+                () => NocturnePlayer.Instance?.TryMobileDash(), out _);
 
             // 4) FIREBALL CAST button
             Sprite fireIcon = (KaraKilicAssetBank.FireBall != null && KaraKilicAssetBank.FireBall.Length > 0)
                 ? KaraKilicAssetBank.FireBall[0] : CyberArt.ArtPistov;
             _ammoRing = CreateIconButton(rootRt, "BtnFire", 0.922f, 0.345f, 106f, fireIcon, theme,
-                () => AkanePlayer.Instance?.TryCastFireball(), out _);
+                () => NocturnePlayer.Instance?.TryCastFireball(), out _);
 
             // 5) 1-Bar Special Dash & 3-Bar Ultimate Buttons
             _qBg = CreateIconButton(rootRt, "BtnSpec1", 0.775f, 0.395f, 84f, CyberArt.IconCrescent, bright,
-                () => AkanePlayer.Instance?.TryDragonSlash(), out _qIcon);
+                () => NocturnePlayer.Instance?.TryDragonSlash(), out _qIcon);
 
             _rBg = CreateIconButton(rootRt, "BtnSpec3", 0.845f, 0.455f, 86f, CyberArt.IconCrown, bright,
-                () => AkanePlayer.Instance?.TryDragonSlayer(), out _rIcon);
+                () => NocturnePlayer.Instance?.TryDragonSlayer(), out _rIcon);
         }
 
         private void BuildMobilePauseButton(RectTransform rootRt)
         {
-            var pRt = AkaneUiKit.Rect("MobilePause", rootRt);
+            var pRt = NocturneUiKit.Rect("MobilePause", rootRt);
             pRt.anchorMin = new Vector2(0.5f, 1f);
             pRt.anchorMax = new Vector2(0.5f, 1f);
             pRt.pivot = new Vector2(0.5f, 1f);
@@ -230,18 +230,18 @@ namespace AkaneGame
             pRt.sizeDelta = new Vector2(68f, 48f);
             _pauseGo = pRt.gameObject;
 
-            var bg = AkaneUiKit.SharpPanel("PauseBg", pRt, AkaneConfig.HudPanel, AkaneConfig.HudBorder, false, false);
-            AkaneUiKit.Stretch(bg.rectTransform);
-            _pauseTxt = AkaneUiKit.Text("PT", bg.transform, "||", 22, Color.white, TextAnchor.MiddleCenter, true);
-            AkaneUiKit.Stretch(_pauseTxt.rectTransform);
+            var bg = NocturneUiKit.SharpPanel("PauseBg", pRt, NocturneConfig.HudPanel, NocturneConfig.HudBorder, false, false);
+            NocturneUiKit.Stretch(bg.rectTransform);
+            _pauseTxt = NocturneUiKit.Text("PT", bg.transform, "||", 22, Color.white, TextAnchor.MiddleCenter, true);
+            NocturneUiKit.Stretch(_pauseTxt.rectTransform);
 
             var trigger = bg.gameObject.AddComponent<InstantTouchButton>();
-            trigger.Initialize(bg.transform, () => AkaneGameManager.Instance?.SetPaused(true));
+            trigger.Initialize(bg.transform, () => NocturneBladeManager.Instance?.SetPaused(true));
         }
 
         private Image CreateIconButton(RectTransform parent, string name, float defX, float defY, float size, Sprite icon, Color accent, Action onPress, out Image iconImg)
         {
-            var rt = AkaneUiKit.Rect(name, parent);
+            var rt = NocturneUiKit.Rect(name, parent);
             rt.pivot = new Vector2(0.5f, 0.5f);
             rt.sizeDelta = new Vector2(size, size);
 
@@ -250,8 +250,8 @@ namespace AkaneGame
             bg.color = new Color(0.06f, 0.05f, 0.09f, 0.68f);
             bg.raycastTarget = true;
 
-            var rim = AkaneUiKit.Rect("Rim", rt).gameObject.AddComponent<Image>();
-            AkaneUiKit.Stretch(rim.rectTransform);
+            var rim = NocturneUiKit.Rect("Rim", rt).gameObject.AddComponent<Image>();
+            NocturneUiKit.Stretch(rim.rectTransform);
             rim.sprite = CyberArt.ShockRing;
             rim.color = new Color(accent.r, accent.g, accent.b, 0.85f);
             rim.raycastTarget = false;
@@ -259,7 +259,7 @@ namespace AkaneGame
             iconImg = null;
             if (icon != null)
             {
-                var icRt = AkaneUiKit.Rect("Icon", rt);
+                var icRt = NocturneUiKit.Rect("Icon", rt);
                 icRt.anchorMin = new Vector2(0.18f, 0.18f);
                 icRt.anchorMax = new Vector2(0.82f, 0.82f);
                 icRt.offsetMin = Vector2.zero; icRt.offsetMax = Vector2.zero;
@@ -280,8 +280,8 @@ namespace AkaneGame
 
         private void RegisterEditableSlot(string id, RectTransform rt, Image hitImg, float defX, float defY, float baseSize, bool isJoy)
         {
-            var selRt = AkaneUiKit.Rect("EditRing", rt);
-            AkaneUiKit.Stretch(selRt, -8f);
+            var selRt = NocturneUiKit.Rect("EditRing", rt);
+            NocturneUiKit.Stretch(selRt, -8f);
             var selImg = selRt.gameObject.AddComponent<Image>();
             selImg.sprite = CyberArt.ShockRing;
             selImg.color = new Color(0.82f, 0.72f, 1f, 0.7f);
@@ -314,8 +314,8 @@ namespace AkaneGame
         // =========================================================================
         private void BuildEditorBackdrop(RectTransform rootRt)
         {
-            var bgRt = AkaneUiKit.Rect("HudEditorBackdrop", rootRt);
-            AkaneUiKit.Stretch(bgRt);
+            var bgRt = NocturneUiKit.Rect("HudEditorBackdrop", rootRt);
+            NocturneUiKit.Stretch(bgRt);
             var bg = bgRt.gameObject.AddComponent<Image>();
             bg.color = new Color(0.02f, 0.015f, 0.05f, 0.72f);
             bg.raycastTarget = true;
@@ -325,19 +325,19 @@ namespace AkaneGame
 
         private void BuildEditorToolbar(RectTransform rootRt)
         {
-            var bar = AkaneUiKit.SharpPanel("HudEditorBar", rootRt, new Color(0.05f, 0.04f, 0.10f, 0.96f), AkaneConfig.HudPrimary, true, false);
+            var bar = NocturneUiKit.SharpPanel("HudEditorBar", rootRt, new Color(0.05f, 0.04f, 0.10f, 0.96f), NocturneConfig.HudPrimary, true, false);
             bar.rectTransform.anchorMin = new Vector2(0.05f, 0.80f);
             bar.rectTransform.anchorMax = new Vector2(0.95f, 0.985f);
             bar.rectTransform.offsetMin = Vector2.zero;
             bar.rectTransform.offsetMax = Vector2.zero;
             _editorToolbar = bar.gameObject;
 
-            _edHintTxt = AkaneUiKit.Text("EdHint", bar.transform, Loc.Get("hud_ed_hint"), 18, AkaneConfig.HudBright, TextAnchor.MiddleCenter, true);
+            _edHintTxt = NocturneUiKit.Text("EdHint", bar.transform, Loc.Get("hud_ed_hint"), 18, NocturneConfig.HudBright, TextAnchor.MiddleCenter, true);
             _edHintTxt.resizeTextForBestFit = true; _edHintTxt.resizeTextMinSize = 11; _edHintTxt.resizeTextMaxSize = 18;
             _edHintTxt.rectTransform.anchorMin = new Vector2(0.02f, 0.66f); _edHintTxt.rectTransform.anchorMax = new Vector2(0.98f, 0.96f);
             _edHintTxt.rectTransform.offsetMin = Vector2.zero; _edHintTxt.rectTransform.offsetMax = Vector2.zero;
 
-            var row = AkaneUiKit.Rect("EdControls", bar.transform);
+            var row = NocturneUiKit.Rect("EdControls", bar.transform);
             row.anchorMin = new Vector2(0.02f, 0.10f); row.anchorMax = new Vector2(0.98f, 0.62f);
             row.offsetMin = Vector2.zero; row.offsetMax = Vector2.zero;
             var hlg = row.gameObject.AddComponent<HorizontalLayoutGroup>();
@@ -347,17 +347,17 @@ namespace AkaneGame
             // Individual Selected Button Size [-] [SEÇİLİ 100%] [+]
             BuildMiniStepper(row, "SelStep", out _edSelTxt,
                 () => AdjustSelectedScale(-0.10f),
-                () => AdjustSelectedScale(+0.10f), AkaneConfig.AcidGreen);
+                () => AdjustSelectedScale(+0.10f), NocturneConfig.AcidGreen);
 
             // Global All Buttons Size [-] [TOPLU 100%] [+]
             BuildMiniStepper(row, "AllStep", out _edAllTxt,
                 () => AdjustGlobalScale(-0.05f),
-                () => AdjustGlobalScale(+0.05f), AkaneConfig.HudPrimary);
+                () => AdjustGlobalScale(+0.05f), NocturneConfig.HudPrimary);
 
-            var resetBtn = AkaneUiKit.CyberButton("EdReset", row, Loc.Get("hud_ed_reset"), AkaneConfig.NeonGold, ResetLayoutToDefaults, 19, TextAnchor.MiddleCenter, 8f, false);
+            var resetBtn = NocturneUiKit.CyberButton("EdReset", row, Loc.Get("hud_ed_reset"), NocturneConfig.NeonGold, ResetLayoutToDefaults, 19, TextAnchor.MiddleCenter, 8f, false);
             _edResetTxt = resetBtn.GetComponentInChildren<Text>();
 
-            var saveBtn = AkaneUiKit.CyberButton("EdSave", row, Loc.Get("hud_ed_save"), AkaneConfig.AcidGreen, () => CloseLayoutEditor(true), 20, TextAnchor.MiddleCenter, 8f, false);
+            var saveBtn = NocturneUiKit.CyberButton("EdSave", row, Loc.Get("hud_ed_save"), NocturneConfig.AcidGreen, () => CloseLayoutEditor(true), 20, TextAnchor.MiddleCenter, 8f, false);
             _edSaveTxt = saveBtn.GetComponentInChildren<Text>();
 
             _editorToolbar.SetActive(false);
@@ -365,19 +365,19 @@ namespace AkaneGame
 
         private static void BuildMiniStepper(Transform parent, string name, out Text valTxt, Action onMinus, Action onPlus, Color accent)
         {
-            var box = AkaneUiKit.SharpPanel(name, parent, new Color(0.08f, 0.06f, 0.14f, 0.92f), accent, false, false);
+            var box = NocturneUiKit.SharpPanel(name, parent, new Color(0.08f, 0.06f, 0.14f, 0.92f), accent, false, false);
 
-            var mBtn = AkaneUiKit.CyberButton("M", box.transform, "-", accent, onMinus, 24, TextAnchor.MiddleCenter, 4f, false);
+            var mBtn = NocturneUiKit.CyberButton("M", box.transform, "-", accent, onMinus, 24, TextAnchor.MiddleCenter, 4f, false);
             var mr = mBtn.GetComponent<RectTransform>();
             mr.anchorMin = new Vector2(0.02f, 0.08f); mr.anchorMax = new Vector2(0.24f, 0.92f);
             mr.offsetMin = Vector2.zero; mr.offsetMax = Vector2.zero;
 
-            valTxt = AkaneUiKit.Text("V", box.transform, "100%", 18, Color.white, TextAnchor.MiddleCenter, true);
+            valTxt = NocturneUiKit.Text("V", box.transform, "100%", 18, Color.white, TextAnchor.MiddleCenter, true);
             valTxt.resizeTextForBestFit = true; valTxt.resizeTextMinSize = 10; valTxt.resizeTextMaxSize = 18;
             valTxt.rectTransform.anchorMin = new Vector2(0.25f, 0.05f); valTxt.rectTransform.anchorMax = new Vector2(0.75f, 0.95f);
             valTxt.rectTransform.offsetMin = Vector2.zero; valTxt.rectTransform.offsetMax = Vector2.zero;
 
-            var pBtn = AkaneUiKit.CyberButton("P", box.transform, "+", accent, onPlus, 24, TextAnchor.MiddleCenter, 4f, false);
+            var pBtn = NocturneUiKit.CyberButton("P", box.transform, "+", accent, onPlus, 24, TextAnchor.MiddleCenter, 4f, false);
             var pr = pBtn.GetComponent<RectTransform>();
             pr.anchorMin = new Vector2(0.76f, 0.08f); pr.anchorMax = new Vector2(0.98f, 0.92f);
             pr.offsetMin = Vector2.zero; pr.offsetMax = Vector2.zero;
@@ -412,9 +412,9 @@ namespace AkaneGame
                 for (int i = 0; i < _slots.Count; i++)
                 {
                     var s = _slots[i];
-                    AkaneSave.SetControlLayout(s.Id, s.CurX, s.CurY, s.CurScale);
+                    NocturneSave.SetControlLayout(s.Id, s.CurX, s.CurY, s.CurScale);
                 }
-                AkaneSave.Save();
+                NocturneSave.Save();
             }
             else
             {
@@ -447,7 +447,7 @@ namespace AkaneGame
             {
                 if (_slots[i].SelectRing == null) continue;
                 bool sel = (i == _selectedSlotIdx);
-                _slots[i].SelectRing.color = sel ? AkaneConfig.AcidGreen : new Color(0.80f, 0.70f, 1f, 0.45f);
+                _slots[i].SelectRing.color = sel ? NocturneConfig.AcidGreen : new Color(0.80f, 0.70f, 1f, 0.45f);
             }
             RefreshEditorReadout();
         }
@@ -463,15 +463,15 @@ namespace AkaneGame
 
         private void AdjustGlobalScale(float delta)
         {
-            float g = AkaneSave.Data.Settings.HudGlobalScale;
-            AkaneSave.Data.Settings.HudGlobalScale = Mathf.Clamp(Mathf.Round((g + delta) * 20f) / 20f, 0.70f, 1.40f);
+            float g = NocturneSave.Data.Settings.HudGlobalScale;
+            NocturneSave.Data.Settings.HudGlobalScale = Mathf.Clamp(Mathf.Round((g + delta) * 20f) / 20f, 0.70f, 1.40f);
             ApplySlotTransforms();
             RefreshEditorReadout();
         }
 
         private void ResetLayoutToDefaults()
         {
-            AkaneSave.ResetControlLayouts();
+            NocturneSave.ResetControlLayouts();
             for (int i = 0; i < _slots.Count; i++)
             {
                 _slots[i].CurX = _slots[i].DefX;
@@ -487,12 +487,12 @@ namespace AkaneGame
             if (_edSelTxt != null && _selectedSlotIdx >= 0 && _selectedSlotIdx < _slots.Count)
             {
                 int pct = Mathf.RoundToInt(_slots[_selectedSlotIdx].CurScale * 100f);
-                AkaneUiKit.SetSmartText(_edSelTxt, $"{Loc.Get("hud_ed_sel")}: {pct}%", true);
+                NocturneUiKit.SetSmartText(_edSelTxt, $"{Loc.Get("hud_ed_sel")}: {pct}%", true);
             }
             if (_edAllTxt != null)
             {
-                int gPct = Mathf.RoundToInt(AkaneSave.Data.Settings.HudGlobalScale * 100f);
-                AkaneUiKit.SetSmartText(_edAllTxt, $"{Loc.Get("hud_ed_all")}: {gPct}%", true);
+                int gPct = Mathf.RoundToInt(NocturneSave.Data.Settings.HudGlobalScale * 100f);
+                NocturneUiKit.SetSmartText(_edAllTxt, $"{Loc.Get("hud_ed_all")}: {gPct}%", true);
             }
         }
 
@@ -501,7 +501,7 @@ namespace AkaneGame
             for (int i = 0; i < _slots.Count; i++)
             {
                 var s = _slots[i];
-                var saved = AkaneSave.GetControlLayout(s.Id);
+                var saved = NocturneSave.GetControlLayout(s.Id);
                 if (saved != null)
                 {
                     s.CurX = Mathf.Clamp(saved.NormX, 0.05f, 0.95f);
@@ -520,7 +520,7 @@ namespace AkaneGame
 
         private void ApplySlotTransforms()
         {
-            float global = Mathf.Clamp(AkaneSave.Data.Settings.HudGlobalScale, 0.70f, 1.40f);
+            float global = Mathf.Clamp(NocturneSave.Data.Settings.HudGlobalScale, 0.70f, 1.40f);
             for (int i = 0; i < _slots.Count; i++)
             {
                 var s = _slots[i];

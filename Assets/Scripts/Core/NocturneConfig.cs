@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace AkaneGame
+namespace NocturneBlade
 {
     public enum GameState
     {
@@ -69,7 +69,7 @@ namespace AkaneGame
         public Color GlowColor;
     }
 
-    public static class AkaneConfig
+    public static class NocturneConfig
     {
         // Expanded 2.5D Beat-'em-Up Midnight Paris 2121 Boulevard (56 x 13.6 sprawling neon street!)
         public const float ArenaHalfW = 28.0f;

@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace AkaneGame
+namespace NocturneBlade
 {
-    // Optimized Zero-GC Akane VFX: pre-warmed sprite/beam/decal pools, cached Transforms,
+    // Optimized Zero-GC Nocturne VFX: pre-warmed sprite/beam/decal pools, cached Transforms,
     // 2.5D bouncing dismemberment gibs, arterial blood sprays & wet street ripples!
     public class CombatVfx : MonoBehaviour
     {
@@ -442,7 +442,7 @@ namespace AkaneGame
         {
             SpawnCutSingle(pos, angleDeg + Random.Range(-16f, 16f), col, scale);
             if (crossCut)
-                SpawnCutSingle(pos, angleDeg + 90f + Random.Range(-14f, 14f), AkaneConfig.NeonGold, scale * 0.80f);
+                SpawnCutSingle(pos, angleDeg + 90f + Random.Range(-14f, 14f), NocturneConfig.NeonGold, scale * 0.80f);
         }
 
         private void SpawnCutSingle(Vector2 pos, float angleDeg, Color col, float scale)
@@ -453,7 +453,7 @@ namespace AkaneGame
             sr.flipX = false; sr.flipY = false;
             tf.position = new Vector3(pos.x, pos.y, 0f);
             tf.rotation = Quaternion.Euler(0, 0, angleDeg);
-            Color c = Color.Lerp(col, AkaneConfig.NeonGold, 0.25f) * 1.35f;
+            Color c = Color.Lerp(col, NocturneConfig.NeonGold, 0.25f) * 1.35f;
             sr.color = c;
 
             _fx.Add(new FxSprite
@@ -491,7 +491,7 @@ namespace AkaneGame
 
         public void SpawnFireballExplosion(Vector2 pos, int style, float scale = 1f)
         {
-            Color col = style == 1 ? AkaneConfig.NeonCyan : (style == 2 ? AkaneConfig.CyberPurple : AkaneConfig.NeonGold);
+            Color col = style == 1 ? NocturneConfig.NeonCyan : (style == 2 ? NocturneConfig.CyberPurple : NocturneConfig.NeonGold);
             Sprite[] sheet = style == 1 ? KaraKilicAssetBank.VfxBurstBlue
                 : (style == 2 ? KaraKilicAssetBank.VfxBurstPurple : KaraKilicAssetBank.VfxBurstRed);
             SpawnSheetFx(sheet, pos, Random.Range(0f, 360f), 1.30f * scale, 28f, col * 1.45f, true, 232);
@@ -524,7 +524,7 @@ namespace AkaneGame
             lr.SetPosition(1, new Vector3(b.x, b.y, 0f));
             lr.startWidth = 0.52f;
             lr.endWidth = 0.22f;
-            lr.startColor = AkaneConfig.NeonGold * 1.4f;
+            lr.startColor = NocturneConfig.NeonGold * 1.4f;
             lr.endColor = col * 1.4f;
             _beams.Add(new BeamFx { Lr = lr, Age = 0f, Dur = 0.28f, Width = 0.52f, Col = col * 1.4f });
 
@@ -538,7 +538,7 @@ namespace AkaneGame
             var sr = Rent(true, 18);
             Transform tf = sr.transform;
             sr.sprite = KaraKilicAssetBank.Hero.IsValid ? KaraKilicAssetBank.Hero.Dash[2] : CyberArt.RectSolid;
-            sr.flipX = AkanePlayer.Instance != null && AkanePlayer.Instance.Rig != null && AkanePlayer.Instance.Rig.FacingLeft;
+            sr.flipX = NocturnePlayer.Instance != null && NocturnePlayer.Instance.Rig != null && NocturnePlayer.Instance.Rig.FacingLeft;
             sr.flipY = false;
             tf.position = new Vector3(pos.x, pos.y, 0f);
             tf.rotation = Quaternion.identity;
@@ -557,7 +557,7 @@ namespace AkaneGame
         {
             Vector2 center = pos + new Vector2(0, 0.55f);
             float ang = Mathf.Atan2(slashDir.y, slashDir.x) * Mathf.Rad2Deg;
-            SpawnSheetFx(KaraKilicAssetBank.VfxBurstRed, center, ang, 1.15f * scale, 30f, AkaneConfig.NeonPink * 1.40f, true, 228);
+            SpawnSheetFx(KaraKilicAssetBank.VfxBurstRed, center, ang, 1.15f * scale, 30f, NocturneConfig.NeonPink * 1.40f, true, 228);
 
             int count = Mathf.RoundToInt(12 * scale);
             float baseAng = Mathf.Atan2(slashDir.y, slashDir.x);
@@ -567,7 +567,7 @@ namespace AkaneGame
                 float spd = Random.Range(7f, 18f) * scale;
                 Vector2 v = new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * spd;
                 bool isSpark = i % 4 == 0;
-                Color c = isSpark ? AkaneConfig.NeonGold * 1.45f : AkaneConfig.BloodRed * 1.45f;
+                Color c = isSpark ? NocturneConfig.NeonGold * 1.45f : NocturneConfig.BloodRed * 1.45f;
                 SpawnFx(CyberArt.BulletStreak, center, v, Random.Range(0.16f, 0.34f),
                     new Vector3(0.62f * scale, 0.34f * scale, 1f), new Vector3(0.08f, 0.06f, 1f),
                     5.8f, true, c, isSpark, 225);
@@ -576,13 +576,13 @@ namespace AkaneGame
 
         public void SpawnSwordClash(Vector2 pos)
         {
-            SpawnSheetFx(KaraKilicAssetBank.VfxClashBlue, pos, Random.Range(0f, 360f), 1.15f, 32f, AkaneConfig.NeonCyan * 1.45f, true, 234);
-            SpawnFx(CyberArt.ShockRing, pos, Vector2.zero, 0.22f, Vector3.one * 0.24f, Vector3.one * 1.85f, 0f, false, AkaneConfig.NeonCyan * 1.4f, true, 232);
+            SpawnSheetFx(KaraKilicAssetBank.VfxClashBlue, pos, Random.Range(0f, 360f), 1.15f, 32f, NocturneConfig.NeonCyan * 1.45f, true, 234);
+            SpawnFx(CyberArt.ShockRing, pos, Vector2.zero, 0.22f, Vector3.one * 0.24f, Vector3.one * 1.85f, 0f, false, NocturneConfig.NeonCyan * 1.4f, true, 232);
             for (int i = 0; i < 9; i++)
             {
                 float a = Random.Range(0f, Mathf.PI * 2f);
                 Vector2 v = new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * Random.Range(9f, 17f);
-                Color col = (i % 2 == 0 ? AkaneConfig.NeonGold : AkaneConfig.NeonCyan) * 1.45f;
+                Color col = (i % 2 == 0 ? NocturneConfig.NeonGold : NocturneConfig.NeonCyan) * 1.45f;
                 SpawnFx(CyberArt.BulletStreak, pos, v, Random.Range(0.13f, 0.24f),
                     new Vector3(0.50f, 0.26f, 1f), Vector3.one * 0.06f, 7.2f, true, col, true, 233);
             }
