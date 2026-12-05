@@ -1,0 +1,114 @@
+=======================================================================
+NOCTURNE BLADE — APPLE APP STORE CONNECT COPY-PASTE METADATA (EN & TR)
+=======================================================================
+
+[APP IDENTITY]
+Bundle ID: com.nocturneblade.paris
+SKU: nocturneblade01
+Primary Language: English (U.S.)
+Category (Primary): Games -> Action
+Category (Secondary): Games -> Arcade
+Copyright: © 2026 Nolva Games
+Support URL: https://nolvagames.com
+Marketing URL: https://nolvagames.com
+Privacy Policy URL: https://nolvagames.com/privacy-nocturne-blade.html
+
+-----------------------------------------------------------------------
+ENGLISH (U.S.) — PRIMARY LOCALIZATION
+-----------------------------------------------------------------------
+App Name (max 30 chars):
+Nocturne Blade
+
+Subtitle (max 30 chars):
+2D Action Katana Boss Duels
+
+Promotional Text (max 170 chars):
+No auto-play. Pure reflex! Deflect fireballs, unlock 27 upgradeable blades, spells & charms, and survive brutal 1v1 boss duels in midnight Paris 2121.
+
+Keywords (max 100 chars — no spaces after commas):
+katana,pixel art,2d action,boss fight,parry,deflect,offline game,roguelite,cyberpunk,slash,arcade
+
+Description:
+Step into rain-soaked Paris 2121. One katana. Zero auto-play. Pure reflex!
+
+Nocturne Blade is a fast-paced 2D pixel-art action slasher built for crisp 60 FPS combat on mobile. Slice through relentless street syndicates, parry incoming fireballs right back into enemy faces, and face a deadly 1v1 Boss Duel every 100 kills!
+
+FEATURES:
+• PURE SKILL COMBAT — Chain katana combos, dash through blades, time your shield block for a Perfect Deflect, and unleash blazing spells.
+• 1v1 BOSS DUELS AT EVERY 100 KILLS — Battle the Iron Gendarme, Phantom Syndicate bosses, and escalating street warlords.
+• 27 UPGRADEABLE ITEMS (LV.1 TO LV.5) — Unlock and max out 9 Flaming Blades, 9 Fire Spells (including 3-Way & 5-Way Fireballs), and 9 Tactical Charms.
+• PLAY OFFLINE ANYTIME — Full action gameplay works without Wi-Fi.
+• FAIR MONETIZATION — Zero banner ads, zero forced ads on your first runs, optional rewarded revives, and any Gold Pack permanently removes interstitial ads!
+
+Sharpen your blade. Own the night in Paris 2121.
+
+-----------------------------------------------------------------------
+TURKISH (TR) — SECONDARY LOCALIZATION
+-----------------------------------------------------------------------
+App Name:
+Nocturne Blade
+
+Subtitle:
+2D Aksiyon Katana & Boss Savaşı
+
+Promotional Text:
+Otomatik oynama yok, saf refleks! Alev toplarını geri yansıt, 27 kılıç ve büyüyü Seviye 5'e yükselt, Paris 2121'de her 100 düşmanda 1v1 Boss düellosuna çık!
+
+Keywords (max 100 chars):
+katana,piksel,2d aksiyon,boss savaşı,kılıç,çevrimdışı oyun,arcade,siberpunk,aksiyon,dövüş,refleks
+
+Description:
+Yağmurlu Paris 2121 gecelerine adım at. Tek bir katana, sıfır otomatik oynama, saf refleks!
+
+Nocturne Blade, mobilde 60 FPS akıcı dövüş için tasarlanmış hızlı tempolu bir 2D piksel aksiyon oyunudur. Sokak çetelerini kılıcından geçir, gelen alev toplarını kalkanınla düşmanların yüzüne geri yansıt ve her 100 düşmanda bir acımasız 1v1 Boss düellosunda hayatta kal!
+
+ÖZELLİKLER:
+• SAF REFLEKS DÖVÜŞÜ — Katana komboları yap, ateş izli atılma ile saldırılardan kaç, kusursuz blokla alev toplarını geri çevir.
+• HER 100 DÜŞMANDA 1v1 BOSS DÜELLOSU — Iron Gendarme ve Paris yeraltı liderleriyle birebir hesaplaş.
+• 27 GELİŞTİRİLEBİLİR EŞYA (SVY 1–5) — 9 Alevli Kılıç, 9 Ateş Büyüsü ve 9 Tılsımı açıp maksimum güce çıkar.
+• İNTERNETSİZ OYNA — İstediğin yerde çevrimdışı aksiyon.
+• ADİL DENEYİM — Banner reklam yok, ilk oyunlarda zorunlu reklam yok; herhangi bir Altın Paketi aldığında geçiş reklamları kalıcı olarak kalkar!
+
+-----------------------------------------------------------------------
+4 IN-APP PURCHASES (ALL TYPE: CONSUMABLE)
+Upload StoreSubmission/iOS/IAP_Review_Shop_2868x1320.png as Review Screenshot for all 4!
+-----------------------------------------------------------------------
+1) Reference Name: Street Pouch 250 Gold
+   Product ID:     karakilic_gold_250
+   Price Tier:     $0.99 (Tier 1)
+   EN Display Name: Street Pouch (250 Gold)
+   EN Description:  Receive 250 Gold to unlock and upgrade blades, spells, and charms.
+   TR Display Name: Sokak Kesesi (250 Altın)
+   TR Description:  Kılıç, büyü ve tılsımları açıp geliştirmek için 250 Altın kazan.
+
+2) Reference Name: Mercenary Chest 750 Gold
+   Product ID:     karakilic_gold_750
+   Price Tier:     $1.99 (Tier 2)
+   EN Display Name: Mercenary Chest (750 Gold)
+   EN Description:  Receive 750 Gold to unlock and upgrade blades, spells, and charms.
+   TR Display Name: Paralı Asker Sandığı (750 Altın)
+   TR Description:  Kılıç, büyü ve tılsımları açıp geliştirmek için 750 Altın kazan.
+
+3) Reference Name: Syndicate Vault 2000 Gold
+   Product ID:     karakilic_gold_2000
+   Price Tier:     $4.99 (Tier 5)
+   EN Display Name: Syndicate Vault (2000 Gold)
+   EN Description:  Receive 2000 Gold (+35% bonus value) for rapid gear upgrades.
+   TR Display Name: Sendika Kasası (2000 Altın)
+   TR Description:  Hızlı ekipman geliştirmeleri için 2000 Altın (+%35 avantaj) kazan.
+
+4) Reference Name: Paris Imperial 6000 Gold
+   Product ID:     karakilic_gold_6000
+   Price Tier:     $9.99 (Tier 10)
+   EN Display Name: Paris Imperial (6000 Gold)
+   EN Description:  Receive 6000 Gold (best value) to max out your entire arsenal.
+   TR Display Name: Paris İmparatorluk (6000 Altın)
+   TR Description:  Tüm cephaneliğini maksimuma çıkarmak için 6000 Altın (en iyi fırsat) kazan.
+
+-----------------------------------------------------------------------
+APP REVIEW INFORMATION -> NOTES FOR REVIEWER
+-----------------------------------------------------------------------
+No login or account is required to play Nocturne Blade.
+- Tap PLAY on the main menu to start action gameplay immediately.
+- Tap GOLD STORE on the main menu to test all 4 In-App Purchase Gold Packs and the Restore Purchases button (located at the bottom of the Gold Store modal).
+- Rewarded Ads are strictly optional (free revive or +75 Gold in Gold Store). App Tracking Transparency prompt appears cleanly after launch.

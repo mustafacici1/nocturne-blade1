@@ -1,7 +1,11 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Purchasing;
+#if UNITY_IOS && !UNITY_EDITOR
+using System.Runtime.InteropServices;
+#endif
 #if GOOGLE_MOBILE_ADS
 using GoogleMobileAds.Api;
 using GoogleMobileAds.Common;
@@ -58,11 +62,36 @@ namespace NocturneBlade
         public bool IsIapReady => _iapReady;
         public bool CanWatchShopGoldAd => (Time.realtimeSinceStartup - _lastShopAdTime) >= 45f;
 
+#if UNITY_IOS && !UNITY_EDITOR
+        [DllImport("__Internal")]
+        private static extern void Nocturne_RequestATT();
+#endif
+
         public void Initialize()
         {
             Instance = this;
             InitializeIapAsync();
 
+#if UNITY_IOS && !UNITY_EDITOR
+            StartCoroutine(RequestAttThenInitAds());
+#else
+            InitializeMobileAds();
+#endif
+        }
+
+        private IEnumerator RequestAttThenInitAds()
+        {
+            // iOS 15+ requires the app to be fully active before ATTrackingManager displays the prompt.
+            yield return new WaitForSecondsRealtime(1.0f);
+#if UNITY_IOS && !UNITY_EDITOR
+            try { Nocturne_RequestATT(); } catch (Exception ex) { Debug.LogWarning($"[NocturneBlade ATT] {ex.Message}"); }
+#endif
+            yield return new WaitForSecondsRealtime(0.5f);
+            InitializeMobileAds();
+        }
+
+        private void InitializeMobileAds()
+        {
 #if GOOGLE_MOBILE_ADS
             MobileAds.Initialize(_ =>
             {
