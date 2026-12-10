@@ -42,6 +42,7 @@
 *.keystore
 *.jks
 *.p12
+*.p8
 *.mobileprovision
 
 # OS junk

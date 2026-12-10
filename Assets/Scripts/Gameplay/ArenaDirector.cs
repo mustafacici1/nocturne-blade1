@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace NocturneBlade
+namespace AkaneGame
 {
     public class ArenaDirector : MonoBehaviour
     {
@@ -132,8 +132,8 @@ namespace NocturneBlade
             _waveActive = false;
             _waveBreakTimer = 0.35f;
             ArenaBackdropRig.Instance?.SetBossDarkness(0f);
-            NocturneEvents.RaiseBossHp(-1f, "");
-            NocturneEvents.RaiseWave(1, 0, 6);
+            AkaneEvents.RaiseBossHp(-1f, "");
+            AkaneEvents.RaiseWave(1, 0, 6);
         }
 
         public void ClearAllEnemyBullets()
@@ -214,11 +214,11 @@ namespace NocturneBlade
             });
         }
 
-        private void TickCoins(float dt, NocturnePlayer player)
+        private void TickCoins(float dt, AkanePlayer player)
         {
             if (_coins.Count == 0) return;
             Vector2 pPos = player.Position;
-            var chip = NocturneConfig.Chips[Mathf.Clamp(NocturneSave.Data.EquippedChip, 0, NocturneConfig.Chips.Length - 1)];
+            var chip = AkaneConfig.Chips[Mathf.Clamp(AkaneSave.Data.EquippedChip, 0, AkaneConfig.Chips.Length - 1)];
             float magnetR = chip.GoldMult > 1.2f ? 6.2f : 3.4f;
             float magnetSq = magnetR * magnetR;
 
@@ -258,10 +258,10 @@ namespace NocturneBlade
                     if (d < 0.75f)
                     {
                         int finalGold = Mathf.Max(1, Mathf.RoundToInt(c.Value * chip.GoldMult));
-                        NocturneBladeManager.Instance?.AddRunGold(finalGold);
-                        NocturneAudio.Instance?.PlayGoldPickup();
+                        AkaneGameManager.Instance?.AddRunGold(finalGold);
+                        AkaneAudio.Instance?.PlayGoldPickup();
                         CombatVfx.Instance?.SpawnAmberGlint(c.Pos + Vector2.up * 0.3f);
-                        NocturneEvents.RaiseCallout(pPos + Vector2.up * 0.9f, $"+{finalGold} {Loc.Get("gold_unit")}", NocturneConfig.NeonGold);
+                        AkaneEvents.RaiseCallout(pPos + Vector2.up * 0.9f, $"+{finalGold} {Loc.Get("gold_unit")}", AkaneConfig.NeonGold);
                         c.Sr.gameObject.SetActive(false);
                         _coinPool.Push(c.Sr);
                         _coins.RemoveAt(i);
@@ -270,8 +270,8 @@ namespace NocturneBlade
                     c.Pos += (toP / d) * (13.5f * dt);
                 }
 
-                c.Pos.x = Mathf.Clamp(c.Pos.x, -NocturneConfig.ArenaHalfW + 0.6f, NocturneConfig.ArenaHalfW - 0.6f);
-                c.Pos.y = Mathf.Clamp(c.Pos.y, -NocturneConfig.ArenaHalfH + 0.6f, NocturneConfig.ArenaHalfH - 0.6f);
+                c.Pos.x = Mathf.Clamp(c.Pos.x, -AkaneConfig.ArenaHalfW + 0.6f, AkaneConfig.ArenaHalfW - 0.6f);
+                c.Pos.y = Mathf.Clamp(c.Pos.y, -AkaneConfig.ArenaHalfH + 0.6f, AkaneConfig.ArenaHalfH - 0.6f);
                 c.Tf.position = new Vector3(c.Pos.x, c.Pos.y + c.Height + Mathf.Sin(c.Age * 5.5f) * 0.08f, 0f);
                 // Crisp spinning coin width illusion!
                 float spinX = 0.25f + 0.75f * Mathf.Abs(Mathf.Cos(c.Age * 6.5f));
@@ -288,9 +288,9 @@ namespace NocturneBlade
 
         public void SpawnBossHazard(Vector2 pos, float radius, float delay, int style)
         {
-            pos.x = Mathf.Clamp(pos.x, -NocturneConfig.ArenaHalfW + 1.2f, NocturneConfig.ArenaHalfW - 1.2f);
-            pos.y = Mathf.Clamp(pos.y, -NocturneConfig.ArenaHalfH + 1.2f, NocturneConfig.ArenaHalfH - 1.2f);
-            Color col = style == 1 ? NocturneConfig.NeonCyan : (style == 2 ? NocturneConfig.CyberPurple : NocturneConfig.NeonPink);
+            pos.x = Mathf.Clamp(pos.x, -AkaneConfig.ArenaHalfW + 1.2f, AkaneConfig.ArenaHalfW - 1.2f);
+            pos.y = Mathf.Clamp(pos.y, -AkaneConfig.ArenaHalfH + 1.2f, AkaneConfig.ArenaHalfH - 1.2f);
+            Color col = style == 1 ? AkaneConfig.NeonCyan : (style == 2 ? AkaneConfig.CyberPurple : AkaneConfig.NeonPink);
             CombatVfx.Instance?.SpawnDangerZone(pos, radius, delay, col);
             _hazards.Add(new HazardZone { Pos = pos, Radius = radius, Timer = delay, Style = style });
         }
@@ -387,10 +387,10 @@ namespace NocturneBlade
 
             sr.color = style switch
             {
-                1 => NocturneConfig.NeonCyan * 1.45f,
-                2 => NocturneConfig.CyberPurple * 1.55f,
+                1 => AkaneConfig.NeonCyan * 1.45f,
+                2 => AkaneConfig.CyberPurple * 1.55f,
                 3 => new Color(1.35f, 0.32f, 0.25f, 1f),
-                4 => Color.Lerp(NocturneConfig.NeonCyan, NocturneConfig.NeonGold, 0.45f) * 1.65f,
+                4 => Color.Lerp(AkaneConfig.NeonCyan, AkaneConfig.NeonGold, 0.45f) * 1.65f,
                 _ => new Color(1.35f, 0.85f, 0.35f, 1f)
             };
             return sr;
@@ -427,27 +427,27 @@ namespace NocturneBlade
             {
                 _bossActive = false;
                 _bossCount++;
-                NocturneSave.Data.BossesDefeated++;
-                NocturneSave.Save();
+                AkaneSave.Data.BossesDefeated++;
+                AkaneSave.Save();
                 ArenaBackdropRig.Instance?.SetBossDarkness(0f);
                 ArenaBackdropRig.Instance?.CheerSpectators(2.0f);
             }
-            else if (NocturneBladeManager.Instance != null && NocturneBladeManager.Instance.Combo >= 3)
+            else if (AkaneGameManager.Instance != null && AkaneGameManager.Instance.Combo >= 3)
             {
                 ArenaBackdropRig.Instance?.CheerSpectators(0.75f);
             }
 
-            NocturneEvents.RaiseWave(Mathf.Max(1, CurrentWave), Mathf.Min(_waveKilled, _waveTotal), Mathf.Max(1, _waveTotal));
-            NocturneBladeManager.Instance?.RegisterKill(e.IsBoss);
-            NocturnePlayer.Instance?.OnEnemyKilledReward(deathPos);
+            AkaneEvents.RaiseWave(Mathf.Max(1, CurrentWave), Mathf.Min(_waveKilled, _waveTotal), Mathf.Max(1, _waveTotal));
+            AkaneGameManager.Instance?.RegisterKill(e.IsBoss);
+            AkanePlayer.Instance?.OnEnemyKilledReward(deathPos);
 
             // Wave cleared! Short breather then advance to next Level!
             if (_waveActive && _waveKilled >= _waveTotal && _enemies.Count == 0)
             {
                 _waveActive = false;
                 _waveBreakTimer = e.IsBoss ? 2.2f : 1.55f;
-                if (!e.IsBoss && NocturnePlayer.Instance != null)
-                    NocturneEvents.RaiseCallout(NocturnePlayer.Instance.ChestCenter + Vector2.up * 0.9f, Loc.Format("wave_clear", CurrentWave), NocturneConfig.HudBright);
+                if (!e.IsBoss && AkanePlayer.Instance != null)
+                    AkaneEvents.RaiseCallout(AkanePlayer.Instance.ChestCenter + Vector2.up * 0.9f, Loc.Format("wave_clear", CurrentWave), AkaneConfig.HudBright);
             }
         }
 
@@ -461,7 +461,7 @@ namespace NocturneBlade
                 var e = _enemies[i];
                 if (e != null && !e.IsBoss)
                 {
-                    CombatVfx.Instance?.SpawnSmokePuff(e.Position, NocturneConfig.CyberPurple);
+                    CombatVfx.Instance?.SpawnSmokePuff(e.Position, AkaneConfig.CyberPurple);
                     Destroy(e.gameObject);
                     _enemies.RemoveAt(i);
                 }
@@ -470,9 +470,9 @@ namespace NocturneBlade
 
         private void Update()
         {
-            if (NocturneBladeManager.Instance == null || NocturneBladeManager.Instance.State != GameState.Playing) return;
-            if (NocturneHud.Instance != null && NocturneHud.Instance.IsDialogueOpen) return;
-            var player = NocturnePlayer.Instance;
+            if (AkaneGameManager.Instance == null || AkaneGameManager.Instance.State != GameState.Playing) return;
+            if (AkaneHud.Instance != null && AkaneHud.Instance.IsDialogueOpen) return;
+            var player = AkanePlayer.Instance;
             if (player == null || player.IsDead) return;
 
             float dt = Time.deltaTime;
@@ -485,8 +485,8 @@ namespace NocturneBlade
                 if (h.Timer <= 0f)
                 {
                     CombatVfx.Instance?.SpawnFireballExplosion(h.Pos, h.Style, h.Radius * 0.65f);
-                    NocturneAudio.Instance?.PlayFireballExplode();
-                    NocturneCamera.Instance?.AddShake(0.38f);
+                    AkaneAudio.Instance?.PlayFireballExplode();
+                    AkaneCamera.Instance?.AddShake(0.38f);
                     if (!player.IsDashing && Vector2.Distance(player.Position, h.Pos) <= h.Radius * 0.88f)
                         player.TakeDamage((player.Position - h.Pos).normalized);
                     _hazards.RemoveAt(i);
@@ -542,7 +542,7 @@ namespace NocturneBlade
             TickCoins(dt, player);
         }
 
-        private void StartNextWave(NocturnePlayer player)
+        private void StartNextWave(AkanePlayer player)
         {
             CurrentWave++;
             int cycle = (CurrentWave - 1) / 5;
@@ -566,18 +566,18 @@ namespace NocturneBlade
                 Vector2 bossPos = new Vector2(player.Position.x > 0 ? -9.5f : 9.5f, 0f);
                 SpawnEnemyAt(bossType, bossPos, _bossCount);
                 DarksynthMusic.Instance?.SetMode(2);
-                NocturneEvents.RaiseWave(CurrentWave, 0, 1);
-                NocturneEvents.RaiseBanner(Loc.Format("wave_title", CurrentWave), Loc.Get("wave_sub_boss"), NocturneConfig.NeonPink);
-                NocturneHud.Instance?.ShowBossBanter(bossType, _bossCount);
+                AkaneEvents.RaiseWave(CurrentWave, 0, 1);
+                AkaneEvents.RaiseBanner(Loc.Format("wave_title", CurrentWave), Loc.Get("wave_sub_boss"), AkaneConfig.NeonPink);
+                AkaneHud.Instance?.ShowBossBanter(bossType, _bossCount);
                 return;
             }
 
             // Escalating enemy counts: Level 1 = 6, Level 2 = 9, Level 3 = 12, Level 4 = 15 (+4 per cycle)
             _waveTotal = (3 + stage * 3) + cycle * 4;
-            NocturneEvents.RaiseWave(CurrentWave, 0, _waveTotal);
+            AkaneEvents.RaiseWave(CurrentWave, 0, _waveTotal);
 
             string subKey = cycle > 0 ? "wave_sub_hi" : $"wave_sub_{stage}";
-            NocturneEvents.RaiseBanner(Loc.Format("wave_title", CurrentWave), Loc.Get(subKey), NocturneConfig.HudBright);
+            AkaneEvents.RaiseBanner(Loc.Format("wave_title", CurrentWave), Loc.Get(subKey), AkaneConfig.HudBright);
         }
 
         // Level-gated enemy roster: Level 1 is pure melee warmup, Shooters enter Level 2, Tanks Level 3, Ninjas Level 4!
@@ -638,7 +638,7 @@ namespace NocturneBlade
             _enemies.Add(e);
         }
 
-        private void TickFireballs(float dt, NocturnePlayer player)
+        private void TickFireballs(float dt, AkanePlayer player)
         {
             Vector2 playerChest = player.ChestCenter;
             Sprite[] fbFrames = KaraKilicAssetBank.FireBall;
@@ -661,11 +661,11 @@ namespace NocturneBlade
                 }
 
                 bool kill = b.Life <= 0f
-                    || Mathf.Abs(b.Pos.x) > NocturneConfig.ArenaHalfW + 1.5f
-                    || Mathf.Abs(b.Pos.y) > NocturneConfig.ArenaHalfH + 1.5f;
+                    || Mathf.Abs(b.Pos.x) > AkaneConfig.ArenaHalfW + 1.5f
+                    || Mathf.Abs(b.Pos.y) > AkaneConfig.ArenaHalfH + 1.5f;
 
                 // Fireballs explode cleanly against Simitci/Otomat/Cay Kiosk street cover!
-                if (!kill && NocturneConfig.HitsObstacle(b.Pos, 0.05f))
+                if (!kill && AkaneConfig.HitsObstacle(b.Pos, 0.05f))
                 {
                     CombatVfx.Instance?.SpawnFireballExplosion(b.Pos, b.Style == 3 ? 0 : b.Style, 0.72f);
                     kill = true;
@@ -685,10 +685,10 @@ namespace NocturneBlade
                                 b.HitIds.Add(e.GetInstanceID());
                                 e.TakeHit(b.Dmg, b.Vel.normalized, true, false);
                                 CombatVfx.Instance?.SpawnFireballExplosion(e.ChestCenter, b.Style == 4 ? 1 : b.Style, 1.05f);
-                                NocturneAudio.Instance?.PlayFireballExplode();
-                                NocturneCamera.Instance?.HitStop(0.045f);
-                                NocturneCamera.Instance?.ZoomPunch(0.24f);
-                                NocturneCamera.Instance?.AddShake(0.32f);
+                                AkaneAudio.Instance?.PlayFireballExplode();
+                                AkaneCamera.Instance?.HitStop(0.045f);
+                                AkaneCamera.Instance?.ZoomPunch(0.24f);
+                                AkaneCamera.Instance?.AddShake(0.32f);
                                 b.Pierce--;
                                 if (b.Pierce <= 0) { kill = true; break; }
                             }
@@ -709,7 +709,7 @@ namespace NocturneBlade
                         if (!player.IsDashing && dChest < 0.52f)
                         {
                             CombatVfx.Instance?.SpawnFireballExplosion(b.Pos, 0, 0.95f);
-                            NocturneAudio.Instance?.PlayFireballExplode();
+                            AkaneAudio.Instance?.PlayFireballExplode();
                             player.TakeDamage(b.Vel.normalized);
                             kill = true;
                         }

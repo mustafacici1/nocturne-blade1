@@ -3,7 +3,7 @@ using System.IO;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace NocturneBlade
+namespace AkaneGame
 {
     // Press F12 while playing in Unity Editor to instantly save clean 16:9 PNG screenshots to StoreSubmission/LiveScreenshots/!
     public class StoreScreenshotHelper : MonoBehaviour

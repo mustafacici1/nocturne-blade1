@@ -351,7 +351,7 @@ GameObject:
   - component: {fileID: 657692102}
   - component: {fileID: 657692101}
   m_Layer: 0
-  m_Name: NocturneBootstrap
+  m_Name: AkaneBootstrap
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

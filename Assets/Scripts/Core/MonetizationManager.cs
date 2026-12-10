@@ -1,37 +1,33 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.InteropServices;
 using UnityEngine;
 using UnityEngine.Purchasing;
-#if UNITY_IOS && !UNITY_EDITOR
-using System.Runtime.InteropServices;
-#endif
 #if GOOGLE_MOBILE_ADS
 using GoogleMobileAds.Api;
 using GoogleMobileAds.Common;
 #endif
 
-namespace NocturneBlade
+namespace AkaneGame
 {
     // Production-Ready App Store & Google Play Monetization Manager:
     // - Real Unity In-App Purchasing v5 (com.unity.purchasing 5.5.1) for all 4 Gold Packs + Apple/Google Restore Purchases!
+    // - Native iOS App Tracking Transparency (ATT) prompt BEFORE AdMob initialization (Apple Guideline 5.1.2)
+    // - iOS Keychain persistence for Ad-Free unlock across reinstalls (Apple Guideline 3.1.1 Restore Purchases)
+    // - Fullscreen ad audio muting + iOS background pause (Apple Guideline 2.5.4 & AdMob policy)
     // - Anti-fatigue AdMob pacing (ZERO banners, ZERO ads on first 3 runs, max 1 interstitial / 4 deaths + 3-min cooldown!)
-    // - Voluntary Rewarded Ads (Free Revive + +75 Gold in Shop)
-    // - ANY Gold Pack purchase permanently unlocks Ad-Free (AdFreeUnlocked = true)!
-    //
-    // HOW TO ACTIVATE REAL ADMOB ADS (WITH YOUR FRIEND'S ADMOB ACCOUNT):
-    // 1) Import official Google Mobile Ads Unity Plugin (.unitypackage) from github.com/googleads/googleads-mobile-unity
-    // 2) Assets -> Google Mobile Ads -> Settings -> Paste your friend's AdMob App ID (Android & iOS)
-    // 3) Replace the 4 Google TEST Ad Unit IDs below with your friend's LIVE Ad Unit IDs from admob.google.com
-    // 4) Add GOOGLE_MOBILE_ADS to Project Settings -> Player -> Scripting Define Symbols
     public class MonetizationManager : MonoBehaviour
     {
         public static MonetizationManager Instance { get; private set; }
 
-        // Real Unity IAP v5 is installed and wired!
         public static readonly bool IapEnabled = true;
 
-        // LIVE Android & iOS AdMob Ad Unit IDs
+        // Official Nolva Games legal URLs (required in-app by Google Play User Data Policy & Apple Guideline 5.1.1)
+        public const string PrivacyPolicyUrl = "https://nolvagames.com/privacy-nocturne-blade.html";
+        public const string TermsOfUseUrl    = "https://nolvagames.com/terms.html";
+
+        // LIVE Android & iOS AdMob Ad Unit IDs (bound to publisher pub-5403781710080824)
         public const string AndroidRewardedId     = "ca-app-pub-5403781710080824/4378251676";
         public const string IosRewardedId         = "ca-app-pub-5403781710080824/2044119419";
         public const string AndroidInterstitialId = "ca-app-pub-5403781710080824/2235691103";
@@ -44,6 +40,8 @@ namespace NocturneBlade
 
         private float _lastInterstitialTime = -999f;
         private float _lastShopAdTime = -999f;
+        private bool _fullscreenAdShowing;
+        private bool _adsInitialized;
 
         // Unity IAP v5 state
         private StoreController _storeController;
@@ -58,54 +56,36 @@ namespace NocturneBlade
         private InterstitialAd _interstitialAd;
 #endif
 
-        public bool IsAdFree => NocturneSave.Data.AdFreeUnlocked;
+#if UNITY_IOS && !UNITY_EDITOR
+        [DllImport("__Internal")] private static extern int Nocturne_GetAttStatus();
+        [DllImport("__Internal")] private static extern int Nocturne_IsAttPending();
+        [DllImport("__Internal")] private static extern void Nocturne_RequestAtt();
+        [DllImport("__Internal")] private static extern int Nocturne_GetKeychainAdFree();
+        [DllImport("__Internal")] private static extern void Nocturne_SetKeychainAdFree(int unlocked);
+#endif
+
+        public bool IsAdFree => AkaneSave.Data.AdFreeUnlocked;
         public bool IsIapReady => _iapReady;
         public bool CanWatchShopGoldAd => (Time.realtimeSinceStartup - _lastShopAdTime) >= 45f;
-
-#if UNITY_IOS && !UNITY_EDITOR
-        [DllImport("__Internal")]
-        private static extern void Nocturne_RequestATT();
-#endif
 
         public void Initialize()
         {
             Instance = this;
+            SyncKeychainAdFreeOnBoot();
             InitializeIapAsync();
-
-#if UNITY_IOS && !UNITY_EDITOR
-            StartCoroutine(RequestAttThenInitAds());
-#else
-            InitializeMobileAds();
-#endif
+            StartCoroutine(InitializeAttAndAdsRoutine());
         }
 
-        private IEnumerator RequestAttThenInitAds()
+        private void OnApplicationFocus(bool hasFocus)
         {
-            // iOS 15+ requires the app to be fully active before ATTrackingManager displays the prompt.
-            yield return new WaitForSecondsRealtime(1.0f);
-#if UNITY_IOS && !UNITY_EDITOR
-            try { Nocturne_RequestATT(); } catch (Exception ex) { Debug.LogWarning($"[NocturneBlade ATT] {ex.Message}"); }
-#endif
-            yield return new WaitForSecondsRealtime(0.5f);
-            InitializeMobileAds();
-        }
-
-        private void InitializeMobileAds()
-        {
-#if GOOGLE_MOBILE_ADS
-            MobileAds.Initialize(_ =>
-            {
-                MobileAdsEventExecutor.ExecuteInUpdate(() =>
-                {
-                    LoadRewardedAd();
-                    LoadInterstitialAd();
-                });
-            });
-#endif
+            // Safety net: ensure audio is unpaused whenever returning to the game outside a fullscreen ad
+            if (hasFocus && !_fullscreenAdShowing && AudioListener.pause)
+                AudioListener.pause = false;
         }
 
         private void OnDestroy()
         {
+            if (AudioListener.pause) AudioListener.pause = false;
             if (_storeController != null)
             {
                 _storeController.OnProductsFetched -= HandleProductsFetched;
@@ -116,6 +96,102 @@ namespace NocturneBlade
                 _storeController.OnPurchasesFetched -= HandlePurchasesFetched;
                 _storeController.OnStoreDisconnected -= HandleStoreDisconnected;
             }
+        }
+
+        private static void SyncKeychainAdFreeOnBoot()
+        {
+#if UNITY_IOS && !UNITY_EDITOR
+            try
+            {
+                if (AkaneSave.Data.AdFreeUnlocked)
+                {
+                    Nocturne_SetKeychainAdFree(1);
+                }
+                else if (Nocturne_GetKeychainAdFree() == 1)
+                {
+                    AkaneSave.Data.AdFreeUnlocked = true;
+                    AkaneSave.Save();
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning($"[NocturneBlade Keychain] Sync warning: {ex.Message}");
+            }
+#endif
+        }
+
+        private static void PersistKeychainAdFree()
+        {
+#if UNITY_IOS && !UNITY_EDITOR
+            try { Nocturne_SetKeychainAdFree(1); }
+            catch { }
+#endif
+        }
+
+        private static bool CheckKeychainAdFree()
+        {
+#if UNITY_IOS && !UNITY_EDITOR
+            try { return Nocturne_GetKeychainAdFree() == 1; }
+            catch { return false; }
+#else
+            return false;
+#endif
+        }
+
+        private IEnumerator InitializeAttAndAdsRoutine()
+        {
+#if UNITY_IOS && !UNITY_EDITOR
+            // Wait briefly for opening scene & UIApplicationStateActive so iOS 15-18 never drops the ATT prompt
+            yield return new WaitForSecondsRealtime(0.70f);
+            float focusWait = 0f;
+            while (!Application.isFocused && focusWait < 5f)
+            {
+                focusWait += Time.unscaledDeltaTime;
+                yield return null;
+            }
+
+            int status = 0;
+            try { status = Nocturne_GetAttStatus(); }
+            catch { status = 3; }
+
+            if (status == 0) // ATTrackingManagerAuthorizationStatusNotDetermined
+            {
+                try { Nocturne_RequestAtt(); }
+                catch { }
+
+                float attTimeout = 0f;
+                while (attTimeout < 60f)
+                {
+                    int pending = 0;
+                    try { pending = Nocturne_IsAttPending(); }
+                    catch { pending = 0; }
+                    if (pending == 0) break;
+                    attTimeout += Time.unscaledDeltaTime;
+                    yield return null;
+                }
+            }
+#else
+            yield return null;
+#endif
+            InitializeAdMobSdk();
+        }
+
+        private void InitializeAdMobSdk()
+        {
+            if (_adsInitialized) return;
+            _adsInitialized = true;
+
+#if GOOGLE_MOBILE_ADS
+            MobileAds.SetiOSAppPauseOnBackground(true);
+            MobileAds.Initialize(_ =>
+            {
+                MobileAdsEventExecutor.ExecuteInUpdate(() =>
+                {
+                    LoadRewardedAd();
+                    LoadInterstitialAd();
+                });
+            });
+#endif
         }
 
         // =========================================================================
@@ -139,10 +215,10 @@ namespace NocturneBlade
 
                 await _storeController.Connect();
 
-                var definitions = new List<ProductDefinition>(NocturneConfig.GoldPacks.Length);
-                for (int i = 0; i < NocturneConfig.GoldPacks.Length; i++)
+                var definitions = new List<ProductDefinition>(AkaneConfig.GoldPacks.Length);
+                for (int i = 0; i < AkaneConfig.GoldPacks.Length; i++)
                 {
-                    string pid = NocturneConfig.GoldPacks[i].ProductId;
+                    string pid = AkaneConfig.GoldPacks[i].ProductId;
                     definitions.Add(new ProductDefinition(pid, pid, ProductType.Consumable));
                 }
 
@@ -188,11 +264,13 @@ namespace NocturneBlade
                     HandlePurchasePending(orders.PendingOrders[i]);
             }
 
-            // If store reports any previously confirmed purchase on this account, ensure AdFreeUnlocked stays active
-            if (orders.ConfirmedOrders != null && orders.ConfirmedOrders.Count > 0 && !NocturneSave.Data.AdFreeUnlocked)
+            // If store or iOS Keychain reports a previous purchase on this account/device, ensure AdFreeUnlocked stays active
+            bool storeHasConfirmed = orders.ConfirmedOrders != null && orders.ConfirmedOrders.Count > 0;
+            if ((storeHasConfirmed || CheckKeychainAdFree()) && !AkaneSave.Data.AdFreeUnlocked)
             {
-                NocturneSave.Data.AdFreeUnlocked = true;
-                NocturneSave.Save();
+                AkaneSave.Data.AdFreeUnlocked = true;
+                PersistKeychainAdFree();
+                AkaneSave.Save();
             }
         }
 
@@ -263,11 +341,11 @@ namespace NocturneBlade
         {
             if (!string.IsNullOrEmpty(productId))
             {
-                for (int i = 0; i < NocturneConfig.GoldPacks.Length; i++)
+                for (int i = 0; i < AkaneConfig.GoldPacks.Length; i++)
                 {
-                    if (string.Equals(NocturneConfig.GoldPacks[i].ProductId, productId, StringComparison.OrdinalIgnoreCase))
+                    if (string.Equals(AkaneConfig.GoldPacks[i].ProductId, productId, StringComparison.OrdinalIgnoreCase))
                     {
-                        pack = NocturneConfig.GoldPacks[i];
+                        pack = AkaneConfig.GoldPacks[i];
                         return true;
                     }
                 }
@@ -278,13 +356,14 @@ namespace NocturneBlade
 
         private void GrantPack(IapPackDef pack)
         {
-            NocturneSave.AddGold(pack.GoldAmount);
+            AkaneSave.AddGold(pack.GoldAmount);
             if (pack.RemovesAds)
             {
-                NocturneSave.Data.AdFreeUnlocked = true;
-                NocturneSave.Save();
+                AkaneSave.Data.AdFreeUnlocked = true;
+                PersistKeychainAdFree();
+                AkaneSave.Save();
             }
-            NocturneAudio.Instance?.PlayUpgradeBuy();
+            AkaneAudio.Instance?.PlayUpgradeBuy();
 
             var cb = _pendingPurchaseCallback;
             _pendingPurchaseCallback = null;
@@ -330,27 +409,50 @@ namespace NocturneBlade
             }
         }
 
-        // Apple App Store Guideline 3.1.1 Mandatory Restore Purchases Handler (also works on Google Play!)
+        // Apple App Store Guideline 3.1.1 Mandatory Restore Purchases Handler (Store + iOS Keychain)
         public void RestorePurchases(Action<bool, string> onComplete)
         {
             if (_storeController == null)
             {
                 InitializeIapAsync();
+                if (CheckKeychainAdFree())
+                {
+                    AkaneSave.Data.AdFreeUnlocked = true;
+                    AkaneSave.Save();
+                    onComplete?.Invoke(true, Loc.Get("iap_restore_ok"));
+                    return;
+                }
                 onComplete?.Invoke(false, Loc.Get("iap_connecting"));
                 return;
             }
 
             _storeController.RestoreTransactions((success, error) =>
             {
+                if (CheckKeychainAdFree() && !AkaneSave.Data.AdFreeUnlocked)
+                {
+                    AkaneSave.Data.AdFreeUnlocked = true;
+                    AkaneSave.Save();
+                }
+
                 if (success)
                     _storeController.FetchPurchases();
 
-                string msg = success
+                if (!success)
+                {
+                    string failMsg = string.IsNullOrEmpty(error) ? Loc.Get("iap_restore_fail") : error;
+                    onComplete?.Invoke(false, failMsg);
+                    return;
+                }
+
+                string msg = AkaneSave.Data.AdFreeUnlocked
                     ? Loc.Get("iap_restore_ok")
-                    : (string.IsNullOrEmpty(error) ? Loc.Get("iap_restore_fail") : error);
-                onComplete?.Invoke(success, msg);
+                    : Loc.Get("iap_restore_none");
+                onComplete?.Invoke(AkaneSave.Data.AdFreeUnlocked, msg);
             });
         }
+
+        public static void OpenPrivacyPolicy() => Application.OpenURL(PrivacyPolicyUrl);
+        public static void OpenTermsOfUse() => Application.OpenURL(TermsOfUseUrl);
 
         // =========================================================================
         // ADMOB ADS (ANTI-FATIGUE PACING + VOLUNTARY REWARDED ADS)
@@ -390,7 +492,7 @@ namespace NocturneBlade
         public bool ShouldShowSoftInterstitial()
         {
             if (IsAdFree) return false;
-            var d = NocturneSave.Data;
+            var d = AkaneSave.Data;
             if (d.TotalRuns <= OnboardingProtectedRuns) return false;
             if (d.RunsSinceInterstitial < RunsPerInterstitial) return false;
             if ((Time.realtimeSinceStartup - _lastInterstitialTime) < InterstitialCooldownSec) return false;
@@ -405,8 +507,8 @@ namespace NocturneBlade
                 return;
             }
 
-            NocturneSave.Data.RunsSinceInterstitial = 0;
-            NocturneSave.Save();
+            AkaneSave.Data.RunsSinceInterstitial = 0;
+            AkaneSave.Save();
             _lastInterstitialTime = Time.realtimeSinceStartup;
 
 #if GOOGLE_MOBILE_ADS
@@ -415,12 +517,17 @@ namespace NocturneBlade
                 var ad = _interstitialAd;
                 _interstitialAd = null;
                 bool completed = false;
+                _fullscreenAdShowing = true;
+                AudioListener.pause = true;
+
                 void FinishOnce()
                 {
                     MobileAdsEventExecutor.ExecuteInUpdate(() =>
                     {
                         if (completed) return;
                         completed = true;
+                        _fullscreenAdShowing = false;
+                        AudioListener.pause = false;
                         ad.Destroy();
                         LoadInterstitialAd();
                         onFinished?.Invoke();
@@ -433,13 +540,13 @@ namespace NocturneBlade
             }
             LoadInterstitialAd();
 #endif
-            if (Application.isEditor && NocturneMenus.Instance != null)
-                NocturneMenus.Instance.ShowAdPreviewOverlay(Loc.Get("pack_noads"), 3.0f, true, onFinished, onFinished);
+            if (Application.isEditor && AkaneMenus.Instance != null)
+                AkaneMenus.Instance.ShowAdPreviewOverlay(Loc.Get("pack_noads"), 3.0f, true, onFinished, onFinished);
             else
                 onFinished?.Invoke();
         }
 
-        public void ShowRewardedAd(string title, Action onRewarded, Action onCancelled = null)
+        public void ShowRewardedAd(string title, Action onRewarded, Action onCancelled = null, Action<string> onNotReady = null)
         {
 #if GOOGLE_MOBILE_ADS
             if (_rewardedAd != null && _rewardedAd.CanShowAd())
@@ -448,12 +555,17 @@ namespace NocturneBlade
                 _rewardedAd = null;
                 bool earned = false;
                 bool completed = false;
+                _fullscreenAdShowing = true;
+                AudioListener.pause = true;
+
                 void FinishOnce()
                 {
                     MobileAdsEventExecutor.ExecuteInUpdate(() =>
                     {
                         if (completed) return;
                         completed = true;
+                        _fullscreenAdShowing = false;
+                        AudioListener.pause = false;
                         ad.Destroy();
                         LoadRewardedAd();
                         if (earned) onRewarded?.Invoke();
@@ -467,22 +579,27 @@ namespace NocturneBlade
             }
             LoadRewardedAd();
 #endif
-            if (Application.isEditor && NocturneMenus.Instance != null)
-                NocturneMenus.Instance.ShowAdPreviewOverlay(title, 4.5f, false, onRewarded, onCancelled);
+            if (Application.isEditor && AkaneMenus.Instance != null)
+            {
+                AkaneMenus.Instance.ShowAdPreviewOverlay(title, 4.5f, false, onRewarded, onCancelled);
+            }
             else
+            {
+                onNotReady?.Invoke(Loc.Get("ad_not_ready"));
                 onCancelled?.Invoke();
+            }
         }
 
-        public void WatchShopGoldAd(Action onRewarded)
+        public void WatchShopGoldAd(Action onRewarded, Action<string> onNotReady = null)
         {
             if (!CanWatchShopGoldAd) return;
             ShowRewardedAd(Loc.Format("shop_ad_t", RewardedShopGold), () =>
             {
                 _lastShopAdTime = Time.realtimeSinceStartup;
-                NocturneSave.AddGold(RewardedShopGold);
-                NocturneAudio.Instance?.PlayGoldPickup();
+                AkaneSave.AddGold(RewardedShopGold);
+                AkaneAudio.Instance?.PlayGoldPickup();
                 onRewarded?.Invoke();
-            });
+            }, null, onNotReady);
         }
     }
 }

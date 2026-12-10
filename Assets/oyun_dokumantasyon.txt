@@ -1,0 +1,482 @@
+Sarkaç: Oyun Tasarım ve Yapım Dokümanı (Unity)
+Platform: Android / iOS (dikey ekran, tek el) · Motor: Unity 6 LTS (2D, URP) · Yaklaşım: tüm görseller, animasyonlar ve sesler kodla üretilir.
+1. Özet
+Sarkaç, parmakla kontrol edilen fizik tabanlı bir arena aksiyon oyunudur. Oyuncu, sabit bir çapa noktasına iple bağlı bir karakteri kontrol eder. Parmağını sürükleyerek çapa noktasını taşır, karakter sarkaç gibi savrulur. Saldırı butonu yoktur: hasar, karakterin düşmanlara hızla çarpmasından gelir.
+Tasarım sütunları
+1.  Tek parmak, tek el: Her şey dokun-sürükle-bırak ile yapılır.
+2.  Hız = güç: Yavaş çarpma iter, hızlı çarpma patlatır. Ustalık fizik hissini öğrenmektir.
+3.  Kısa oturumlar: Bir koşu 3-6 dakika sürer.
+4.  Sıfır dış asset: Her şey geometri, shader, parçacık ve prosedürel ses ile yapılır. Bu hem iş yükünü azaltır hem güçlü bir görsel kimlik verir.
+5.  Hissiyat önce gelir: Ekran sarsıntısı, durma kareleri (hitstop), parçacık ve ses her çarpmayı tatmin edici yapmalıdır.
+Hedef kitle: Hyper-casual ile mid-core arası oyuncular; hızlı oynayıp ustalaşmayı sevenler.
+2. Oynanış
+2.1 Kontroller
+Girdi
+Sonuç
+Ekrana dokun
+Çapa noktası dokunulan yere ışınlanmaz; en yakın uygun noktaya yumuşakça kayar (ilk dokunuşta ip bağlanır).
+Parmağı sürükle
+Çapa parmağı takip eder; karakter fizikle savrulur.
+Parmağı çapaya yaklaştır
+İp kısalır, karakter hızlanır (patenci etkisi).
+Parmağı uzaklaştır
+İp uzar, daha geniş yay çizilir.
+Parmağı bırak
+İp kopar, karakter fırlar (Fırlatma).
+Fırlatma sonrası dokun
+İp yeniden bağlanır (bekleme süresi dolduktan sonra).
+Not: Çapa noktası ekran kenarına kadar gidebilmeli, ama parmak karakteri örtmesin diye çapa parmağın hafif üstünde (yaklaşık 1,2 cm) durur.
+2.2 Çekirdek mekanikler
+• Savurma hasarı: hasar = temelHasar × (hız / referansHız)² formülü, belirli bir alt eşiğin altında sadece itme uygular.
+• İp sarma: İp uzunluğu parmak-karakter mesafesine göre Lerp ile değişir. Kısalan ipte açısal momentum korunur, bu yüzden hız artar.
+• İpi dolama: İp bir düşmanın etrafından geçerse (ip segmentleri ile düşman çemberi kesişimi) düşman "sıkışır", hareketi yavaşlar ve diğer düşmanlara çarptırılabilir.
+• Fırlatma: Bırakma anındaki hız vektörü korunur, 1,5× çarpanla hasar verir, ama 1,2 sn bekleme süresi boyunca karakter savunmasızdır.
+• Kombo: Arka arkaya 2 sn içinde vurulan düşman sayısı kombo çarpanını artırır (x1, x2, x3 ...). Kombo, XP ve skoru çarpar.
+• Can: Karakterin 3 canı vardır. Düşmana düşük hızla temas etmek can götürür. Hızlı temas düşmana hasar verir.
+2.3 Düşman türleri
+Hepsi basit geometri, davranışları ayırt edicidir.
+Tür
+Şekil / Renk
+Davranış
+Karşı taktik
+Sürüngen
+Küçük daire, turuncu
+Karaktere doğru yavaşça yürür.
+Tek savurmada birden fazlasını temizle.
+Kesici
+Üçgen, kırmızı
+İpi keser (ipe dokunursa ip kopar).
+Hızlı fırlat, ona ipi değdirme.
+Çeken
+Altıgen, mor
+Karakteri kendine çeker.
+Yüksek hızla geç, ipi kısalt.
+İtici
+Kare, mavi
+Çapa noktasını geri iter.
+Parmağı sürekli hareket ettir.
+Patlayan
+Yıldız, sarı
+Ölünce alan hasarı verir.
+Uzaktan fırlatmayla vur.
+Bölünen
+Büyük daire, yeşil
+Ölünce 2-3 küçük daireye ayrılır.
+Kombo fırsatı.
+Kalkanlı
+Kare + halka
+Sadece belirli açıdan hasar alır.
+İpi dolayıp döndür.
+2.4 Yükseltmeler (dalga sonunda 3 seçenekten 1)
+• Uzun İp: Maksimum ip uzunluğu +%15.
+• Çift İp: İkinci bir kısa ip, ikinci çapa (parmakla otomatik simetrik).
+• Zincir Çarpma: Çarpılan düşmandan en yakın düşmana elektrik sıçraması.
+• Şok Dalgası: Fırlatma sonu yere çarpınca halka dalga.
+• Ağır Uç: Karakter kütlesi artar; daha çok hasar, daha yavaş hızlanma.
+• Mıknatıs: XP küreleri daha uzaktan çekilir.
+• Hızlı Yenilenme: Fırlatma bekleme süresi -%25.
+• Son Şans: Bir kez ölümden kurtul.
+• Dikenli İp: İpe değen düşman hasar alır.
+• Yavaş Zaman: Can azaldığında kısa süreli yavaş çekim.
+3. Oyun akışı ve level tasarımı
+3.1 Yapı
+Oyun dalga tabanlı sonsuz koşu (run) yapısındadır. Sabit "level" yerine prosedürel dalgalar ve bölge (biome) temaları vardır.
+• Bir koşu = 10 dalga + 1 boss (Bölge 1). Sonra Bölge 2 açılır.
+• Dalga süresi: 45-75 sn. Dalga sonunda yükseltme seçimi.
+• Her 5. dalga elit dalga, 10. dalga boss.
+3.2 Dalga üretimi (kodla)
+Her dalga bir "bütçe" ile oluşturulur:
+int budget = 10 + wave * 6;
+while (budget > 0) {
+    var type = PickEnemy(wave);        // dalgaya göre ağırlıklı seçim
+    budget -= type.cost;
+    Spawn(type, RandomEdgePoint());   // her zaman ekran kenarından
+}
+• Düşman maliyetleri: Sürüngen 1, Bölünen 3, Kesici 3, İtici 4, Çeken 4, Patlayan 5, Kalkanlı 6.
+• Yeni düşman türleri dalga numarasına göre sırayla tanıtılır: D1 Sürüngen, D2 Bölünen, D3 Kesici, D4 İtici, D5 Çeken (elit), D6 Patlayan, D7 Kalkanlı.
+• Her yeni tür, ilk göründüğünde tek başına gelir (öğretme anı).
+3.3 Arena
+• Dikey ekran, sabit kamera. Arena ekran boyutunda, kenarlar "sınır" değil; karakter dışarı çıkarsa yumuşakça geri iter.
+• Düşmanlar kenarlardan girer.
+• Bölgeler sadece renk paleti, arka plan deseni ve tehlike (engel) türü ile ayrılır:
+    1.  Neon Boşluk (siyah + camgöbeği): Temel arena.
+    2.  Buz Izgarası (lacivert + beyaz): Zemin kaygan; ip hızı daha az sönümlenir.
+    3.  Magma (koyu kırmızı + turuncu): Arenada periyodik tehlike halkaları.
+    4.  Yerçekimi Kuyusu (mor): Ortada çekim noktası, karakteri çeker.
+3.4 Boss tasarımı
+• Bölge 1 Boss: Çekirdek. Büyük daire, 3 faz. Zayıf noktası dönen bir kalkanın boşluğu. Oyuncu ipi bu boşluğa hızla savurmalı.
+• Bölge 2 Boss: Örümcek. Arenada ip ağı kurar; kendi ipin ağa takılırsa kısalır.
+• Boss ölümünde yavaş çekim + ekran flaşı + büyük parçacık patlaması.
+3.5 Zorluk eğrisi
+• İlk 2 dakikada oyuncu ölmemeli; mekaniği hissetmeli.
+• Dalga 4-6 arasında ilk ciddi zorluk sıçraması.
+• Her ölümden sonra oyuncu "neden öldüm" sorusuna cevap bulabilmeli (ölüm ekranında son vuran düşman vurgulanır).
+4. Meta ilerleme ve ekonomi
+• XP kürecikleri: Düşman ölünce düşer, karakter yaklaşınca çekilir. Koşu içi seviye atlatır.
+• Elmas (kalıcı para): Koşu sonunda performansa göre verilir. Kalıcı yükseltmeler için harcanır.
+• Kalıcı yükseltmeler: Başlangıç canı, ip uzunluğu, XP bonusu, başlangıç yükseltmesi seçeneği.
+• Karakter kozmetikleri: Şekil (daire, elmas, yıldız), iz rengi, ip rengi. Oynanışı etkilemez; elmasla veya başarımla açılır.
+• Günlük görev: "Tek savurmada 5 düşman", "Boss'u hasarsız geç".
+• Para kazanma (opsiyonel): Ödüllü reklam (ölünce devam et, 2× elmas), reklamsız satın alma. Zorlayıcı olmayan, oyuncuyu cezalandırmayan bir model önerilir.
+5. Ekranlar ve arayüz (UI)
+Tüm UI, Unity UI (uGUI) + TextMeshPro ile ve kodla oluşturulur. Referans çözünürlük: 1080×1920, Canvas Scaler "Scale With Screen Size", match = 0.5.
+5.1 Ana ekran
+• Arka plan: Koyu degrade (üst: #0A0F1F, alt: #000000) üzerine yavaşça sürüklenen çok sayıda soluk geometrik şekil (parçacık sistemi).
+• Merkez: Oyun logosu "SARKAÇ" yerine ince çizgiyle çizilmiş bir sarkaç. Logo ritmik şekilde sallanır (sinüs hareketi), ip gerçek bir LineRenderer ile çizilir.
+• Ana buton: Ekranın alt-ortasında, başparmak erişiminde büyük "OYNA" butonu (min. 160 px yükseklik). Basınca buton hafifçe küçülüp geri esner.
+• İkincil butonlar (alt sıra): Yükseltmeler, Mağaza (kozmetik), Ayarlar. Simge olarak sadece geometrik çizim.
+• Üst bar: Elmas sayısı (sol), en yüksek dalga (sağ).
+• Safe area: Screen.safeArea kullanarak çentik ve kenar boşlukları hesaplanır.
+• Menüde bile oyuncu ekrana dokunup sarkacı savurabilir (hissi hemen verir).
+5.2 Oyun içi HUD
+• Can: Üst solda 3 küçük daire.
+• Dalga ve kalan süre: Üst ortada ince bir ilerleme çizgisi.
+• Kombo sayısı: Karakterin yanında büyür/küçülür (parmağın üstünde değil).
+• Fırlatma bekleme göstergesi: Karakterin etrafında dönen halka.
+• Duraklat: Sağ üstte küçük, yanlış basılmayacak mesafede.
+• HUD, oyuncunun parmağının kapatacağı alt %35'ten uzak tutulur.
+5.3 Diğer ekranlar
+• Yükseltme seçimi: Oyun yavaşlar, 3 kart ekranın alt yarısında yan yana (başparmak ulaşımı). Her kart: ikon (geometrik), ad, tek cümlelik açıklama.
+• Ölüm ekranı: Dalga, skor, kazanılan elmas, "Tekrar" (büyük) ve "Ana Menü". Ölüm anı 0,5 sn yavaş çekim ile gelir.
+• Ayarlar: Ses, müzik, titreşim, hassasiyet, renk körü modu.
+• Duraklatma: Yarı saydam karartma, devam et / çık.
+6. Görsel stil ve grafikler (kodla)
+6.1 Stil
+Neon-minimalist: Siyah/lacivert zemin, parlak çizgi ve dolgular, bloom ile parlama. Her varlık düz renk + ince parlak kenarlık.
+Renk paleti (Bölge 1)
+Rol
+Renk
+Arka plan
+#05070F
+Oyuncu
+#00F5FF
+İp
+#FFFFFF (alfa 0.8)
+Tehlike / Kesici
+#FF3B5C
+Sürüngen
+#FF9F1C
+Çeken
+#B14AED
+İtici
+#3A86FF
+XP
+#B8FF3B
+Okunabilirlik kuralı: Düşman = sıcak veya mor tonlar, oyuncu = soğuk camgöbeği, ödül = yeşil-sarı. Renk körü modunda şekil kimliği (üçgen, kare…) zaten ayırt edicidir.
+6.2 Şekillerin kodla üretimi
+Sprite dosyası yerine çalışma zamanında Texture2D oluşturup Sprite.Create ile sprite yapılır:
+public static Sprite MakeCircle(int size = 128) {
+    var tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
+    float r = size * 0.5f;
+    for (int y = 0; y < size; y++)
+    for (int x = 0; x < size; x++) {
+        float d = Vector2.Distance(new Vector2(x, y), new Vector2(r, r));
+        float a = Mathf.Clamp01((r - d)); // 1 px yumuşak kenar
+        tex.SetPixel(x, y, new Color(1, 1, 1, a));
+    }
+    tex.Apply();
+    tex.filterMode = FilterMode.Bilinear;
+    return Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 128);
+}
+Üçgen, kare, altıgen, yıldız için aynı mantıkla çokgen dolgu (scanline) veya Mesh tabanlı yaklaşım kullanılır. Düşmanların renk ve parıltısı sprite beyaz kalıp SpriteRenderer.color ile verilir; bu sayede tek sprite çok renkte kullanılır.
+6.3 Parlama ve post-processing
+• URP 2D Renderer + Global Volume: Bloom (yoğunluk 0.8-1.5, eşik 0.9), Vignette (hafif), Chromatic Aberration (sadece hasar anında kısa süreli).
+• Parlak renkler için HDR renk kullan (renk değeri > 1).
+• Mobilde bloom pahalıdır: düşük kalite profili için bloom'u kapat ve yerine sprite tabanlı sahte parlama (büyük, yarı saydam, additive halka) kullan.
+6.4 İp görseli
+• LineRenderer ile 12-20 noktalı ip. İp hızlandıkça kalınlık ince, gerildiğinde parlaklık artar.
+• İp gevşekken hafif bir sinüs dalgalanması (verlet benzeri) ile esnek görünür.
+• Karakterin arkasında TrailRenderer ile hıza bağlı renkli iz.
+6.5 Arka plan
+• Kodla üretilen ince ızgara (Shader Graph veya basit bir shader), karakter geçtikçe hafifçe büküldüğü hissi (yerçekimi sahte efekti): karakter pozisyonu shader'a gönderilir, yakın piksellerde uv bozulması uygulanır.
+• Çok yavaş kayan soluk parçacıklar.
+7. Animasyon (tamamen kodla)
+Unity Animator kullanılmaz. Tüm animasyonlar tween ve fizik tabanlı yapılır.
+Olay
+Teknik
+Düşman doğuşu
+Ölçek 0 → 1, OutBack easing, 0,25 sn; ilk önce kenarda uyarı halkası.
+Düşman ölümü
+Ölçek küçülür + parçacık patlaması + kısa flaş (beyaz renk 2 kare).
+Karakter çarpışması
+Hitstop (0,03-0,08 sn Time.timeScale = 0.05) + ekran sarsıntısı.
+Buton basma
+Ölçek 1 → 0,92 → 1, OutElastic.
+Kart seçimi
+Seçilen kart büyür, diğerleri solar.
+Sayı artışı
+Sayaç değerleri DOTween/PrimeTween ile akıcı artar.
+Düşman "nefes"
+Boştayken ölçek ±%4 sinüs.
+Kamera
+Cinemachine Impulse ile sarsıntı; boss girişi için yakınlaşma.
+Juice kuralları
+1.  Her vuruşta en az üç geri bildirim: görsel (flaş/parçacık), ses, hareket (sarsıntı/hitstop).
+2.  Büyük hasar = daha uzun hitstop, daha güçlü sarsıntı.
+3.  Hiçbir geri bildirim 0,3 sn'den uzun sürmemeli (akış bozulmasın).
+4.  Sarsıntı ayarlardan kapatılabilmeli.
+8. Ses ve müzik tasarımı
+8.1 Yaklaşım
+İki seçenek vardır:
+• A (önerilen, dosyasız): Sesleri çalışma zamanında AudioClip.Create ile prosedürel üret (sinüs, kare dalga, gürültü, zarf eğrisi).
+• B (kolay ve hızlı): jsfxr / sfxr ile üretilen kısa .wav dosyalarını içe aktar (10-20 dosya, toplam < 1 MB).
+Müzik için dosyasız yaklaşım: prosedürel müzik sekanseri (aşağıda). İstersen başlangıçta CC0 lisanslı bir döngü kullanıp sonra prosedüre geçebilirsin.
+8.2 Prosedürel ses örneği
+public static AudioClip Blip(float freq, float dur, float startVol = 0.5f) {
+    int sr = 44100, n = (int)(sr * dur);
+    var data = new float[n];
+    for (int i = 0; i < n; i++) {
+        float t = (float)i / sr;
+        float env = 1f - (float)i / n;            // lineer sönüm
+        float f = freq * (1f - 0.5f * (float)i / n); // aşağı kayan perde
+        data[i] = Mathf.Sin(2 * Mathf.PI * f * t) * env * startVol;
+    }
+    var clip = AudioClip.Create("blip", n, 1, sr, false);
+    clip.SetData(data, 0);
+    return clip;
+}
+Bu ses üretimi oyun açılışında bir kez yapılıp önbelleğe alınmalı; her seferinde üretilmemeli.
+8.3 Ses efekti listesi
+Olay
+Ses karakteri
+İp bağlanma
+Kısa, parlak "tık" (yüksek perde, 60 ms)
+İp gerilmesi
+Hıza bağlı yükselen sürekli ton (pitch = hız)
+Hafif çarpma
+Kısa "tok" (düşük sinüs + gürültü patlaması)
+Güçlü çarpma
+Kalın bas darbesi + yüksek kristal ses
+Düşman ölümü
+Kombo arttıkça perdesi yükselen "pop" (pentatonik sıra)
+İp kopması
+Gergin "ting" + hızlı iniş
+Fırlatma
+"Vuuş" (filtreli gürültü, yükselen)
+XP toplama
+Küçük artan arpej notası
+Seviye atlama
+3 notalık yukarı arpej
+Hasar alma
+Alçak tampon + kısa yüksek frekans kırpma
+Boss girişi
+Alçak drone + vurgu
+UI tıklama
+Çok kısa yumuşak tık
+Kombo perdesi: Her ardışık öldürmede pentatonik skalada bir sonraki notaya çık (örn. C-D-E-G-A). Oyuncu kombo yaptıkça ortaya müzikal bir melodi çıkar; bu çok tatmin edicidir.
+8.4 Müzik
+• Tür: Synthwave / ambient elektronik, 110-130 BPM.
+• Dinamik katman sistemi: Müzik 3-4 katmandan oluşur (bas, arpej, davul, lead). Dalga yoğunluğu arttıkça katmanlar eklenir.
+    ◦ Menü: sadece ambient pad.
+    ◦ Dalga: bas + arpej.
+    ◦ Yoğun dalga/elit: + davul.
+    ◦ Boss: + lead ve filtre açılması.
+• Kombo ile senkron (isteğe bağlı): Düşman ölümleri en yakın 1/16 notaya kuantize edilirse ses efektleri müzikle uyumlu çıkar.
+• Teknik: Tüm katmanlar aynı anda çalıp AudioMixer üzerinden volume ile açılıp kapanır (AudioSettings.dspTime ile senkron başlatılır).
+• Mix: Ana, Müzik, SFX, UI grupları; çarpma anında müzik kısa süre kısılır (ducking).
+9. Teknik mimari (Unity)
+9.1 Proje kurulumu
+1.  Unity 6 LTS (6000.x) ile "2D (URP)" şablonu.
+2.  Player Settings:
+    ◦ Orientation: Portrait (kilitli).
+    ◦ Scripting Backend: IL2CPP, ARM64 (Android) zorunlu.
+    ◦ Target FPS: Application.targetFrameRate = 60 (isteğe bağlı 120 için ayrı seçenek).
+    ◦ QualitySettings.vSyncCount = 0.
+3.  Input System paketi (yeni) veya basit Input.touches (hızlı prototip için yeterli).
+4.  Physics 2D: Gravity (0, 0) veya çok küçük; fizik adımı Fixed Timestep = 0.01667.
+9.2 Önerilen paketler ve kütüphaneler
+Amaç
+Paket
+Not
+2D render
+Universal RP (2D Renderer)
+Bloom ve 2D ışık için.
+Girdi
+Input System
+Çoklu dokunma ve esnek eşleme.
+Kamera
+Cinemachine
+Sarsıntı (Impulse) ve odak.
+UI metin
+TextMeshPro
+Keskin yazı, efekt.
+Tween
+PrimeTween (ücretsiz, bellek tahsisi yok) veya DOTween (ücretsiz)
+UI ve efekt animasyonları.
+Ses karışımı
+Unity Audio Mixer (yerleşik)
+Gruplar, ducking.
+Şekiller (opsiyonel)
+Shapes (Freya Holmér, ücretli)
+Çizgi, çokgen, disk çizimi; kod dostu. Zorunlu değil.
+Dil desteği
+Unity Localization
+TR/EN.
+Kayıt
+JsonUtility + Application.persistentDataPath
+Basit ve yeterli.
+Analitik (opsiyonel)
+Unity Analytics / Firebase
+Dalga bazlı ölüm verisi çok değerli.
+Reklam/IAP (opsiyonel)
+Unity LevelPlay veya AdMob, Unity IAP
+Yayından önce.
+Hata ayıklama
+Unity Profiler, Frame Debugger
+Mobil performans.
+Öneri: Mümkün olduğunca az paket. Prototipte sadece URP, Input System, Cinemachine, TextMeshPro ve PrimeTween yeterlidir.
+9.3 Her şeyi kodla yapmak: sahne ve prefab stratejisi
+• Sahnede sadece bir Bootstrap nesnesi bulunur. Tüm sistemler (kamera, UI, oyuncu, düzen) bu Bootstrap.cs içinden new GameObject(...) ve AddComponent<T>() ile kurulur.
+• Prefab yerine fabrika metotları: EnemyFactory.Create(EnemyType type) sprite, collider, davranış bileşeni ve rengi ayarlar.
+• Veri ScriptableObject yerine C# static class veya sade sınıflar (kod içinde) ile tanımlanabilir; ama denge ayarı için ScriptableObject ileride yararlı olur (editörde sayı değiştirme).
+Önerilen klasör yapısı
+Assets/Scripts/
+  Core/        Bootstrap, GameManager, SaveSystem, Events
+  Gameplay/    PlayerPendulum, Rope, Enemy*, Wave, Boss*, Upgrades
+  Physics/     RopeSolver, CollisionDamage
+  UI/          MainMenu, HUD, UpgradeCards, DeathScreen, Settings
+  FX/          ScreenShake, HitStop, Particles, TrailFx
+  Audio/       ProceduralSfx, MusicSequencer, AudioManager
+  Util/        ShapeFactory, Pool, Easing, SafeArea
+9.4 Sarkaç fiziği (kritik kısım)
+Seçenek 1: Unity DistanceJoint2D (hızlı başlangıç)
+• Çapa: kinematik Rigidbody2D, karakter: dinamik Rigidbody2D.
+• DistanceJoint2D ile distance değeri parmak mesafesine göre her FixedUpdate'te yumuşakça değiştirilir.
+• maxDistanceOnly = true yapılırsa ip gevşeyebilir (esnek his).
+• Avantaj: Stabil, hızlı. Dezavantaj: İpin görsel eğriliği ve ipi dolama için kendi mantığın gerekir.
+Seçenek 2: Kendi verlet ip çözücün (önerilen, daha özgün)
+• İp, 12-20 noktalı verlet zinciri; uç nokta karakterdir.
+• Kısıt çözümü her fizik adımında 4-8 iterasyon.
+• İpin kesilmesi, dolanması, düşmana sarılması doğal olarak çalışır.
+• Dezavantaj: Kararlılık ayarı gerekir.
+Öneri: Prototipi DistanceJoint2D ile yap, hissi doğrula; ip dolama özelliği için sonra verlet'e geç.
+Hissiyat parametreleri (başlangıç değerleri)
+Parametre
+Değer
+Karakter kütlesi
+1
+Lineer sönüm (drag)
+0,15
+Min / Max ip uzunluğu
+1,2 / 5,5 birim
+Çapa takip yumuşatma
+12-18 (Lerp katsayısı)
+Maksimum hız sınırı
+28 birim/sn
+Hasar eşiği (itme → hasar)
+6 birim/sn
+Referans hız
+14 birim/sn
+Fırlatma bekleme
+1,2 sn
+Bu sayılar sadece başlangıçtır. Oyunun kalitesi bu değerleri cihazda oynayarak ince ayar yapmaya bağlıdır.
+9.5 Girdi
+void Update() {
+    if (Input.touchCount > 0) {
+        var t = Input.GetTouch(0);
+        Vector2 world = cam.ScreenToWorldPoint(t.position) + Vector2.up * fingerOffset;
+        if (t.phase == TouchPhase.Began) Attach(world);
+        if (t.phase == TouchPhase.Moved || t.phase == TouchPhase.Stationary) anchorTarget = world;
+        if (t.phase == TouchPhase.Ended || t.phase == TouchPhase.Canceled) Release();
+    }
+}
+• Sadece ilk dokunuş dikkate alınır (ikinci parmak yoksayılır, yanlışlıkla temas için).
+• Editörde test için fare girdisi eş zamanlı desteklenmeli.
+9.6 Performans (mobil)
+• Object pooling: Düşman, parçacık, XP küresi, mermi gibi her şey havuzdan gelir. Çalışma zamanında Instantiate/Destroy yok.
+• GC tahsisi: Update içinde new, LINQ, string birleştirme yok. TextMeshPro metin güncellemelerini sadece değer değişince yap.
+• Çizim çağrıları: Tüm sprite'lar tek bir Sprite Atlas veya aynı materyalde (beyaz sprite + renk) tutulur; batching çalışır.
+• Parçacık: Aynı anda en fazla ~300 parçacık, maxParticles sınırı.
+• Fizik: Düşman sayısı ekranda en fazla ~60. Düşman-düşman çarpışması için katman matrisini kısıtla.
+• Isı ve pil: 60 FPS hedefi, bloom kapatılabilir "Düşük kalite" modu.
+• Hedef cihaz: 3-4 yıllık orta seviye Android (örn. 4 GB RAM). Profiling bu sınıfta yapılmalı.
+9.7 Kayıt sistemi
+• SaveData sınıfı: elmas, kalıcı yükseltmeler, en yüksek dalga, ayarlar, açılan kozmetikler.
+• Kayıt: oyun sonu ve ayar değişiminde JsonUtility.ToJson ile persistentDataPath'e.
+• Sürüm numarası alanı ekle (ileride şema değişikliği için).
+9.8 Titreşim (haptik)
+• Android/iOS için hafif titreşim: Unity'nin Handheld.Vibrate() çok kaba; daha iyisi Nice Vibrations gibi bir eklenti veya platform çağrıları. Güçlü çarpma, hasar ve boss anlarında kullan; ayarlardan kapatılabilir.
+10. Oyun ilkeleri ve dikkat edilecekler
+1.  İlk 10 saniye: Oyuncu menüden oyuna geçtiğinde hemen ipi hissetmeli; öğretici metin yerine ilk dalgada hayalet parmak (animasyonlu parmak izi) ile yön göster.
+2.  Okunabilirlik: Ekran kalabalıklaşınca bile düşman türü şekil ve renkten anlaşılmalı. Tehlikeli şeyler (kesici) her zaman en yüksek kontrastta.
+3.  Adalet hissi: Ölüm hiçbir zaman "haksız" hissettirmemeli: yeni düşman doğarken uyarı halkası ve 0,5 sn dokunulmazlık.
+4.  Parmak ergonomisi: Önemli bilgi parmağın altında değil, üstte. Kritik butonlar alt-ortada.
+5.  Fizik kararlılığı: Cihaz farklı FPS'te çalışsa bile aynı davranış: sabit fizik adımı, Time.fixedDeltaTime.
+6.  Erişilebilirlik: Titreşim/sarsıntı kapatma, renk körü modu, büyük dokunma alanları (min 48 dp).
+7.  Mağaza uyumu: Yaş derecelendirme (şiddet çok hafif, soyut), gizlilik politikası, reklam/IAP açıklamaları.
+8.  Kapsam kontrolü: İlk sürüm: 1 bölge, 5 düşman, 8 yükseltme, 1 boss. Gerisi sürüm sonrası güncelleme.
+11. Adım adım yapım planı
+Toplam tahmini süre: tek geliştirici için yaklaşık 10-14 hafta (yarı zamanlı). Her aşamanın sonunda oynanabilir bir build olmalı.
+Aşama 0: Hazırlık (1-2 gün)
+1.  Unity 6 LTS kur, Android Build Support ekle.
+2.  Yeni 2D (URP) proje, Git deposu (.gitignore Unity için), klasör yapısı.
+3.  Cihazına USB hata ayıklama ile build alma akışını doğrula (boş sahne ile).
+Aşama 1: Çekirdek his prototipi (1-2 hafta) ← en önemli aşama
+1.  Bootstrap ile kamera ve sahne kurulumu.
+2.  ShapeFactory: daire sprite üretimi.
+3.  Karakter + çapa + DistanceJoint2D + LineRenderer ip.
+4.  Dokunma girdisi, parmağı takip eden çapa, ip kısalıp uzama.
+5.  Bırakınca fırlatma.
+6.  Tek tür düşman (Sürüngen), hız tabanlı hasar, ölüm.
+7.  Kapı: Sadece bununla bile 5 dakika oynamak eğlenceli mi? Değilse fizik parametrelerini düzelt; devam etme.
+Aşama 2: Juice ve temel döngü (1-2 hafta)
+1.  Hitstop, ekran sarsıntısı (Cinemachine Impulse), parçacık patlamaları.
+2.  İz (trail) ve ip parlaması.
+3.  Procedural ses: 6-8 temel efekt, kombo perdesi.
+4.  Can sistemi, ölüm ekranı, yeniden başlatma.
+5.  Bloom ve vignette.
+Aşama 3: Dalga ve düşman sistemi (2 hafta)
+1.  Dalga yöneticisi (bütçe sistemi), havuzlama.
+2.  Kalan 4 düşman türü, doğuş uyarısı.
+3.  XP küreleri, seviye sistemi.
+4.  Yükseltme kartı ekranı ve ilk 8 yükseltme.
+5.  Denge ilk geçiş.
+Aşama 4: UI ve ana ekran (1-2 hafta)
+1.  Kodla Canvas/UI kurucuları, SafeArea.
+2.  Ana ekran (sallanan sarkaç logosu, OYNA).
+3.  HUD, duraklatma, ayarlar.
+4.  Kayıt sistemi, elmaslar, kalıcı yükseltme ekranı.
+Aşama 5: Boss ve içerik (1-2 hafta)
+1.  Boss 1 (3 faz).
+2.  İpi dolama mekaniği (verlet'e geçiş gerekebilir).
+3.  Bölge 2 teması ve Buz mekaniği.
+4.  Daha fazla yükseltme ve başarımlar.
+Aşama 6: Müzik ve ses cilası (1 hafta)
+1.  Prosedürel müzik sekanseri veya hazır katmanlı döngüler.
+2.  AudioMixer, ducking, dinamik katmanlar.
+3.  Tüm UI sesleri ve boss sesleri.
+Aşama 7: Optimizasyon ve test (1-2 hafta)
+1.  Profiler ile hedef cihazda 60 FPS doğrulaması.
+2.  Düşük kalite modu, ısınma testi (15 dk oyun).
+3.  Farklı ekran oranlarında UI testi (16:9, 19.5:9, tabletler).
+4.  10-20 kişilik kapalı test; ölüm noktaları analiz edilir.
+Aşama 8: Yayın hazırlığı (1 hafta)
+1.  Uygulama simgesi (kodla/Unity'de çizilmiş basit sarkaç), ekran görüntüleri, kısa tanıtım videosu.
+2.  Gizlilik politikası, yaş derecelendirmesi.
+3.  Google Play Console'da iç test → kapalı test → yayın. (Not: Google, yeni geliştirici hesapları için belirli bir kapalı test şartı koyabilir; yayın öncesi güncel kurallara bak.)
+4.  Analitik ve çökme raporlama (Firebase Crashlytics).
+12. Test ve kalite kontrol listesi
+[ ] Farklı hızlarda fizik davranışı aynı mı (30/60/120 FPS)?
+[ ] Çoklu dokunmada hata yok mu?
+[ ] Uygulama arka plana alınıp dönünce oyun duruyor mu?
+[ ] Çentikli ve katlanabilir ekranlarda UI taşması yok mu?
+[ ] 15 dakikalık oturumda bellek artışı var mı (sızıntı)?
+[ ] Ses: telefon sessizdeyken veya kulaklık takılıyken doğru çalışıyor mu?
+[ ] Pil tüketimi ve ısınma kabul edilebilir mi?
+[ ] Yeni oyuncu 1 dakika içinde mekaniği anlıyor mu? (sessiz gözlem testi)
+13. Riskler ve çözümler
+Risk
+Çözüm
+Fizik "yüzer" veya kontrolsüz hissediliyor
+Sönüm, hız sınırı ve çapa yumuşatma değerleriyle oyna; Aşama 1 kapısını geçmeden ilerleme.
+Parmak karakteri kapatıyor
+Çapa ofseti, HUD'ı üste al, karakter her zaman belirgin parlak.
+Prosedürel müzik amatör kaçıyor
+Başlangıçta lisanslı (CC0) döngü kullan; ses efektlerini prosedürel tut.
+Mobil performans düşüyor
+Havuzlama, bloom'u kapatma, parçacık limiti.
+Kapsam şişmesi
+İlk sürüm kapsamını sabitle; yeni fikirleri "v1.1" listesine yaz.
+Zorluk dengesi
+Dalga bazlı ölüm analitiği, her hafta küçük denge güncellemesi.
+14. Sürüm sonrası fikirler (v1.1+)

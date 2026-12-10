@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace NocturneBlade
+namespace AkaneGame
 {
     public class KaraKilicAssets : ScriptableObject
     {

@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace NocturneBlade
+namespace AkaneGame
 {
     public enum GameLanguage
     {
@@ -19,11 +19,11 @@ namespace NocturneBlade
         {
             get
             {
-                int saved = NocturneSave.Data.Settings.Language;
+                int saved = AkaneSave.Data.Settings.Language;
                 if (saved < 0 || saved > 3)
                 {
                     saved = DetectSystemLanguage();
-                    NocturneSave.Data.Settings.Language = saved;
+                    AkaneSave.Data.Settings.Language = saved;
                 }
                 return (GameLanguage)saved;
             }
@@ -44,9 +44,9 @@ namespace NocturneBlade
 
         public static void SetLanguage(GameLanguage lang)
         {
-            NocturneSave.Data.Settings.Language = (int)lang;
-            NocturneSave.Save();
-            NocturneEvents.RaiseLanguageChanged();
+            AkaneSave.Data.Settings.Language = (int)lang;
+            AkaneSave.Save();
+            AkaneEvents.RaiseLanguageChanged();
         }
 
         public static void CycleLanguage()
@@ -174,9 +174,13 @@ namespace NocturneBlade
             ["shop_wait"]   = new[] { "WAIT...", "BEKLE...", "WARTEN...", "请稍候..." },
             ["pack_noads"]  = new[] { "Removes forced ads forever!", "Zorunlu reklamları kalıcı kaldırır!", "Entfernt Pflichtwerbung dauerhaft!", "永久移除所有强制插屏广告！" },
             ["iap_restore"] = new[] { "RESTORE PURCHASES", "SATIN ALIMLARI GERİ YÜKLE", "KÄUFE WIEDERHERSTELLEN", "恢复购买记录" },
-            ["iap_restore_ok"] = new[] { "Purchases restored!", "Satın alımlar kontrol edildi!", "Käufe wiederhergestellt!", "已恢复购买记录！" },
+            ["iap_restore_ok"] = new[] { "Ad-Free status restored!", "Reklamsız kullanım geri yüklendi!", "Werbefrei-Status wiederhergestellt!", "已恢复免广告状态！" },
+            ["iap_restore_none"] = new[] { "No previous purchases found.", "Önceki satın alım bulunamadı.", "Keine früheren Käufe gefunden.", "未找到以前的购买记录。" },
             ["iap_restore_fail"] = new[] { "Could not restore. Try again.", "Geri yüklenemedi. Tekrar dene.", "Wiederherstellung fehlgeschlagen.", "恢复失败，请重试。" },
             ["iap_connecting"] = new[] { "Connecting to Store...", "Mağazaya bağlanılıyor...", "Verbinde mit Store...", "正在连接商店..." },
+            ["ad_not_ready"] = new[] { "Ad is loading, try again shortly.", "Reklam hazırlanıyor, birazdan tekrar dene.", "Werbung lädt, gleich nochmal versuchen.", "广告正在加载，请稍后再试。" },
+            ["privacy_btn"] = new[] { "PRIVACY POLICY", "GİZLİLİK POLİTİKASI", "DATENSCHUTZ", "隐私政策" },
+            ["terms_btn"]   = new[] { "TERMS OF USE", "KULLANIM KOŞULLARI", "NUTZUNGSBED.", "使用条款" },
 
             // Settings (Concise crisp labels — zero horizontal overflow on any screen!)
             ["set_master"]  = new[] { "MASTER VOLUME", "ANA SES", "GESAMTLAUTSTÄRKE", "主音量" },

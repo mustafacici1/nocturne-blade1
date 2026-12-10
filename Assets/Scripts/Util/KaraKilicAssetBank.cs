@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace NocturneBlade
+namespace AkaneGame
 {
     public struct SpriteAnimSet
     {
@@ -137,13 +137,13 @@ namespace NocturneBlade
             };
 
             // 100% Original Procedural 7-Frame Pixel-Art VFX Sheets (zero external copyright risk!)
-            VfxSlashRed = CyberArt.GetProcSlashVfx("vfx_slash_red", NocturneConfig.NeonPink, NocturneConfig.NeonGold);
-            VfxSlashBlue = CyberArt.GetProcSlashVfx("vfx_slash_blue", NocturneConfig.NeonCyan, Color.white);
-            VfxClashRed = CyberArt.GetProcClashVfx("vfx_clash_red", NocturneConfig.NeonGold, Color.white);
-            VfxClashBlue = CyberArt.GetProcClashVfx("vfx_clash_blue", NocturneConfig.NeonCyan, NocturneConfig.NeonGold);
-            VfxBurstRed = CyberArt.GetProcBurstVfx("vfx_burst_red", NocturneConfig.EmberOrange, NocturneConfig.NeonGold);
-            VfxBurstBlue = CyberArt.GetProcBurstVfx("vfx_burst_blue", NocturneConfig.NeonCyan, Color.white);
-            VfxBurstPurple = CyberArt.GetProcBurstVfx("vfx_burst_purple", NocturneConfig.CyberPurple, NocturneConfig.NeonPink);
+            VfxSlashRed = CyberArt.GetProcSlashVfx("vfx_slash_red", AkaneConfig.NeonPink, AkaneConfig.NeonGold);
+            VfxSlashBlue = CyberArt.GetProcSlashVfx("vfx_slash_blue", AkaneConfig.NeonCyan, Color.white);
+            VfxClashRed = CyberArt.GetProcClashVfx("vfx_clash_red", AkaneConfig.NeonGold, Color.white);
+            VfxClashBlue = CyberArt.GetProcClashVfx("vfx_clash_blue", AkaneConfig.NeonCyan, AkaneConfig.NeonGold);
+            VfxBurstRed = CyberArt.GetProcBurstVfx("vfx_burst_red", AkaneConfig.EmberOrange, AkaneConfig.NeonGold);
+            VfxBurstBlue = CyberArt.GetProcBurstVfx("vfx_burst_blue", AkaneConfig.NeonCyan, Color.white);
+            VfxBurstPurple = CyberArt.GetProcBurstVfx("vfx_burst_purple", AkaneConfig.CyberPurple, AkaneConfig.NeonPink);
         }
 
         private static Sprite MakeFullSprite(Texture2D tex, FilterMode mode)
